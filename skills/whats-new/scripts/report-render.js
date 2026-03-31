@@ -10,6 +10,7 @@ const h = (tag, attr, ...ch) => {
 };
 const esc = s => { const d=document.createElement('div');d.textContent=s;return d.innerHTML };
 const ln = (t,u) => u?h('a',{href:u,target:'_blank',rel:'noopener'},t):t;
+const cleanRefs = refs => (refs||[]).filter(r => r && r.url);
 
 const tagMap = {BREAKING:'tg-b',SEC:'tg-s',FR:'tg-f'};
 const heroMap = {BREAKING:'h-b',SEC:'h-s',FR:'h-f'};
@@ -38,6 +39,19 @@ function subjPills(arr) {
   return (arr||[]).map(s => h('span',{className:'subj'},s));
 }
 
+function refLinks(refs) {
+  const items = cleanRefs(refs);
+  if (!items.length) return null;
+  return h('div',{className:'refs'},
+    ...items.map(ref => h('a',{
+      className:'ref-link',
+      href:ref.url,
+      target:'_blank',
+      rel:'noopener'
+    },ref.label || 'Reference'))
+  );
+}
+
 function card(item) {
   const bar = h('div',{className:'heat-bar '+heatBar(item.heat||0)});
   const body = h('div',{className:'cd-body'});
@@ -52,6 +66,9 @@ function card(item) {
   body.appendChild(top);
   body.appendChild(title);
   if(item.summary) body.appendChild(h('p',null,item.summary));
+  if(item.whyInteresting) body.appendChild(h('p',{className:'cd-why'},item.whyInteresting));
+  const refs = refLinks(item.references);
+  if(refs) body.appendChild(refs);
   const el = h('div',{className:'cd','data-tag':item.tag,'data-heat':item.heat||0,'data-date':item.date||'','data-date-iso':item.dateISO||''},bar,body);
   return el;
 }
@@ -68,7 +85,9 @@ function hero(item) {
       h('span',{className:'cd-dt'},item.date)
     ),
     h('h3',null,ln(item.title,item.link)),
-    h('p',null,item.summary)
+    h('p',null,item.summary),
+    item.whyInteresting ? h('p',{className:'cd-why'},item.whyInteresting) : null,
+    refLinks(item.references)
   );
   return el;
 }
@@ -193,7 +212,13 @@ function render() {
     [...DATA.sourcesChecked].sort((a,b)=>(b.found||0)-(a.found||0)).forEach(s => {
       grid.appendChild(h('div',{className:'src-item'},
         h('span',{className:'src-dot '+(s.found>0?'hit':'miss')}),
-        h('a',{href:s.url,target:'_blank',rel:'noopener'},s.name),
+        h('div',{className:'src-main'},
+          h('a',{href:s.url,target:'_blank',rel:'noopener'},s.name),
+          h('div',{className:'src-meta'},
+            [s.domain, s.layer, s.status].filter(Boolean).join(' · '),
+            s.notes ? ' · '+s.notes : ''
+          )
+        ),
         h('span',{className:'src-n'},s.found>0?s.found+' items':'no items')
       ));
     });

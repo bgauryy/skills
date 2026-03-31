@@ -2,6 +2,8 @@
 
 Organized for relevance-first execution. Use this file as the operating order for `brief`, `deep`, and `comprehensive` runs.
 
+Default stance: `comprehensive` unless the user clearly asks for a lighter sweep.
+
 ## How To Use This Catalog
 
 1. Apply user overrides first.
@@ -10,6 +12,9 @@ Organized for relevance-first execution. Use this file as the operating order fo
 4. Use `Secondary` sources for corroboration and coverage.
 5. Use `Validation` sources to prove shipped code, real releases, advisories, migrations, or repo momentum.
 6. Use `Optional` sources only after higher-value sources are exhausted.
+7. For every kept item, capture 2-4 explicit references when available, preferring primary + validation evidence.
+
+If the user says "all", "check all resources", or equivalent, sweep the full relevant catalog and log every visited source in `sourcesChecked`.
 
 For GitHub-backed checks, prefer Octocode GitHub tools over browsing GitHub directly.
 
@@ -23,6 +28,16 @@ If the user asks for `comprehensive`, do all of the following:
 4. For every surfaced item, check all relevant `Validation` sources.
 5. Only then use `Optional` sources to catch net-new items or confirm quiet domains.
 6. Record every visited source in `sourcesChecked`, even if it yields zero items.
+7. Prefer major new and interesting new: promote major launches, surprising platform shifts, unusual repo momentum, and updates likely to change how builders work.
+
+## Evidence Standard
+
+For each kept item:
+
+1. Prefer one primary source.
+2. Add one validation source whenever possible.
+3. Use secondary sources for context, not as sole proof.
+4. Show references explicitly in the report, not only in a hidden source log.
 
 ## Quick-Start Defaults
 
