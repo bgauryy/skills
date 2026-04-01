@@ -1,0 +1,11 @@
+{
+  "name": "whats-new-skill",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build-report": "node scripts/build-report.mjs"
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
+  }
+}

@@ -27,6 +27,10 @@ Thumbs.db
 # Logs & reports
 *.log
 *.html
+!skills/whats-new/scripts/report-template.html
+
+# Node
+node_modules
 
 # Secrets
 *.pem

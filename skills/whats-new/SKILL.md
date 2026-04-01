@@ -5,11 +5,27 @@ description: Researches what is new in AI, developer tools, web platform, securi
 
 # What's New
 
+## Prerequisites
+
+Verify the Octocode MCP server is configured in the project's `mcp.json` (or `.cursor/mcp.json`):
+
+```json
+"octocode-mcp": {
+  "command": "npx",
+  "type": "stdio",
+  "args": [
+    "octocode-mcp@latest"
+  ]
+}
+```
+
+If the server is missing, add it before proceeding — `githubSearchRepositories` and other Octocode tools are required for validation and trending discovery.
+
 ## Domains
 
 - **A** — AI / model releases
 - **B** — Developer tools / infrastructure
-- **C** — Web platform / JS / browsers / frameworks
+- **C** — Web platform / JS / browsers (framework-specific only on demand)
 - **D** — Security / incidents
 - **E** — GitHub repos / releases / changelogs
 
@@ -22,15 +38,15 @@ Ask (skip if already answered):
 2. Window? (24h / 7d / 14d / 30d)
 3. Depth? (`brief` / `deep` / `comprehensive`)
 
-Output is always `html`.
+Output is always `json + html`.
 Default depth: `comprehensive`.
 If the user says "all", "check all resources", or equivalent, treat that as `comprehensive` and sweep the full relevant catalog.
 
 ## Output Modes
 
-- `brief` — Use Quick-Start defaults plus the strongest 1-2 corroborating sources per chosen domain. Fast sweep, high signal only. Still output HTML.
-- `deep` — Walk all `Primary` and `Secondary` sources for chosen domains, then validate major claims with repo/release evidence. Output HTML.
-- `comprehensive` — Search the full source catalog for chosen domains in relevance order. Check every listed `Primary`, `Secondary`, and relevant `Validation` source in `sources.md`, then `Optional` sources for net-new signal and to confirm quiet domains. Output HTML.
+- `brief` — Use Quick-Start defaults plus the strongest 1-2 corroborating sources per chosen domain. Fast sweep, high signal only. Output a validated JSON file plus assembled HTML.
+- `deep` — Walk all `Primary` and `Secondary` sources for chosen domains, then validate major claims with repo/release evidence. Output a validated JSON file plus assembled HTML.
+- `comprehensive` — Search the full source catalog for chosen domains in relevance order. Check every listed `Primary`, `Secondary`, and relevant `Validation` source in `sources.md`, then `Optional` sources for net-new signal and to confirm quiet domains. Output a validated JSON file plus assembled HTML.
 
 ## Source Relevance Order
 
@@ -50,7 +66,7 @@ Always search sources by relevance, not by convenience. Full catalog → [source
 - Search the most relevant sources first for the chosen domains and window.
 - Cross-check major claims in 2+ sources whenever possible.
 - Never act on social or aggregator signal alone — verify via Layer 1/2/3.
-- HTML-only: always generate the HTML report, save it, and open it immediately in the default browser.
+- JSON-first: always produce a Zod-validated JSON artifact first, then assemble the HTML from that saved JSON and open it immediately in the default browser.
 - References are mandatory: every kept item must show 2-4 explicit references when available, with at least one primary or validation reference for major claims.
 - **Version delta**: Major/minor only. Patch only if `[SEC]`.
 - **Repo velocity**: >500 stars in window OR major/minor release OR unusually strong commit/release activity with shipped code.
@@ -58,6 +74,7 @@ Always search sources by relevance, not by convenience. Full catalog → [source
 - **Dedup**: Cross-domain items listed once under primary impact.
 - **Comprehensive means comprehensive**: if the user asks for `comprehensive`, do not stop at defaults. Sweep the full relevant catalog and record all checked sources.
 - Prefer major new and interesting new: promote surprising launches, meaningful platform shifts, unusually strong repo momentum, and changes likely to alter how builders work in practice.
+- Treat framework-specific sources such as React, Next.js, Vue, Svelte, and Angular as optional unless the user explicitly asks for them or discovery makes them directly relevant.
 
 ### Keep If Any True
 
@@ -87,8 +104,8 @@ Separate confirmed from speculation. Include affected + fixed versions. Check th
 
 ### Relevance-first execution
 
-1. **Resolve scope** — Lock domains, window, and output mode. Output format is always HTML. Apply user overrides first.
-2. **Discovery scan** — Check cross-domain discovery sources only to surface candidate topics. If `daily.dev` or another aggregator is unreachable, skip and log it.
+1. **Resolve scope** — Lock domains, window, and output mode. Output artifacts are always JSON + HTML. Apply user overrides first.
+2. **Discovery scan** — Check top-tier tech news, GitHub Trending, and the cross-domain discovery sources to surface candidate topics. If `daily.dev` or another aggregator is unreachable, skip and log it.
 3. **Primary sweep** — Search the chosen domains' `Primary` sources in relevance order. Prefer release notes, changelogs, advisories, and vendor blogs over commentary.
 4. **Secondary corroboration** — Use `Secondary` sources to confirm importance, fill gaps, or catch items missed by vendors.
 5. **Validation sweep** — Use GitHub releases, repo structure, release notes, merged PRs, and advisories to prove shipped code, migrations, or fixes.
@@ -96,6 +113,7 @@ Separate confirmed from speculation. Include affected + fixed versions. Check th
 7. **Filter** — Apply all keep/discard rules. Deduplicate across domains.
 8. **Rank** — Score by recency, authority, direct relevance, shipped-code evidence, impact tag, and interestingness. Top 5-15 survive.
 9. **Write** — For each surviving item include tag, source, link, date, why it matters, and explicit references.
+10. **Validate + build** — Save the draft report JSON, validate it with the Zod schema, copy the HTML template, replace `__REPORT_DATA__` with the saved JSON payload, and open the final HTML.
 
 If a source is unreachable (auth wall, timeout, 4xx/5xx), skip it, note it in `sourcesChecked` with `found: 0`, and move on.
 
@@ -105,13 +123,41 @@ Map each research step to the right tool:
 
 | Step | Tool | Notes |
 |------|------|-------|
-| Fetch web pages (blogs, changelogs, HN) | `WebFetch` | Returns markdown. May fail on auth-gated sites — skip and note. |
+| Fetch web pages (blogs, changelogs, top-tier tech news, HN) | `WebFetch` | Returns markdown. May fail on auth-gated sites — skip and note. |
 | Search GitHub repos | `githubSearchRepositories` (Octocode) | Filter by stars, pushed date, topic. |
 | Read GitHub files (CHANGELOG, releases) | `githubGetFileContent` (Octocode) | Verify shipped code vs marketing. |
 | Search code across repos | `githubSearchCode` (Octocode) | Find specific API changes, deprecations, migration clues. |
 | Check repo structure | `githubViewRepoStructure` (Octocode) | Look for `CHANGELOG.md`, `releases/`, `docs/changelog/`. |
+| Discover trending repos by topic | `githubSearchRepositories` (Octocode) | Use topic + date + star filters to detect momentum. See query patterns below. |
 | Parallel domain research | `Subagent` | Launch one subagent per domain for deep/comprehensive runs. Each subagent uses `WebFetch` + Octocode. |
-| Write HTML report | file editing tools | Assemble the template after research completes. |
+| Validate JSON + assemble HTML | `node scripts/build-report.mjs` | Canonical path: validate with Zod, write JSON, copy template, replace placeholder, open HTML. |
+
+### GitHub Trending Discovery
+
+GitHub has no official trending API. Use `githubSearchRepositories` with structured queries as a trending proxy, complemented by `WebFetch` on `github.com/trending`.
+
+#### Query patterns
+
+| Signal | Parameters | Detects |
+|--------|-----------|---------|
+| Star explosion | `created: ">=YYYY-MM-DD"` + `stars: ">500"` + `sort: "stars"` | New repos gaining stars fast |
+| Topic momentum | `topicsToSearch: ["ai","llm"]` + `created: ">=YYYY-MM-DD"` + `stars: ">100"` + `sort: "stars"` | Domain-specific trending repos |
+| Active popular repos | `stars: ">1000"` + `sort: "updated"` | Established repos with fresh activity |
+| Fresh domain releases | `topicsToSearch: [domain]` + `sort: "updated"` + `stars: ">500"` | Recently released popular tools |
+
+Set the `created` / date filters to match the chosen time window (e.g. `>=2026-03-25` for a 7d window from today). Adjust `stars` threshold down for narrower topics.
+
+#### Execution order for Domain E (Repos)
+
+1. **Scrape trending page** — `WebFetch` → `https://github.com/trending` and `https://github.com/trending?since=weekly`. Extract repo names from the returned markdown.
+2. **Enrich each trending repo** — For every repo found on the trending page, call Octocode to build a short explanation:
+   - `githubViewRepoStructure` → understand project layout and primary language.
+   - `githubGetFileContent(path="README.md", matchString="…")` → read the first section of the README for a description of what it does and why it matters.
+   - `githubSearchCode` (optional) → spot notable patterns (e.g. `breaking`, `deprecat`, `migration`) if the repo looks like a framework or library release.
+   - Produce a 1-2 sentence summary per repo: what it is, why it's trending, and who should care.
+3. **Topic-based discovery** — `githubSearchRepositories` → Run 2-3 queries using the patterns above (AI tooling, TS/JS tooling, infra, security tools, etc.) to catch momentum that the trending page misses.
+4. **Validate top candidates** — `githubGetFileContent` → Read `CHANGELOG.md` or release notes for the strongest candidates to confirm shipped code.
+5. **Merge and deduplicate** — Combine trending-page repos with topic-discovery repos. Prefer the richer explanation from step 2 when both sources surface the same repo.
 
 ## Ranking
 
@@ -130,122 +176,52 @@ Map each research step to the right tool:
 ### Item Shape
 
 ```json
-{"source":"","title":"","date":"","dateISO":"2026-03-30","link":"","domain":"A-E","type":"release|advisory|blog|changelog|newsletter|repo","tag":"[FR]","layer":1,"whyInteresting":"","references":[{"label":"Primary source","url":"https://..."}]}
+{"source":"","title":"","date":"","dateISO":"2026-03-30","link":"","domain":"ai|devtools|web|security|repos","type":"release|advisory|blog|changelog|newsletter|repo","tag":"FR","layer":1,"whyInteresting":"","references":[{"label":"Primary source","url":"https://..."}]}
 ```
 
-## HTML Output
+## JSON + HTML Output
 
-Always assemble a self-contained report from three source files in [scripts/](scripts/):
+The canonical validator is [scripts/report-schema.mjs](scripts/report-schema.mjs).
+The builder is [scripts/build-report.mjs](scripts/build-report.mjs).
+The template at [scripts/report-template.html](scripts/report-template.html) is **self-contained** (CSS + JS already embedded). It has a single placeholder: `__REPORT_DATA__`.
 
-| File | Contains | Placeholder |
-|------|----------|-------------|
-| [report-template.html](scripts/report-template.html) | HTML shell | `__REPORT_STYLE__`, `__REPORT_SCRIPT__` |
-| [report-style.css](scripts/report-style.css) | All CSS | — |
-| [report-render.js](scripts/report-render.js) | All JS | `__REPORT_DATA__` |
+The browser-side script inside the template reads the embedded JSON from `<script id="report-data" type="application/json">` and renders the full report UI.
 
 ### Assembly steps
 
-1. Read all three files from `scripts/`.
-2. Build the JSON data object matching the schema below.
-3. In `report-render.js` content, replace `__REPORT_DATA__` with the JSON.
-4. In `report-template.html` content, replace `__REPORT_STYLE__` with the CSS and `__REPORT_SCRIPT__` with the JS (from step 3).
-5. Expand `~` to the user's home directory and write the assembled HTML to `~/tmp/{timestamp}-whats-new.html`.
-6. Create `~/tmp` first if it does not exist.
-7. Open the generated file in the default browser immediately using the host OS default-open command. Prefer a generic default-browser flow; if examples help, use `open` on macOS, `xdg-open` on Linux, and `start` or `explorer.exe` on Windows-compatible environments.
-8. Tell the user the final saved path.
+1. Build the report JSON object matching the schema in [dataStructure.md](dataStructure.md).
+2. Save the draft input to `~/tmp/{timestamp}-whats-new.raw.json`.
+3. Run:
+
+   ```bash
+   node skills/whats-new/scripts/build-report.mjs \
+     --input ~/tmp/{timestamp}-whats-new.raw.json \
+     --json-out ~/tmp/{timestamp}-whats-new.json \
+     --output ~/tmp/{timestamp}-whats-new.html \
+     --open
+   ```
+
+4. `build-report.mjs` validates and normalizes the input with [scripts/report-schema.mjs](scripts/report-schema.mjs).
+5. The script writes the canonical JSON output to `~/tmp/{timestamp}-whats-new.json`.
+6. The script copies [scripts/report-template.html](scripts/report-template.html) to `~/tmp/{timestamp}-whats-new.html`.
+7. The script reads the saved JSON output, safely escapes `<`, and replaces the literal `__REPORT_DATA__` placeholder in the copied HTML.
+8. The template JS reads the embedded JSON and renders the full report UI with search, filtering, sections, watchlist, and source audit.
+9. Tell the user both final saved paths.
 
 Use a stable timestamp such as `YYYYMMDD-HHmmss`.
 
-### JSON Schema
+If `zod` is missing in the skill folder, run `npm install --prefix skills/whats-new` once before building.
 
-```json
-{
-  "window": "Mar 24–31, 2026",
-  "windowLabel": "7d",
-  "generated": "2026-03-31",
-  "tldr": "One-line hot summary of the entire window.",
-  "domains": ["AI", "Devtools", "Web Platform", "Security", "Repos"],
-  "topItems": [{ "...same shape as section items..." }],
-  "sections": [
-    {
-      "id": "ai", "name": "AI", "icon": "A", "iconClass": "si-ai",
-      "quiet": false, "quietMsg": "",
-      "items": [
-        {
-          "tag": "FR|SEC|BREAKING",
-          "title": "...",
-          "link": "https://...",
-          "source": "source name",
-          "sourceUrl": "https://...",
-          "summary": "Why it matters. Be opinionated.",
-          "whyInteresting": "Why this is notable beyond routine release churn.",
-          "date": "Mar 30",
-          "dateISO": "2026-03-30",
-          "heat": 85,
-          "subjects": ["inference", "local-ai"],
-          "stars": "",
-          "references": [
-            { "label": "Primary source", "url": "https://..." },
-            { "label": "Validation", "url": "https://..." }
-          ]
-        }
-      ]
-    }
-  ],
-  "watchlist": [{ "title": "...", "summary": "..." }],
-  "sourcesChecked": [
-    {
-      "name": "Hacker News",
-      "url": "https://...",
-      "domain": "cross",
-      "layer": "discovery",
-      "found": 8,
-      "status": "checked",
-      "notes": "Surfaced 2 candidate items"
-    }
-  ]
-}
-```
+### Data schema
 
-### topItems
+Full Zod schema, field guide, constraints, and a compact example are in [dataStructure.md](dataStructure.md). Key rules:
 
-`topItems` are the 3-5 highest-scored items promoted to hero cards. They must **not** be duplicated inside `sections[].items` — they appear only in `topItems`.
-
-### References
-
-Every `topItems[]` and `sections[].items[]` entry must include a `references` array when evidence exists. Prefer:
-1. a primary source
-2. a validation source
-3. a strong secondary source only when it adds context
-
-Do not leave major claims with a single weak reference if stronger evidence is available.
-
-### Window date range
-
-Compute `window` from today's date minus the chosen window label:
-- `24h` → "Mar 31, 2026"
-- `7d` → "Mar 24–31, 2026"
-- `14d` → "Mar 17–31, 2026"
-- `30d` → "Mar 1–31, 2026"
-
-Use the actual current date at generation time.
-
-### Section iconClass values
-
-`si-ai`, `si-dt`, `si-web`, `si-sec`, `si-repo`
-
-### Field guide
-
-| Field | Purpose |
-|-------|---------|
-| `tldr` | One bold sentence summarizing the window. Shown as a banner. |
-| `dateISO` | ISO 8601 date (`YYYY-MM-DD`). Used for chronological sorting. The `date` field is display-only (e.g. "Mar 30"). |
-| `heat` | 0–100 hotness score. 80+ = HOT badge. Drives the left-edge color bar on cards. Based on authority, recency, severity, star velocity, and community buzz. |
-| `whyInteresting` | One short sentence on why the item is unusually notable, surprising, or worth attention now. |
-| `subjects` | 1–3 topic tags per item (e.g. `supply-chain`, `agents`, `inference`). Shown as pills. |
-| `stars` | Repo star velocity string (e.g. `"+16.3K this week"`). Green badge on card. |
-| `references` | 2-4 explicit evidence links per item when available. Shown directly on cards/heroes. |
-| `sourcesChecked` | Every source visited during research. Green dot = found items, gray = checked but empty. Include layer/status/notes when useful. Shown in collapsible panel. |
+- `topItems` (3-5 hero cards) must **not** be duplicated in `sections[].items`.
+- Every item should include 2-4 `references` when evidence exists (prefer primary + validation).
+- Every item should include `domain` so the report can label and filter hero cards correctly.
+- `heat` 80+ = HOT badge, 50-79 = WARM, <50 = no badge.
+- All 5 sections always present (set `quiet: true` + `quietMsg` when empty).
+- `window` computed from today minus chosen window label (`24h` / `7d` / `14d` / `30d`).
 
 Return 5-15 strong items, not a noisy dump. Name the source. Explain impact, not just what changed. Flag uncertainty. If a domain is quiet, say so. In `comprehensive` mode, include enough `sourcesChecked` coverage to prove the sweep happened, and make the references visibly auditable.
 

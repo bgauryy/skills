@@ -18,6 +18,17 @@ If the user says "all", "check all resources", or equivalent, sweep the full rel
 
 For GitHub-backed checks, prefer Octocode GitHub tools over browsing GitHub directly.
 
+## Source Diversity Guardrails
+
+Use these rules in every run to keep coverage unified and avoid over-concentration from one place:
+
+1. During domain-primary scans, avoid stacking one publisher. Use at most one source per publisher first, then return only if needed for confirmation.
+2. For AI specifically, treat OpenAI Blog and OpenAI Changelog as alternates by default (use both only when the item requires both product + API evidence).
+3. In the final report, keep at least 3 distinct hostnames across the top 5 kept items.
+4. Do not let one hostname contribute more than 40% of all explicit references.
+5. If an update appears in multiple aggregators, cite the original primary source plus one validation source; do not keep duplicate aggregator citations.
+6. For Repos & Releases, include at least one non-GitHub discovery source before finalizing the section.
+
 ## Comprehensive Sweep Order
 
 If the user asks for `comprehensive`, do all of the following:
@@ -43,11 +54,11 @@ For each kept item:
 
 | Domain | Primary defaults | Secondary defaults | Validation defaults |
 |--------|------------------|--------------------|---------------------|
-| **A** AI | OpenAI Blog + Changelog, Anthropic News, Google AI Blog | AINews, Latent.Space, HF Daily Papers | `huggingface/transformers`, `ollama/ollama`, `openai/openai-python` |
-| **B** Devtools | Vercel Changelog, Cloudflare Blog, Node.js Blog, Bun Blog | Changelog News, TLDR DevOps, InfoQ | `vercel/next.js`, `oven-sh/bun`, `pnpm/pnpm`, `biomejs/biome` |
-| **C** Web | Chrome Developers Blog, MDN Blog, React Blog, TC39 Proposals | JavaScript Weekly, Frontend Focus, Bytes.dev | `facebook/react`, `vitejs/vite`, `tc39/proposals`, `web-platform-dx/web-features` |
+| **A** AI | OpenAI Blog **or** OpenAI Changelog, Anthropic News, Google AI Blog | AINews, Latent.Space, HF Daily Papers | `huggingface/transformers`, `ollama/ollama`, `openai/openai-python` |
+| **B** Devtools | Vercel Changelog, Cloudflare Blog, Node.js Blog, Bun Blog | TLDR DevOps, InfoQ, The New Stack | `nodejs/node`, `oven-sh/bun`, `pnpm/pnpm`, `biomejs/biome` |
+| **C** Web | Chrome Developers Blog, WebKit Blog, MDN Blog, TC39 Proposals | JavaScript Weekly, Frontend Focus, Bytes.dev | `tc39/proposals`, `whatwg/html`, `mdn/browser-compat-data`, `web-platform-dx/web-features` |
 | **D** Security | CISA KEV, GitHub Security Advisories, NVD, OSV.dev | tl;dr sec, Krebs on Security, Risky Business | affected repo advisories, patched release notes, incident postmortems |
-| **E** Repos | GitHub Trending, GitHub Blog, Best of JS | LibHunt, npm trends, PyPI Stats | `githubSearchRepositories`, releases, merged PRs, changelogs |
+| **E** Repos | Best of JS, Socket Trending, GitHub Trending | LibHunt, npm trends, PyPI Stats | `githubSearchRepositories`, releases, merged PRs, changelogs |
 
 ---
 
@@ -146,20 +157,16 @@ Runtimes, cloud platforms, build tools, package managers, and infra changelogs.
 
 | Source | URL | Role |
 |--------|-----|------|
-| Changelog News | https://changelog.com/news | Good cross-checking feed |
 | TLDR DevOps | https://tldr.tech/devops | Discovery signal |
-| TLDR Tech | https://tldr.tech | Broad discovery |
 | InfoQ | https://www.infoq.com | Curated engineering coverage |
 | The New Stack | https://thenewstack.io | Infra/devtools context |
 | Node Weekly | https://nodeweekly.com | Node-specific recap |
 | Golang Weekly | https://golangweekly.com | Go-specific recap |
-| Changelog Podcast | https://changelog.com/podcast | Useful early signal, still verify |
 
 ### Validation
 
 | Source | URL / Repo | Use |
 |--------|------------|-----|
-| `vercel/next.js` | GitHub repo | Release proof and merged PRs |
 | `oven-sh/bun` | GitHub repo | Runtime proof and star velocity |
 | `denoland/deno` | GitHub repo | Runtime proof |
 | `nodejs/node` | GitHub repo | Release/security verification |
@@ -168,7 +175,6 @@ Runtimes, cloud platforms, build tools, package managers, and infra changelogs.
 | `biomejs/biome` | GitHub releases | Linter/formatter changes |
 | `vercel/turborepo` | GitHub releases | Monorepo tooling changes |
 | `evanw/esbuild` | GitHub releases | Bundler changes |
-| `vitejs/vite` | GitHub repo | Build-tool shifts with web overlap |
 | `docker/cli` | GitHub repo | Tooling proof |
 | `kubernetes/kubernetes` | GitHub repo | Release verification |
 | `rust-lang/rust` | GitHub repo | Toolchain proof |
@@ -181,22 +187,17 @@ Vendor release pages and changelogs for niche tools surfaced during discovery.
 
 ## C — Web Platform
 
-Browser APIs, JavaScript language proposals, CSS/platform features, and framework releases.
+Browser APIs, JavaScript language proposals, CSS/platform features, and cross-browser shipping status. Treat framework-specific sources as optional unless the user explicitly asks for them or discovery makes them clearly relevant.
 
 ### Primary
 
 | Source | URL | Why it matters |
 |--------|-----|----------------|
-| Chrome Developers Blog | https://developer.chrome.com/blog | Browser releases, DevTools, API launches |
+| Chrome Developers Blog | https://developer.chrome.com/blog | Browser releases, DevTools, API launches, perf guidance (includes web.dev) |
 | WebKit Blog | https://webkit.org/blog/ | Safari and WebKit changes |
 | MDN Blog | https://developer.mozilla.org/en-US/blog/ | Standards and compat guidance |
 | Mozilla Hacks | https://hacks.mozilla.org/ | Firefox and platform engineering |
 | TC39 Proposals | https://github.com/tc39/proposals | ECMAScript stage movement |
-| web.dev Blog | https://web.dev/blog | Performance and platform guidance |
-| React Blog | https://react.dev/blog | React releases |
-| Vue Blog | https://blog.vuejs.org/ | Vue releases |
-| Svelte Blog | https://svelte.dev/blog | Svelte/SvelteKit releases |
-| Angular Blog | https://blog.angular.dev/ | Angular releases |
 | Chrome Platform Status | https://chromestatus.com/features | Shipping status confirmation |
 | Baseline / web-platform-dx | https://github.com/web-platform-dx/web-features | Browser support confirmation |
 
@@ -206,8 +207,6 @@ Browser APIs, JavaScript language proposals, CSS/platform features, and framewor
 |--------|-----|------|
 | JavaScript Weekly | https://javascriptweekly.com | Ecosystem scan |
 | Frontend Focus | https://frontendfoc.us | Frontend scan |
-| This Week In React | https://thisweekinreact.com | React-focused coverage |
-| React Status | https://react.statuscode.com | React ecosystem scan |
 | Bytes.dev | https://bytes.dev | Digest and discovery |
 | CSS Weekly | https://css-weekly.com | CSS-specific changes |
 | Smashing Magazine Newsletter | https://www.smashingmagazine.com/the-smashing-newsletter/ | Broader frontend context |
@@ -217,22 +216,17 @@ Browser APIs, JavaScript language proposals, CSS/platform features, and framewor
 
 | Source | URL / Repo | Use |
 |--------|------------|-----|
-| `facebook/react` | GitHub repo | Release notes and merged PRs |
-| `vitejs/vite` | GitHub releases | Tooling/framework overlap |
-| `vuejs/core` | GitHub repo | Release proof |
-| `sveltejs/svelte` | GitHub repo | Release proof |
-| `nuxt/nuxt` | GitHub repo | Ecosystem shifts |
-| `angular/angular` | GitHub repo | Release proof |
-| `tailwindlabs/tailwindcss` | GitHub repo | Major CSS/tooling shifts |
 | `tc39/proposals` | GitHub repo | Stage movement proof |
 | `whatwg/html` | GitHub repo | Spec activity signal |
+| `w3c/csswg-drafts` | GitHub repo | CSS feature movement |
 | `mdn/content` | GitHub repo | Documentation/compat proof |
+| `mdn/browser-compat-data` | GitHub repo | Browser support proof |
 | `web-platform-dx/web-features` | GitHub repo | Baseline confirmation |
-| `honojs/hono` | GitHub releases | Edge/web framework momentum |
+| Chrome Platform Status | https://chromestatus.com/features | Shipping confirmation |
 
 ### Optional
 
-Niche framework blogs or browser-team posts discovered during the scan.
+Framework-specific sources only when directly relevant: React Blog, Vue Blog, Svelte Blog, Angular Blog, This Week In React, `facebook/react`, `vercel/next.js`, `vitejs/vite`, `vuejs/core`, `sveltejs/svelte`, `nuxt/nuxt`, `angular/angular`, `tailwindlabs/tailwindcss`, `honojs/hono`.
 
 ---
 
@@ -264,7 +258,6 @@ Vulnerability databases, incident reporting, exploit activity, and supply-chain 
 | BleepingComputer | https://www.bleepingcomputer.com | Incident discovery |
 | The Hacker News | https://thehackernews.com | Discovery only, verify before using |
 | TLDR InfoSec | https://tldr.tech/infosec | Discovery signal |
-| Snyk Blog | https://snyk.io/blog/ | Supply-chain context |
 | Wiz Research | https://www.wiz.io/blog | Cloud-security context |
 | Socket.dev Blog | https://socket.dev/blog | Package-ecosystem context |
 | Phylum Blog | https://blog.phylum.io/ | Supply-chain research |
@@ -293,11 +286,11 @@ Trending repositories, star velocity, changelogs, and release notes across categ
 
 | Source | URL | Why it matters |
 |--------|-----|----------------|
-| GitHub Trending | https://github.com/trending | Fresh repo momentum |
-| GitHub Blog | https://github.blog | Product and ecosystem signals |
-| GitHub Explore | https://github.com/explore | Curated ecosystem entry points |
 | Best of JS | https://bestofjs.org | Strong JS/TS signal |
 | Socket Trending | https://socket.dev/npm/category/trending | npm momentum plus risk context |
+| GitHub Trending | https://github.com/trending | Fresh repo momentum (use after non-GitHub trend checks) |
+| GitHub Blog | https://github.blog | Product and ecosystem signals |
+| GitHub Explore | https://github.com/explore | Curated ecosystem entry points |
 
 ### Secondary
 
@@ -332,6 +325,15 @@ Use these only for the initial scan and for catching cross-domain signals. They 
 
 | Source | URL | Notes |
 |--------|-----|-------|
+| Reuters Technology | https://www.reuters.com/technology/ | Top-tier business/industry reporting; broad tech signal, often earliest on company and policy moves |
+| CNBC Technology | https://www.cnbc.com/technology/ | Broad market + product + startup coverage; good for public-company and policy signal |
+| TechCrunch | https://techcrunch.com/ | Strong startup, funding, product, and AI/devtools discovery |
+| WIRED | https://www.wired.com/ | Strong long-form technology, AI, security, and culture coverage |
+| The Verge | https://www.theverge.com/ | Strong consumer tech, platform, policy, and product coverage |
+| Ars Technica | https://arstechnica.com | Strong engineering-oriented tech reporting |
+| Engadget | https://www.engadget.com | Broad product/platform discovery |
+| MIT Technology Review | https://www.technologyreview.com | Strong AI/science/industry trend coverage |
+| VentureBeat | https://venturebeat.com | Strong AI, enterprise, and startup coverage |
 | Hacker News | https://news.ycombinator.com | Best single cross-domain discovery source |
 | Hacker Newsletter | https://hackernewsletter.com | Curated HN recap |
 | TLDR Tech | https://tldr.tech | Broad, fast scan |
@@ -350,6 +352,15 @@ Use these only for the initial scan and for catching cross-domain signals. They 
 Single block for feed readers and automation.
 
 ```text
+# Top-tier tech news
+https://techcrunch.com/feed/
+https://www.wired.com/feed/rss
+https://www.theverge.com/rss/index.xml
+https://feeds.arstechnica.com/arstechnica/index
+https://www.engadget.com/rss.xml
+https://www.technologyreview.com/feed/
+https://venturebeat.com/feed
+
 # AI
 https://openai.com/blog/rss.xml
 https://www.anthropic.com/rss.xml
@@ -373,11 +384,11 @@ https://github.com/vercel/turborepo/releases.atom
 
 # Web
 https://developer.chrome.com/blog/feed.xml
+https://web.dev/feed.xml
 https://webkit.org/feed/
 https://hacks.mozilla.org/feed/
 https://javascriptweekly.com/rss/
 https://frontendfoc.us/rss/
-https://web.dev/feed.xml
 https://github.com/honojs/hono/releases.atom
 
 # Security
@@ -388,6 +399,10 @@ https://feeds.feedburner.com/TheHackersNews
 https://www.bleepingcomputer.com/feed/
 https://snyk.io/blog/feed/
 https://blog.phylum.io/rss/
+
+# Web-only during last validation on 2026-04-01 (no confirmed official public RSS found)
+# https://www.reuters.com/technology/
+# https://www.cnbc.com/technology/
 ```
 
 ---

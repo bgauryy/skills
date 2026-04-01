@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What's New Report</title>
+    <style>
+      :root {
+        --bg: #f5f0e5;
+        --bg-2: #fffaf1;
+        --surface: rgba(255, 250, 241, 0.88);
+        --surface-strong: #fffdf8;
+        --ink: #1d252f;
+        --muted: #5b6776;
+        --line: rgba(29, 37, 47, 0.11);
+        --shadow: 0 24px 60px rgba(52, 42, 26, 0.12);
+        --radius-xl: 28px;
+        --radius-lg: 20px;
+        --radius-md: 14px;
+        --hero-accent: #c66132;
+        --hero-accent-2: #0f766e;
+        --ai: #0f766e;
+        --devtools: #b45309;
+        --web: #2563eb;
+        --security: #b42318;
+        --repos: #8b5e1a;
+        --neutral: #475569;
+        --hot: #b42318;
+        --warm: #c76b1c;
+        --fresh: #2563eb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(198, 97, 50, 0.18), transparent 28rem),
+          radial-gradient(circle at top right, rgba(15, 118, 110, 0.16), transparent 30rem),
+          linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 48%, #f7f3eb 100%);
+        min-height: 100vh;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(29, 37, 47, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(29, 37, 47, 0.03) 1px, transparent 1px);
+        background-size: 32px 32px;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 78%);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .page {
+        width: min(1320px, calc(100vw - 32px));
+        margin: 0 auto;
+        padding: 24px 0 56px;
+      }
+
+      .stack {
+        display: grid;
+        gap: 20px;
+      }
+
+      .hero,
+      .panel,
+      .section-card,
+      .source-audit,
+      .watchlist-card {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-xl);
+        background: var(--surface);
+        backdrop-filter: blur(18px);
+        box-shadow: var(--shadow);
+      }
+
+      .hero {
+        padding: 28px;
+      }
+
+      .hero::after,
+      .panel::after,
+      .section-card::after,
+      .source-audit::after,
+      .watchlist-card::after {
+        content: "";
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--hero-accent), rgba(15, 118, 110, 0.8), rgba(37, 99, 235, 0.55));
+      }
+
+      .hero-grid {
+        display: grid;
+        gap: 24px;
+        grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
+        align-items: start;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.62);
+        border: 1px solid rgba(29, 37, 47, 0.08);
+      }
+
+      .hero h1,
+      .section-title,
+      .item-title,
+      .watchlist-title {
+        margin: 0;
+        font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+        letter-spacing: -0.03em;
+      }
+
+      .hero h1 {
+        margin-top: 18px;
+        font-size: clamp(2.6rem, 5vw, 4.7rem);
+        line-height: 0.95;
+        max-width: 11ch;
+      }
+
+      .hero-copy {
+        margin-top: 18px;
+        max-width: 62ch;
+        color: var(--muted);
+        font-size: 1.03rem;
+        line-height: 1.65;
+      }
+
+      .hero-copy strong {
+        color: var(--ink);
+      }
+
+      .meta-row,
+      .stat-grid,
+      .toolbar,
+      .top-grid,
+      .section-list,
+      .watchlist-grid,
+      .source-grid,
+      .pill-row,
+      .card-meta,
+      .references,
+      .section-head {
+        display: grid;
+        gap: 12px;
+      }
+
+      .meta-row {
+        margin-top: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      }
+
+      .meta-chip,
+      .domain-button,
+      .tag-pill,
+      .micro-pill,
+      .heat-pill,
+      .status-pill,
+      .layer-pill,
+      .subject-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+        max-width: 100%;
+        border-radius: 999px;
+        padding: 8px 12px;
+        border: 1px solid rgba(29, 37, 47, 0.08);
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--ink);
+        font-size: 0.86rem;
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      .meta-chip strong {
+        font-size: 1.02rem;
+      }
+
+      .stats-panel {
+        padding: 22px;
+        border-radius: var(--radius-lg);
+        background:
+          linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(255, 250, 241, 0.74)),
+          radial-gradient(circle at top right, rgba(15, 118, 110, 0.14), transparent 14rem);
+        border: 1px solid rgba(29, 37, 47, 0.07);
+      }
+
+      .stats-panel h2 {
+        margin: 0;
+        font-size: 1.15rem;
+        letter-spacing: -0.02em;
+      }
+
+      .stats-sub {
+        margin-top: 8px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .stat-grid {
+        margin-top: 18px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stat-card {
+        padding: 16px;
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.76);
+        border: 1px solid rgba(29, 37, 47, 0.07);
+      }
+
+      .stat-value {
+        font-size: 2rem;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        font-weight: 700;
+      }
+
+      .stat-label {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .coverage-bars {
+        margin-top: 18px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .coverage-details {
+        margin-top: 18px;
+      }
+
+      .coverage-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        border: 1px solid rgba(29, 37, 47, 0.08);
+        background: rgba(255, 255, 255, 0.68);
+        color: var(--muted);
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .coverage-summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .coverage-summary strong {
+        color: var(--ink);
+        font-size: 0.95rem;
+      }
+
+      .coverage-summary span {
+        font-size: 0.84rem;
+      }
+
+      .coverage-row {
+        display: grid;
+        grid-template-columns: 72px 1fr auto;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .coverage-track {
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(29, 37, 47, 0.08);
+        overflow: hidden;
+      }
+
+      .coverage-fill {
+        height: 100%;
+        border-radius: inherit;
+      }
+
+      .toolbar {
+        position: sticky;
+        top: 14px;
+        z-index: 10;
+        padding: 14px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(29, 37, 47, 0.08);
+        background: rgba(255, 253, 248, 0.8);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 16px 36px rgba(52, 42, 26, 0.08);
+      }
+
+      .search-wrap {
+        position: relative;
+      }
+
+      .search-input {
+        width: 100%;
+        border: 1px solid rgba(29, 37, 47, 0.12);
+        background: rgba(255, 255, 255, 0.84);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 14px 18px 14px 46px;
+        outline: none;
+        transition: border-color 140ms ease, box-shadow 140ms ease;
+      }
+
+      .search-input:focus {
+        border-color: rgba(15, 118, 110, 0.46);
+        box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12);
+      }
+
+      .search-icon {
+        position: absolute;
+        inset: 50% auto auto 16px;
+        transform: translateY(-50%);
+        color: var(--muted);
+      }
+
+      .filter-strip {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      .toolbar-side {
+        display: grid;
+        gap: 10px;
+        justify-items: end;
+      }
+
+      .domain-button {
+        cursor: pointer;
+        transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+      }
+
+      .domain-button:hover,
+      .domain-button:focus-visible {
+        transform: translateY(-1px);
+        border-color: rgba(29, 37, 47, 0.14);
+      }
+
+      .domain-button.is-active {
+        color: white;
+        border-color: transparent;
+        box-shadow: 0 10px 24px rgba(29, 37, 47, 0.16);
+      }
+
+      .domain-button[data-domain="all"].is-active {
+        background: linear-gradient(135deg, var(--hero-accent), var(--hero-accent-2));
+      }
+
+      .domain-button[data-domain="ai"].is-active {
+        background: var(--ai);
+      }
+
+      .domain-button[data-domain="devtools"].is-active {
+        background: var(--devtools);
+      }
+
+      .domain-button[data-domain="web"].is-active {
+        background: var(--web);
+      }
+
+      .domain-button[data-domain="security"].is-active {
+        background: var(--security);
+      }
+
+      .domain-button[data-domain="repos"].is-active {
+        background: var(--repos);
+      }
+
+      .results-copy {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .toolbar-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      .clear-filters {
+        border: 0;
+        background: none;
+        color: var(--hero-accent);
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0;
+      }
+
+      .clear-filters:hover,
+      .clear-filters:focus-visible {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .panel {
+        padding: 24px;
+      }
+
+      .panel h2 {
+        margin: 0;
+        font-size: clamp(1.8rem, 3vw, 2.4rem);
+        letter-spacing: -0.03em;
+      }
+
+      .panel-copy {
+        margin-top: 8px;
+        color: var(--muted);
+        max-width: 62ch;
+        line-height: 1.6;
+      }
+
+      .top-grid,
+      .section-list,
+      .watchlist-grid,
+      .source-grid {
+        margin-top: 20px;
+      }
+
+      .top-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+
+      .section-list {
+        grid-template-columns: 1fr;
+      }
+
+      .section-card {
+        padding: 24px;
+        scroll-margin-top: 92px;
+      }
+
+      .section-head {
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+      }
+
+      .section-badge {
+        width: 52px;
+        height: 52px;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(29, 37, 47, 0.08);
+        font-weight: 700;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      }
+
+      .section-kicker {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .section-title {
+        font-size: clamp(1.8rem, 3vw, 2.3rem);
+        line-height: 1;
+      }
+
+      .section-items {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+        gap: 16px;
+      }
+
+      .item-card {
+        position: relative;
+        padding: 18px;
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(29, 37, 47, 0.08);
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: 0 12px 28px rgba(52, 42, 26, 0.08);
+        animation: rise 460ms ease both;
+        animation-delay: calc(var(--delay, 0) * 40ms);
+      }
+
+      .item-card::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 4px;
+        border-radius: inherit;
+      }
+
+      .item-card.domain-ai::before { background: linear-gradient(90deg, rgba(15, 118, 110, 0.95), rgba(15, 118, 110, 0.35)); }
+      .item-card.domain-devtools::before { background: linear-gradient(90deg, rgba(180, 83, 9, 0.95), rgba(180, 83, 9, 0.35)); }
+      .item-card.domain-web::before { background: linear-gradient(90deg, rgba(37, 99, 235, 0.95), rgba(37, 99, 235, 0.35)); }
+      .item-card.domain-security::before { background: linear-gradient(90deg, rgba(180, 35, 24, 0.95), rgba(180, 35, 24, 0.35)); }
+      .item-card.domain-repos::before { background: linear-gradient(90deg, rgba(139, 94, 26, 0.95), rgba(139, 94, 26, 0.35)); }
+      .item-card.domain-neutral::before { background: linear-gradient(90deg, rgba(71, 85, 105, 0.95), rgba(71, 85, 105, 0.35)); }
+
+      .item-card.featured {
+        padding: 22px;
+      }
+
+      .item-topline,
+      .card-meta,
+      .pill-row,
+      .references,
+      .watchlist-link {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .item-topline {
+        justify-content: space-between;
+      }
+
+      .micro-pill,
+      .subject-pill {
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .tag-pill {
+        color: white;
+        border: 0;
+        font-weight: 700;
+      }
+
+      .tag-pill[data-tag="FR"] { background: linear-gradient(135deg, #0f766e, #0b5d57); }
+      .tag-pill[data-tag="SEC"] { background: linear-gradient(135deg, #b42318, #8e1d14); }
+      .tag-pill[data-tag="BREAKING"] { background: linear-gradient(135deg, #c66132, #a14d27); }
+
+      .heat-pill[data-heat="hot"] {
+        background: rgba(180, 35, 24, 0.1);
+        color: var(--hot);
+      }
+
+      .heat-pill[data-heat="warm"] {
+        background: rgba(199, 107, 28, 0.12);
+        color: var(--warm);
+      }
+
+      .heat-pill[data-heat="fresh"] {
+        background: rgba(37, 99, 235, 0.1);
+        color: var(--fresh);
+      }
+
+      .item-title {
+        margin-top: 14px;
+        font-size: 1.45rem;
+        line-height: 1.08;
+      }
+
+      .item-title a {
+        text-decoration: none;
+      }
+
+      .item-title a:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+      }
+
+      .item-summary {
+        margin-top: 12px;
+        color: var(--ink);
+        line-height: 1.62;
+      }
+
+      .item-interesting {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        color: var(--ink);
+        background: rgba(198, 97, 50, 0.08);
+        border: 1px solid rgba(198, 97, 50, 0.14);
+        line-height: 1.5;
+      }
+
+      .item-interesting strong {
+        color: var(--hero-accent);
+      }
+
+      .card-meta {
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .references {
+        margin-top: 14px;
+      }
+
+      .references details {
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid rgba(29, 37, 47, 0.08);
+        background: rgba(255, 255, 255, 0.68);
+      }
+
+      .references summary,
+      .audit-summary {
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .references summary::-webkit-details-marker,
+      .audit-summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .references summary {
+        padding: 12px 14px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .references ul {
+        margin: 0;
+        padding: 0 14px 14px 32px;
+        color: var(--muted);
+      }
+
+      .references li + li {
+        margin-top: 8px;
+      }
+
+      .quiet-card,
+      .empty-card {
+        padding: 18px;
+        border-radius: var(--radius-lg);
+        border: 1px dashed rgba(29, 37, 47, 0.18);
+        background: rgba(255, 255, 255, 0.54);
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .watchlist-grid {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+
+      .watchlist-card {
+        padding: 20px;
+      }
+
+      .watchlist-title {
+        font-size: 1.35rem;
+        line-height: 1.1;
+      }
+
+      .watchlist-copy {
+        margin-top: 10px;
+        color: var(--muted);
+        line-height: 1.58;
+      }
+
+      .watchlist-link {
+        margin-top: 14px;
+      }
+
+      .watchlist-link a {
+        text-decoration: none;
+        color: var(--hero-accent);
+        font-weight: 600;
+      }
+
+      .source-audit {
+        padding: 24px;
+      }
+
+      .source-audit details {
+        margin-top: 18px;
+      }
+
+      .audit-summary {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 14px;
+        align-items: center;
+        padding: 18px 20px;
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(29, 37, 47, 0.07);
+      }
+
+      .audit-summary strong {
+        font-size: 1.08rem;
+      }
+
+      .audit-copy {
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .source-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      }
+
+      .source-row {
+        padding: 16px;
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(29, 37, 47, 0.08);
+        background: rgba(255, 255, 255, 0.7);
+      }
+
+      .source-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: start;
+      }
+
+      .source-name {
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .source-name:hover {
+        text-decoration: underline;
+      }
+
+      .source-notes {
+        margin-top: 10px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .status-pill[data-status="checked"] {
+        background: rgba(15, 118, 110, 0.1);
+        color: var(--ai);
+      }
+
+      .status-pill[data-status="skipped"],
+      .status-pill[data-status="timeout"] {
+        background: rgba(199, 107, 28, 0.12);
+        color: var(--warm);
+      }
+
+      .status-pill[data-status="auth-wall"],
+      .status-pill[data-status="error"] {
+        background: rgba(180, 35, 24, 0.1);
+        color: var(--security);
+      }
+
+      .layer-pill[data-layer="primary"],
+      .layer-pill[data-layer="validation"] {
+        background: rgba(37, 99, 235, 0.08);
+        color: var(--web);
+      }
+
+      .layer-pill[data-layer="secondary"],
+      .layer-pill[data-layer="optional"] {
+        background: rgba(139, 94, 26, 0.1);
+        color: var(--repos);
+      }
+
+      .layer-pill[data-layer="discovery"] {
+        background: rgba(71, 85, 105, 0.12);
+        color: var(--neutral);
+      }
+
+      .footer-note {
+        margin-top: 8px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .fatal {
+        max-width: 760px;
+        margin: 7vh auto 0;
+        padding: 28px;
+      }
+
+      .fatal h1 {
+        margin: 0 0 10px;
+        font-size: clamp(2rem, 5vw, 3.2rem);
+      }
+
+      .fatal pre {
+        margin: 16px 0 0;
+        padding: 16px;
+        overflow: auto;
+        border-radius: 16px;
+        background: rgba(29, 37, 47, 0.94);
+        color: #f8fafc;
+      }
+
+      @keyframes rise {
+        from {
+          transform: translateY(8px);
+        }
+        to {
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 980px) {
+        .hero-grid,
+        .toolbar {
+          grid-template-columns: 1fr;
+        }
+
+        .filter-strip {
+          justify-content: flex-start;
+        }
+
+        .toolbar-side,
+        .toolbar-meta {
+          justify-items: stretch;
+          justify-content: flex-start;
+        }
+
+        .stats-sub {
+          display: none;
+        }
+
+        .coverage-details {
+          margin-top: 14px;
+        }
+
+        .section-head {
+          grid-template-columns: auto 1fr;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .page {
+          width: min(100vw - 20px, 1320px);
+          padding-top: 10px;
+        }
+
+        .hero,
+        .panel,
+        .section-card,
+        .source-audit,
+        .watchlist-card {
+          border-radius: 22px;
+        }
+
+        .hero,
+        .panel,
+        .section-card,
+        .source-audit {
+          padding: 18px;
+        }
+
+        .top-grid,
+        .section-items,
+        .source-grid,
+        .watchlist-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stat-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .stat-card {
+          padding: 14px;
+        }
+
+        .stat-value {
+          font-size: 1.55rem;
+        }
+
+        .coverage-row {
+          grid-template-columns: 64px 1fr auto;
+        }
+
+        .toolbar-meta {
+          align-items: flex-start;
+        }
+
+        .audit-summary,
+        .source-head,
+        .item-topline {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .stat-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .meta-row {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div id="app"></div>
+    </main>
+
+    <script id="report-data" type="application/json">__REPORT_DATA__</script>
+    <script>
+      (() => {
+        const ORDER = ["ai", "devtools", "web", "security", "repos"];
+        const DOMAIN_META = {
+          ai: { label: "AI", icon: "A", className: "domain-ai", color: "var(--ai)" },
+          devtools: { label: "Devtools", icon: "D", className: "domain-devtools", color: "var(--devtools)" },
+          web: { label: "Web Platform", icon: "W", className: "domain-web", color: "var(--web)" },
+          security: { label: "Security", icon: "S", className: "domain-security", color: "var(--security)" },
+          repos: { label: "Repos", icon: "R", className: "domain-repos", color: "var(--repos)" },
+          cross: { label: "Cross-domain", icon: "C", className: "domain-neutral", color: "var(--neutral)" },
+          unknown: { label: "General", icon: "G", className: "domain-neutral", color: "var(--neutral)" }
+        };
+
+        const app = document.getElementById("app");
+        const raw = document.getElementById("report-data").textContent.trim();
+        const state = { query: "", domain: "all" };
+        let lastSearchSnapshot = null;
+
+        let report;
+
+        try {
+          report = JSON.parse(raw);
+        } catch (error) {
+          renderFatal("Could not parse report data.", String(error));
+          return;
+        }
+
+        function renderFatal(title, detail) {
+          app.innerHTML = "";
+          const card = create("section", "panel fatal");
+          const h1 = create("h1", "", title);
+          const p = create("p", "hero-copy", "The report template loaded, but the embedded data payload was invalid.");
+          const pre = create("pre");
+          pre.textContent = detail;
+          card.append(h1, p, pre);
+          app.append(card);
+        }
+
+        function create(tag, className, text) {
+          const node = document.createElement(tag);
+          if (className) node.className = className;
+          if (text !== undefined) node.textContent = text;
+          return node;
+        }
+
+        function safeArray(value) {
+          return Array.isArray(value) ? value : [];
+        }
+
+        function cleanTag(tag) {
+          return String(tag || "FR").replace(/\[|\]/g, "").toUpperCase();
+        }
+
+        function heatState(value) {
+          if (value >= 80) return "hot";
+          if (value >= 50) return "warm";
+          return "fresh";
+        }
+
+        function domainMeta(id) {
+          return DOMAIN_META[id] || DOMAIN_META.unknown;
+        }
+
+        function formatGenerated(dateString) {
+          if (!dateString) return "Unknown";
+          const date = new Date(dateString);
+          if (Number.isNaN(date.getTime())) return dateString;
+          return new Intl.DateTimeFormat(undefined, {
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+          }).format(date);
+        }
+
+        function normalizeItem(item, fallbackDomain) {
+          const domain = item && item.domain ? item.domain : (fallbackDomain || "unknown");
+          return {
+            domain,
+            type: item && item.type ? item.type : "blog",
+            tag: cleanTag(item && item.tag),
+            title: item && item.title ? item.title : "Untitled item",
+            link: item && item.link ? item.link : "#",
+            source: item && item.source ? item.source : "Unknown source",
+            sourceUrl: item && item.sourceUrl ? item.sourceUrl : "",
+            summary: item && item.summary ? item.summary : "",
+            whyInteresting: item && item.whyInteresting ? item.whyInteresting : "",
+            date: item && item.date ? item.date : "",
+            dateISO: item && item.dateISO ? item.dateISO : "",
+            heat: Number.isFinite(item && item.heat) ? item.heat : 0,
+            layer: Number.isFinite(item && item.layer) ? item.layer : null,
+            subjects: safeArray(item && item.subjects).filter(Boolean).slice(0, 3),
+            stars: item && item.stars ? item.stars : "",
+            references: safeArray(item && item.references).filter((ref) => ref && ref.label && ref.url).slice(0, 4)
+          };
+        }
+
+        function normalizeSections() {
+          const incoming = new Map(safeArray(report.sections).map((section) => [section.id, section]));
+          return ORDER.map((id) => {
+            const section = incoming.get(id) || {};
+            const meta = domainMeta(id);
+            return {
+              id,
+              name: section.name || meta.label,
+              icon: section.icon || meta.icon,
+              iconClass: section.iconClass || "",
+              quiet: Boolean(section.quiet),
+              quietMsg: section.quietMsg || `No notable ${meta.label.toLowerCase()} updates in this window.`,
+              items: safeArray(section.items).map((item) => normalizeItem(item, id))
+            };
+          });
+        }
+
+        function normalizeTopItems() {
+          return safeArray(report.topItems).map((item) => normalizeItem(item));
+        }
+
+        function allItems(sections, topItems) {
+          return topItems.concat(sections.flatMap((section) => section.items));
+        }
+
+        function domainCounts(items) {
+          return items.reduce((acc, item) => {
+            const key = item && item.domain ? item.domain : "unknown";
+            acc[key] = (acc[key] || 0) + 1;
+            return acc;
+          }, {});
+        }
+
+        function itemSearchText(item) {
+          return [
+            item.title,
+            item.source,
+            item.summary,
+            item.whyInteresting,
+            item.type,
+            item.domain,
+            item.tag,
+            item.subjects.join(" ")
+          ].join(" ").toLowerCase();
+        }
+
+        function queryMatches(item) {
+          const query = state.query.trim().toLowerCase();
+          return !query || itemSearchText(item).includes(query);
+        }
+
+        function itemMatches(item) {
+          const domainPass = state.domain === "all" || item.domain === state.domain;
+          return domainPass && queryMatches(item);
+        }
+
+        function filteredSections(sections) {
+          const hasQuery = Boolean(state.query.trim());
+          const hasDomainFilter = state.domain !== "all";
+
+          return sections
+            .map((section) => ({
+              ...section,
+              items: section.items.filter(itemMatches)
+            }))
+            .filter((section) => {
+              if (section.items.length > 0) return true;
+              if (!hasQuery && hasDomainFilter && state.domain === section.id && section.quiet) return true;
+              return !hasQuery && !hasDomainFilter;
+            });
+        }
+
+        function hasActiveFilters() {
+          return state.domain !== "all" || Boolean(state.query.trim());
+        }
+
+        function captureSearchSnapshot(explicitTarget) {
+          const target = explicitTarget || document.activeElement;
+          if (!(target instanceof HTMLInputElement) || !target.classList.contains("search-input")) {
+            return null;
+          }
+
+          return {
+            start: target.selectionStart ?? state.query.length,
+            end: target.selectionEnd ?? state.query.length
+          };
+        }
+
+        function restoreSearchSnapshot() {
+          if (!lastSearchSnapshot) return;
+          const input = app.querySelector(".search-input");
+          if (!(input instanceof HTMLInputElement)) return;
+          input.focus({ preventScroll: true });
+          input.setSelectionRange(lastSearchSnapshot.start, lastSearchSnapshot.end);
+          lastSearchSnapshot = null;
+        }
+
+        function computeStats(sections, topItems, items) {
+          const totalReferences = items.reduce((sum, item) => sum + item.references.length, 0);
+          const hotItems = items.filter((item) => item.heat >= 80).length;
+          const surfacedDomains = new Set(items.map((item) => item.domain).filter((domain) => ORDER.includes(domain))).size;
+          const sources = safeArray(report.sourcesChecked);
+          const statusCounts = sources.reduce((acc, source) => {
+            const status = source && source.status ? source.status : "checked";
+            acc[status] = (acc[status] || 0) + 1;
+            return acc;
+          }, {});
+          return {
+            totalItems: items.length,
+            topItems: topItems.length,
+            totalReferences,
+            hotItems,
+            surfacedDomains,
+            checkedSources: sources.length,
+            statusCounts
+          };
+        }
+
+        function render() {
+          const sections = normalizeSections();
+          const topItems = normalizeTopItems();
+          const mergedItems = allItems(sections, topItems);
+          const countsByDomain = domainCounts(mergedItems);
+          const toolbarCounts = {
+            all: mergedItems.filter(queryMatches).length
+          };
+          ORDER.forEach((id) => {
+            toolbarCounts[id] = mergedItems.filter((item) => item.domain === id && queryMatches(item)).length;
+          });
+          const filteredTopItems = topItems.filter(itemMatches);
+          const visibleSections = filteredSections(sections);
+          const filteredCount = filteredTopItems.length + visibleSections.reduce((sum, section) => sum + section.items.length, 0);
+          const stats = computeStats(sections, topItems, mergedItems);
+          const activeFilters = hasActiveFilters();
+
+          app.innerHTML = "";
+
+          const topPanel = renderTopItems(filteredTopItems, activeFilters);
+          const sectionPanel = renderSections(visibleSections);
+          const emptyPanel = filteredCount === 0 ? renderZeroState() : null;
+
+          app.append(
+            renderHero(sections, stats, countsByDomain),
+            renderToolbar(sections, filteredCount, toolbarCounts, activeFilters),
+            ...(topPanel ? [topPanel] : []),
+            ...(sectionPanel ? [sectionPanel] : []),
+            ...(emptyPanel ? [emptyPanel] : []),
+            renderWatchlist(),
+            renderSources(),
+            renderFooter()
+          );
+
+          restoreSearchSnapshot();
+        }
+
+        function renderHero(sections, stats, countsByDomain) {
+          const hero = create("section", "hero");
+          const grid = create("div", "hero-grid");
+
+          const left = create("div");
+          const eyebrow = create("div", "eyebrow", "Structured Weekly Radar");
+          const title = create("h1", "", "What Changed, Why It Matters, What To Watch.");
+          const copy = create("p", "hero-copy");
+          const strong = create("strong", "", report.tldr || "High-signal developments across AI, developer tools, web platform, security, and repos.");
+          copy.append(strong, document.createTextNode(" This report blends headline momentum, shipped-code validation, and auditable references so users can skim quickly or drill into evidence."));
+
+          const metaRow = create("div", "meta-row");
+          metaRow.append(
+            metaChip("Window", report.window || report.windowLabel || "Unknown"),
+            metaChip("Generated", formatGenerated(report.generated)),
+            metaChip("Range", String(report.windowLabel || "custom").toUpperCase()),
+            metaChip("Proof", `${stats.totalReferences} refs`)
+          );
+
+          left.append(eyebrow, title, copy, metaRow);
+
+          const right = create("aside", "stats-panel");
+          right.append(
+            create("h2", "", "Scan Health"),
+            create("p", "stats-sub", "The report is built to feel editorial on the surface and fully auditable underneath. These numbers summarize the sweep and the final signal density.")
+          );
+
+          const statGrid = create("div", "stat-grid");
+          statGrid.append(
+            statCard(stats.totalItems, "Total surfaced items"),
+            statCard(stats.topItems, "Hero cards"),
+            statCard(stats.checkedSources, "Sources checked"),
+            statCard(stats.hotItems, "HOT items")
+          );
+          right.append(statGrid);
+
+          const coverageDetails = create("details", "coverage-details");
+          coverageDetails.open = window.matchMedia("(min-width: 981px)").matches;
+          const coverageSummary = create("summary", "coverage-summary");
+          coverageSummary.append(
+            create("strong", "", "Coverage by domain"),
+            create("span", "", "Open distribution")
+          );
+
+          const bars = create("div", "coverage-bars");
+          const maxCount = Math.max(1, ...ORDER.map((id) => countsByDomain[id] || 0));
+          sections.forEach((section) => {
+            const meta = domainMeta(section.id);
+            const row = create("div", "coverage-row");
+            const label = create("span", "", meta.label);
+            const track = create("div", "coverage-track");
+            const fill = create("div", "coverage-fill");
+            const count = countsByDomain[section.id] || 0;
+            fill.style.width = `${(count / maxCount) * 100}%`;
+            fill.style.background = `linear-gradient(90deg, ${meta.color}, rgba(255,255,255,0.75))`;
+            track.append(fill);
+            const value = create("span", "", `${count}`);
+            row.append(label, track, value);
+            bars.append(row);
+          });
+          coverageDetails.append(coverageSummary, bars);
+          right.append(coverageDetails);
+
+          grid.append(left, right);
+          hero.append(grid);
+          return hero;
+        }
+
+        function metaChip(label, value) {
+          const chip = create("div", "meta-chip");
+          const strong = create("strong", "", value);
+          const span = create("span", "", label);
+          chip.append(strong, span);
+          return chip;
+        }
+
+        function statCard(value, label) {
+          const card = create("div", "stat-card");
+          card.append(create("div", "stat-value", String(value)), create("div", "stat-label", label));
+          return card;
+        }
+
+        function renderToolbar(sections, filteredCount, toolbarCounts, activeFilters) {
+          const bar = create("section", "toolbar");
+
+          const searchWrap = create("div", "search-wrap");
+          const icon = create("div", "search-icon", "⌕");
+          const input = create("input", "search-input");
+          input.type = "search";
+          input.placeholder = "Search titles, sources, subjects, tags";
+          input.value = state.query;
+          input.setAttribute("aria-label", "Search report");
+          input.addEventListener("input", (event) => {
+            state.query = event.target.value || "";
+            lastSearchSnapshot = captureSearchSnapshot(event.target);
+            render();
+          });
+          searchWrap.append(icon, input);
+
+          const right = create("div", "toolbar-side");
+          const filters = create("div", "filter-strip");
+
+          const allButton = filterButton("all", "All", toolbarCounts.all || 0);
+          filters.append(allButton);
+
+          sections.forEach((section) => {
+            filters.append(filterButton(section.id, domainMeta(section.id).label, toolbarCounts[section.id] || 0));
+          });
+
+          const meta = create("div", "toolbar-meta");
+          const copy = create("div", "results-copy", `${filteredCount} visible item${filteredCount === 1 ? "" : "s"}`);
+          meta.append(copy);
+
+          if (activeFilters) {
+            const clear = create("button", "clear-filters", "Clear filters");
+            clear.type = "button";
+            clear.addEventListener("click", () => {
+              state.query = "";
+              state.domain = "all";
+              lastSearchSnapshot = { start: 0, end: 0 };
+              render();
+            });
+            meta.append(clear);
+          }
+
+          right.append(filters, meta);
+          bar.append(searchWrap, right);
+          return bar;
+        }
+
+        function filterButton(domain, label, count) {
+          const button = create("button", "domain-button");
+          button.type = "button";
+          button.dataset.domain = domain;
+          button.classList.toggle("is-active", state.domain === domain);
+          button.append(create("span", "", label), create("span", "micro-pill", String(count)));
+          button.addEventListener("click", () => {
+            state.domain = domain;
+            render();
+          });
+          return button;
+        }
+
+        function renderTopItems(items, activeFilters) {
+          if (!items.length && activeFilters) {
+            return null;
+          }
+
+          const panel = create("section", "panel");
+          panel.append(
+            create("h2", "", "Frontier Moves"),
+            create("p", "panel-copy", "The strongest stories in the window. These are designed to be skimmed first, with references available on every card.")
+          );
+
+          if (!items.length) {
+            panel.append(create("div", "empty-card", "No hero cards match the current filter. Clear the search or switch domains to see more."));
+            return panel;
+          }
+
+          const grid = create("div", "top-grid");
+          items.forEach((item, index) => {
+            grid.append(renderItemCard(item, true, index));
+          });
+          panel.append(grid);
+          return panel;
+        }
+
+        function renderSections(sections) {
+          if (!sections.length) {
+            return null;
+          }
+
+          const wrap = create("div", "stack");
+          sections.forEach((section) => {
+            const meta = domainMeta(section.id);
+            const card = create("section", "section-card");
+            card.id = section.id;
+
+            const head = create("div", "section-head");
+            const badge = create("div", "section-badge", section.icon || meta.icon);
+            badge.style.color = meta.color;
+
+            const titleWrap = create("div");
+            titleWrap.append(
+              create("div", "section-kicker", section.quiet ? "Quiet section" : `${section.items.length} item${section.items.length === 1 ? "" : "s"}`),
+              create("h2", "section-title", section.name)
+            );
+
+            const pillRow = create("div", "pill-row");
+            pillRow.append(domainPill(section.id));
+            head.append(badge, titleWrap, pillRow);
+            card.append(head);
+
+            if (section.quiet && !section.items.length) {
+              card.append(create("div", "quiet-card", section.quietMsg || "Nothing notable in this section for the selected window."));
+              wrap.append(card);
+              return;
+            }
+
+            const items = create("div", "section-items");
+            section.items.forEach((item, index) => {
+              items.append(renderItemCard(item, false, index));
+            });
+            card.append(items);
+            wrap.append(card);
+          });
+          return wrap;
+        }
+
+        function renderZeroState() {
+          const panel = create("section", "panel");
+          panel.append(
+            create("h2", "", "No Matches Yet"),
+            create("p", "panel-copy", "Nothing in this report matches the current filter set. Clear the search or switch back to all domains to reopen the full sweep.")
+          );
+
+          const card = create("div", "empty-card");
+          const button = create("button", "clear-filters", "Reset search and domain");
+          button.type = "button";
+          button.addEventListener("click", () => {
+            state.query = "";
+            state.domain = "all";
+            lastSearchSnapshot = { start: 0, end: 0 };
+            render();
+          });
+          card.append(button);
+          panel.append(card);
+          return panel;
+        }
+
+        function domainPill(domainId) {
+          const meta = domainMeta(domainId);
+          const pill = create("div", "micro-pill");
+          pill.textContent = meta.label;
+          pill.style.color = meta.color;
+          pill.style.borderColor = "rgba(29, 37, 47, 0.08)";
+          return pill;
+        }
+
+        function renderItemCard(item, featured, index) {
+          const meta = domainMeta(item.domain);
+          const card = create("article", `item-card ${meta.className}${featured ? " featured" : ""}`);
+          card.style.setProperty("--delay", String(index));
+
+          const top = create("div", "item-topline");
+          const left = create("div", "pill-row");
+          left.append(tagPill(item.tag), domainPill(item.domain), microPill(item.type));
+
+          const right = create("div", "pill-row");
+          right.append(heatPill(item.heat), microPill(item.date || item.dateISO || "Undated"));
+          top.append(left, right);
+
+          const sourceRow = create("div", "card-meta");
+          sourceRow.append(sourceNode(item));
+          if (item.stars) sourceRow.append(microPill(item.stars));
+
+          const title = create("h3", "item-title");
+          const link = create("a", "", item.title);
+          link.href = item.link;
+          link.target = "_blank";
+          link.rel = "noreferrer noopener";
+          title.append(link);
+
+          const summary = create("p", "item-summary", item.summary);
+
+          card.append(top, sourceRow, title, summary);
+
+          if (item.whyInteresting) {
+            const why = create("div", "item-interesting");
+            const label = create("strong", "", "Why this matters: ");
+            why.append(label, document.createTextNode(item.whyInteresting));
+            card.append(why);
+          }
+
+          if (item.subjects.length) {
+            const subjects = create("div", "card-meta");
+            item.subjects.forEach((subject) => subjects.append(subjectPill(subject)));
+            card.append(subjects);
+          }
+
+          if (item.references.length) {
+            card.append(referenceBlock(item.references));
+          }
+
+          return card;
+        }
+
+        function sourceNode(item) {
+          if (item.sourceUrl) {
+            const anchor = create("a", "micro-pill");
+            anchor.href = item.sourceUrl;
+            anchor.target = "_blank";
+            anchor.rel = "noreferrer noopener";
+            anchor.textContent = item.source;
+            return anchor;
+          }
+          return microPill(item.source);
+        }
+
+        function microPill(value) {
+          return create("div", "micro-pill", value);
+        }
+
+        function subjectPill(value) {
+          return create("div", "subject-pill", value);
+        }
+
+        function tagPill(tag) {
+          const pill = create("div", "tag-pill", `[${tag}]`);
+          pill.dataset.tag = tag;
+          return pill;
+        }
+
+        function heatPill(heat) {
+          const stateName = heatState(heat);
+          const label = stateName === "hot" ? "HOT" : stateName === "warm" ? "WARM" : "FRESH";
+          const pill = create("div", "heat-pill", `${label} ${heat}`);
+          pill.dataset.heat = stateName;
+          return pill;
+        }
+
+        function referenceBlock(references) {
+          const wrap = create("div", "references");
+          const details = create("details");
+          const summary = create("summary", "", `${references.length} reference${references.length === 1 ? "" : "s"}`);
+          const list = create("ul");
+
+          references.forEach((reference) => {
+            const li = create("li");
+            const anchor = create("a", "", reference.label);
+            anchor.href = reference.url;
+            anchor.target = "_blank";
+            anchor.rel = "noreferrer noopener";
+            li.append(anchor);
+            list.append(li);
+          });
+
+          details.append(summary, list);
+          wrap.append(details);
+          return wrap;
+        }
+
+        function renderWatchlist() {
+          const panel = create("section", "panel");
+          panel.append(
+            create("h2", "", "Watchlist"),
+            create("p", "panel-copy", "Things that were not strong enough to promote into the main report yet, but are worth keeping in view for the next run.")
+          );
+
+          const watchlist = safeArray(report.watchlist);
+          if (!watchlist.length) {
+            panel.append(create("div", "empty-card", "No watchlist items were recorded for this run."));
+            return panel;
+          }
+
+          const grid = create("div", "watchlist-grid");
+          watchlist.forEach((entry) => {
+            const card = create("article", "watchlist-card");
+            card.append(
+              create("h3", "watchlist-title", entry.title || "Untitled watch"),
+              create("p", "watchlist-copy", entry.summary || "")
+            );
+            if (entry.link) {
+              const row = create("div", "watchlist-link");
+              const anchor = create("a", "", "Open source");
+              anchor.href = entry.link;
+              anchor.target = "_blank";
+              anchor.rel = "noreferrer noopener";
+              row.append(anchor);
+              card.append(row);
+            }
+            grid.append(card);
+          });
+          panel.append(grid);
+          return panel;
+        }
+
+        function renderSources() {
+          const audit = create("section", "source-audit");
+          audit.append(
+            create("h2", "", "Source Audit"),
+            create("p", "panel-copy", "This section makes the sweep visible: what was checked, what was skipped, where the strong signal came from, and which sources were blocked or quiet.")
+          );
+
+          const sources = safeArray(report.sourcesChecked);
+          if (!sources.length) {
+            audit.append(create("div", "empty-card", "No source log was provided. In comprehensive mode this should be populated so the sweep is auditable."));
+            return audit;
+          }
+
+          const byStatus = sources.reduce((acc, source) => {
+            const status = source.status || "checked";
+            acc[status] = (acc[status] || 0) + 1;
+            return acc;
+          }, {});
+
+          const details = create("details");
+          details.open = true;
+
+          const summary = create("summary", "audit-summary");
+          const left = create("div");
+          left.append(
+            create("strong", "", `${sources.length} sources logged`),
+            create("div", "audit-copy", "Use this to sanity-check coverage, not just content. A strong-looking report with weak source coverage should be treated cautiously.")
+          );
+          const right = create("div", "pill-row");
+          Object.entries(byStatus).forEach(([status, count]) => {
+            const pill = create("div", "status-pill", `${status} ${count}`);
+            pill.dataset.status = status;
+            right.append(pill);
+          });
+          summary.append(left, right);
+
+          const grid = create("div", "source-grid");
+          sources.forEach((source) => {
+            const row = create("article", "source-row");
+            const head = create("div", "source-head");
+            const leftHead = create("div");
+            const name = create("a", "source-name", source.name || "Unknown source");
+            name.href = source.url || "#";
+            name.target = "_blank";
+            name.rel = "noreferrer noopener";
+            leftHead.append(name);
+            leftHead.append(create("div", "audit-copy", source.url || ""));
+
+            const rightHead = create("div", "pill-row");
+            rightHead.append(
+              domainPill(source.domain || "unknown"),
+              layerPill(source.layer || "discovery"),
+              statusPill(source.status || "checked"),
+              microPill(`${Number(source.found || 0)} found`)
+            );
+
+            head.append(leftHead, rightHead);
+            row.append(head);
+
+            if (source.notes) {
+              row.append(create("div", "source-notes", source.notes));
+            }
+
+            grid.append(row);
+          });
+
+          details.append(summary, grid);
+          audit.append(details);
+          return audit;
+        }
+
+        function layerPill(value) {
+          const pill = create("div", "layer-pill", value);
+          pill.dataset.layer = value;
+          return pill;
+        }
+
+        function statusPill(value) {
+          const pill = create("div", "status-pill", value);
+          pill.dataset.status = value;
+          return pill;
+        }
+
+        function renderFooter() {
+          return create("div", "footer-note", "Structured signal, editorial presentation, and visible evidence in one report.");
+        }
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
