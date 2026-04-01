@@ -5,179 +5,157 @@ description: Researches what is new in AI, developer tools, web platform, securi
 
 # What's New — Tech Research Agent
 
-**Prerequisites**: Octocode MCP server required (`githubSearchRepositories`, `githubGetFileContent`, etc.)
+**Goal**: Get user inputs once, research all relevant resources/RSS efficiently, output JSON+HTML, and open the HTML in the default browser.
 
-## Setup
+## Agent Execution Contract
 
-Ask user (skip if answered):
+Follow this exact order:
+1. Ask for missing inputs once.
+2. Run the full research sweep for all selected domains (resources + RSS).
+3. Build JSON and HTML.
+4. Open HTML in default browser.
+5. Report final file paths + `opened: true/false`.
+
+Do not stop after JSON creation. Task is complete only after browser open is attempted.
+Do not assume a source was checked; record explicit evidence in `sourcesChecked`.
+
+## Quick Input (ask once)
+
+Ask only once (skip any item already provided):
 1. **Domains** (default: all): A=AI, B=DevTools, C=Web/JS, D=Security, E=Repos
 2. **Window**: 24h / 7d / 14d / 30d
-3. **Depth**: `brief` / `deep` / `comprehensive` (default)
-
-**Output**: Always JSON + HTML
-
-## Depth Modes
-
-| Mode | Sources | Strategy |
-|------|---------|----------|
-| `brief` | Quick-Start defaults + 1-2 corroborating | Fast, high signal |
-| `deep` | Primary + Secondary + Validation | Full domain coverage |
-| `comprehensive` | All layers + discovery | Sweep entire catalog |
-
-## Source Layers (search by relevance)
-
-0. User OPML/overrides (ground truth)
-1. Primary (official vendor/project sources)
-2. Secondary (corroboration, coverage)
-3. Validation (GitHub releases, advisories, PRs)
-4. Optional (aggregators for discovery only)
-
-Full catalog: [sources.md](sources.md)
+3. **Depth**: `brief` / `deep` / `comprehensive` (default: `deep`)
 
 ## Core Rules
 
-**Quality gates**:
-- Official sources first, verify via 2+ sources
-- Never trust aggregators alone → validate Layer 1/2/3
-- Discard: listicles, SEO spam, unverified social, marketing without code
+1. **Efficiency first**: collect inputs once, then run one sweep per domain, in parallel when possible.
+2. **Source priority**: official sources and project feeds first; use secondary sources only for validation.
+3. **RSS is mandatory when relevant**: if a source provides RSS/Atom, include it in collection.
+4. **Strict filtering**:
+   - Keep: major release, breaking change, deprecation, security advisory, major pricing/platform shift, major repo momentum.
+   - Window is strict by chosen time range.
+   - Deduplicate cross-domain items.
+5. **Full-content summarization is required**:
+   - RSS title/description is discovery only, not final evidence.
+   - For every kept item, open the canonical `link` and read the full article/page body before writing `summary`.
+   - If the source is a newsletter/archive page (for example `news.smol.ai/issues/...`), summarize the full page content, not only the headline/dek.
+   - If full-page fetch fails, mark source in `sourcesChecked` with status + notes and do not pretend a full summary was produced.
+6. **Evidence**: include as many strong references as available (typically 2-12), with at least 1 official/primary reference.
+   - Prefer 4-8+ references on major/high-impact items when available.
+   - Every output item must include at least 1 reference.
+7. **Reason is mandatory**:
+   - Every output item must include `whyInteresting` (explicitly: why it is important).
+8. **Output is mandatory**: always generate JSON + HTML and open HTML in default browser.
+9. **Completion criteria**:
+   - valid normalized JSON exists
+   - HTML exists
+   - build command executed with `--require-full-content`
+   - browser open command executed (`--open` preferred)
+   - return paths to JSON + HTML
+   - `sourcesChecked` includes every attempted source with status + notes when needed
 
-**Filtering**:
-- **Keep**: Major release · deprecation · pricing change · security advisory · breaking API · perf/DX gain · unusual repo momentum (>500 stars OR major release)
-- **Version**: Major/minor only (patch only for `[SEC]`)
-- **Window**: Strict date filtering per chosen window
-- **Dedup**: List cross-domain items once under primary impact
+## Coverage Gates (no silent skipping)
 
-**References**: 2-4 per item (≥1 primary/validation for major claims)
-
-**Tags** (one per item): `[BREAKING]` `[FR]` `[SEC]`
+1. Use `references/sources.md` as baseline catalog, not suggestion.
+2. For each selected domain, check:
+   - domain Websites list
+   - domain RSS list
+   - domain Repos/Validation list
+3. Also run Cross-Domain discovery sources for global signal collection.
+4. If a source is unreachable/auth-walled/timeout:
+   - do not drop it silently
+   - add entry in `sourcesChecked` with status (`auth-wall`, `timeout`, `error`, `skipped`) and reason in `notes`
+5. If RSS fails, fallback to website/release/changelog source for that same provider and keep both records.
+6. In `comprehensive` mode: cover all listed resources for selected domains before finishing.
 
 ## Workflow
 
-### Phase 1 — Understand User Needs
+### 1) Lock Scope
 
-Lock scope from Setup answers (domains, window, depth). Default: all domains, 7d, comprehensive.
+Use defaults if missing: domains=all, window=7d, depth=deep.
 
-### Phase 2 — Fetch Resources & News
+### 2) Research Sweep (efficient)
 
-1. **Discovery** → GitHub Trending + topic search + tech news (add relevant sources found)
-2. **Primary** → Official changelogs, releases, advisories
-3. **Secondary** → Corroborate via tech media
-4. **Validation** → GitHub releases, repo structure, merged PRs
-5. **Comprehensive fill** → (comprehensive only) Sweep remaining catalog + discovered sources
+For each selected domain:
+1. Collect from primary official sources.
+2. Collect relevant RSS/Atom feeds (official/project/newsletter feeds).
+3. Expand candidates by opening their canonical pages and extracting full body content.
+4. Write summaries only from full page content (never only from RSS snippet text).
+5. Validate important claims with secondary/validation sources.
+6. For blocked/unreachable sources, keep explicit `sourcesChecked` entries (`found: 0` + status + notes).
+7. Do not finish domain sweep until websites + RSS + validation repos are all attempted.
+8. You may use subagents to fetch resources in parallel for simplicity and faster coverage, as long as evidence is merged into one final `sourcesChecked` list.
 
-Skip unreachable sources (auth/timeout), log as `found: 0`.
+Run RSS health check before finalizing report:
 
-### Phase 3 — Filter & Rank
+```bash
+node skills/whats-new/scripts/check-rss.mjs \
+  --sources skills/whats-new/references/sources.md \
+  --json-out ~/tmp/{ts}-whats-new-rss-check.json
+```
 
-- Apply keep/discard rules, dedup cross-domain
-- Score: `recency + authority + relevance + shipped_code + interestingness + tag`
-- Target: 5–15 items (quality over volume)
+### 3) Filter + Rank
 
-### Phase 4 — Build Report
+- Keep only high-signal items.
+- Dedup and rank by: recency + authority + relevance + shipped-code/security impact.
+- Show as many quality items as possible (do not discard good items to match rigid quotas).
+- Summary quality gate: each kept item summary must reflect key points from the full article body (main claim, concrete updates, and why it matters).
+- Suggested floor:
+  - `brief`: 8+ items
+  - `deep`: 15+ items
+  - `comprehensive`: 25+ items (if signal supports it)
+- Each section should include all qualified items for that domain.
 
-1. Assemble JSON matching [report-schema.mjs](scripts/report-schema.mjs)
-2. Save draft → `~/tmp/{YYYYMMDD-HHmmss}-whats-new.raw.json`
-3. Copy HTML template to temp folder
-4. Replace `__REPORT_DATA__` placeholder with the JSON string
-5. Open HTML in default browser
+### 4) Build Required Output
 
-**Option A — Build script (recommended, validates with Zod):**
+1. Build JSON using `scripts/report-schema.mjs`.
+2. Save raw JSON in temp folder.
+3. Generate HTML report.
+4. **Always open HTML in default browser.**
+5. Return created file paths and open status.
+
+Use this command (recommended):
 
 ```bash
 node skills/whats-new/scripts/build-report.mjs \
   --input ~/tmp/{ts}-whats-new.raw.json \
   --json-out ~/tmp/{ts}-whats-new.json \
   --output ~/tmp/{ts}-whats-new.html \
+  --require-full-content \
   --open
 ```
 
 Install deps if needed: `npm install --prefix skills/whats-new`
 
-**Option B — Direct file ops (no Node.js required):**
-
-1. Copy `scripts/report-template.html` → temp folder
-2. Replace `__REPORT_DATA__` with the JSON string (escape `<` as `\u003c` inside the JSON)
-3. Open the HTML file in the default browser
-
-**Cross-platform commands:**
-
-| Action | macOS / Linux | Windows |
-|--------|---------------|---------|
-| Temp dir | `~/tmp/` | `%TEMP%\` |
-| Copy template | `cp scripts/report-template.html ~/tmp/report.html` | `copy scripts\report-template.html %TEMP%\report.html` |
-| Open browser | `open ~/tmp/report.html` | `start "" "%TEMP%\report.html"` |
-
-### Phase 5 — QA
-
-- Check hero, sections, watchlist, source audit render correctly
-- Verify search / filter / domain pills / coverage bars work
-- Test desktop and mobile widths
-- Fix overlaps or clipping before marking done
+Fallback (if script unavailable):
+1. Copy `scripts/report-template.html` to temp.
+2. Replace `__REPORT_DATA__` with JSON.
+3. Open result in default browser (`open` / `xdg-open` / `start`).
 
 ## Tools
 
-| Task | Tool | Usage |
-|------|------|-------|
-| Web pages | `WebFetch` | Blogs, changelogs, HN (skip auth-gated) |
-| Repo search | `githubSearchRepositories` | Filter: stars, date, topic |
-| Read files | `githubGetFileContent` | CHANGELOG, releases, README |
-| Code search | `githubSearchCode` | API changes, deprecations |
-| Repo structure | `githubViewRepoStructure` | Find changelog paths |
-| Parallel domains | `Task` subagent | One per domain (deep/comprehensive) |
-| Build report | `node skills/whats-new/scripts/build-report.mjs` | Validate + assemble HTML |
+Prefer Octocode MCP + local scripts:
+- `githubSearchRepositories`
+- `githubViewRepoStructure`
+- `githubGetFileContent`
+- `githubSearchCode`
+- `githubSearchPullRequests` (optional validation)
+- `WebFetch` (RSS pages and non-auth web sources)
+- Subagents for parallel resource fetching/synthesis when it reduces complexity
+- `node skills/whats-new/scripts/check-rss.mjs` (RSS verification gate)
 
-### GitHub Trending (no official API)
+Do not use random web pages for GitHub data when Octocode GitHub tools can provide the same information.
 
-**Query patterns** (`githubSearchRepositories`):
-
-| Signal | Query | Detects |
-|--------|-------|---------|
-| Star explosion | `created:">=DATE"` `stars:">500"` `sort:"stars"` | New repos |
-| Topic momentum | `topics:["ai"]` `created:">=DATE"` `stars:">100"` | Domain trends |
-| Active popular | `stars:">1000"` `sort:"updated"` | Fresh activity |
-
-Match `created` to window (e.g. `>=2026-03-25` for 7d).
-
-**Domain E workflow**:
-1. `WebFetch` → `github.com/trending` + `/trending?since=weekly`
-2. Enrich each: `githubViewRepoStructure` + `githubGetFileContent(README)` → 1-2 sentence summary
-3. Topic queries → catch missed momentum
-4. Validate → read CHANGELOG for top candidates
-5. Merge + dedup
-
-## Ranking Formula
-
-`recency + authority + relevance + shipped_code + interestingness + tag_bonus` (descending)
-
-| Factor | Points |
-|--------|--------|
-| Today / week / month | 3 / 2 / 1 |
-| Layer 1 / 2 / 3 / 4 | 4 / 3 / 2 / 1 |
-| Direct / adjacent / broad | 3 / 2 / 1 |
-| Shipped code / advisory | 2 |
-| Surprising / ecosystem-shift | 2 |
-| `[BREAKING]` `[SEC]` | 2 |
-| `[FR]` | 1 |
-
-**Target**: 5-15 items (quality over volume)
-
-## Build Reference
+## Build Reference (keep)
 
 **Schema**: [scripts/report-schema.mjs](scripts/report-schema.mjs) (Zod validation)  
 **Builder**: [scripts/build-report.mjs](scripts/build-report.mjs) (validates, copies template, replaces placeholder, opens browser — macOS/Windows/Linux)  
-**Template**: [scripts/report-template.html](scripts/report-template.html) (self-contained SPA, placeholder: `__REPORT_DATA__`)
+**Template**: [scripts/report-template.html](scripts/report-template.html) (self-contained SPA, placeholder: `__REPORT_DATA__`)  
+**Sources Catalog**: [references/sources.md](references/sources.md) (full websites + RSS + validation catalog)  
+**Data Contract Doc**: [references/dataStructure.md](references/dataStructure.md) (report object reference)
 
-### Schema Rules
-
-- `topItems` (3-5) NOT duplicated in `sections[].items`
-- 2-4 `references` per item (≥1 primary/validation)
-- `domain` required for filtering
-- `heat`: 80+=HOT, 50-79=WARM, <50=none
-- All 5 sections present (`quiet:true` + `quietMsg` if empty)
-- `window` computed from today minus chosen label
-
-### Item Shape
+## Minimal Item Shape
 
 ```json
-{"source":"","title":"","date":"","dateISO":"2026-03-30","link":"","domain":"ai|devtools|web|security|repos","type":"release|advisory|blog|changelog|newsletter|repo","tag":"FR","layer":1,"whyInteresting":"","references":[{"label":"","url":""}]}
+{"source":"","title":"","date":"","dateISO":"2026-03-30","link":"","domain":"ai|devtools|web|security|repos","type":"release|advisory|blog|changelog|newsletter|repo","tag":"FR","layer":1,"whyInteresting":"","references":[{"label":"","url":""}],"contentEvidence":{"method":"full-page","chars":1200,"fetchedAt":"2026-04-01T11:20:00Z"}}
 ```

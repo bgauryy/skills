@@ -37,14 +37,19 @@ const Item = z.object({
   source:         z.string(),                          // "Hacker News", "OpenAI Blog"
   sourceUrl:      z.string().url().optional(),
   summary:        z.string(),                          // why it matters — opinionated
-  whyInteresting: z.string().optional(),               // why notably surprising / impactful
+  whyInteresting: z.string().min(1),                   // required: why this is important
   date:           z.string(),                          // display: "Mar 30"
   dateISO:        z.string().date(),                   // "2026-03-30" — used for sort
   heat:           z.number().int().min(0).max(100),    // 80+ = HOT badge
   layer:          z.number().int().min(0).max(4).optional(),
-  subjects:       z.array(z.string()).min(1).max(3),   // topic pills: ["inference","local-ai"]
+  subjects:       z.array(z.string()).min(1).max(8),   // topic pills
   stars:          z.string().optional(),                // repo velocity: "+16.3K this week"
-  references:     z.array(Reference).max(4).default([]),
+  references:     z.array(Reference).min(1).max(12),   // required evidence links
+  contentEvidence: z.object({
+    method: z.literal("full-page"),                          // kept report items must be full-page summaries
+    chars: z.number().int().min(200),                        // extracted body length guardrail
+    fetchedAt: z.string().datetime({ offset: true }).optional()
+  }),
 });
 
 const Section = z.object({
@@ -78,7 +83,7 @@ const ReportData = z.object({
   windowLabel:    z.enum(["24h", "7d", "14d", "30d"]),
   generated:      z.string().date(),           // "2026-03-31"
   tldr:           z.string(),                  // one bold sentence for banner
-  topItems:       z.array(Item).min(3).max(5), // hero cards — NOT duplicated in sections
+  topItems:       z.array(Item).min(3).max(30), // hero cards — NOT duplicated in sections
   sections:       z.array(Section).length(5),  // one per domain, in order
   watchlist:      z.array(WatchlistEntry).default([]),
   sourcesChecked: z.array(SourceChecked).default([]),
@@ -163,10 +168,12 @@ const ReportData = z.object({
 | `tag` format | Store raw values (`FR`, `SEC`, `BREAKING`); the template renders the bracketed label |
 | `heat` thresholds | 80+ = red HOT badge, 50-79 = orange WARM, <50 = blue/gray |
 | `dateISO` format | `YYYY-MM-DD` — drives chronological sort |
-| `references` | 2-4 per item when evidence exists; at least one primary/validation for major claims |
+| `whyInteresting` | Required on every item; explicit reason this update matters |
+| `references` | Required on every item (1-12); at least one primary/validation for major claims |
+| `contentEvidence` | Required on every item with `method: "full-page"` and `chars >= 200` |
 | Section order | ai, devtools, web, security, repos — always all 5 present |
 | `quiet` sections | Set `quiet: true` + `quietMsg` when a domain has nothing notable |
-| Total items | 5-15 strong items across topItems + all sections combined |
+| Total items | 3-300 items across topItems + all sections combined; keep all strong signals, do not over-trim |
 
 ## Serialization Note
 

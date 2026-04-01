@@ -6,7 +6,7 @@ import os from "node:os";
 import { fileURLToPath } from "node:url";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
-const DEFAULT_SOURCES = path.resolve(SCRIPT_DIR, "..", "sources.md");
+const DEFAULT_SOURCES = path.resolve(SCRIPT_DIR, "..", "references", "sources.md");
 
 function printUsage() {
   console.log(`Usage:
@@ -88,9 +88,19 @@ function parseArgs(argv) {
 function parseFeedCatalog(markdown) {
   const lines = markdown.split(/\r?\n/);
   const feeds = [];
+  const seen = new Set();
   let currentSection = "Unknown";
   let awaitingFence = false;
   let insideFeedBlock = false;
+
+  function collectUrlFromLine(value) {
+    const markdownLinkMatch = value.match(/\((https?:\/\/[^\s)]+)\)/);
+    if (markdownLinkMatch) {
+      return markdownLinkMatch[1];
+    }
+    const urlMatch = value.match(/https?:\/\/\S+/);
+    return urlMatch ? urlMatch[0].replace(/[),.;]+$/, "") : "";
+  }
 
   lines.forEach((line, index) => {
     const trimmed = line.trim();
@@ -116,10 +126,20 @@ function parseFeedCatalog(markdown) {
       return;
     }
 
-    if (insideFeedBlock && /^https?:\/\/\S+$/.test(trimmed)) {
+    if (!insideFeedBlock || trimmed.startsWith("#")) {
+      return;
+    }
+
+    const url = collectUrlFromLine(trimmed);
+    if (url) {
+      const dedupeKey = `${currentSection}::${url}`;
+      if (seen.has(dedupeKey)) {
+        return;
+      }
+      seen.add(dedupeKey);
       feeds.push({
         section: currentSection,
-        url: trimmed,
+        url,
         line: index + 1
       });
     }

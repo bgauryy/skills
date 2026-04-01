@@ -16,7 +16,7 @@ const DEFAULT_TEMPLATE = path.join(SCRIPT_DIR, "report-template.html");
 
 function printUsage() {
   console.log(`Usage:
-  node scripts/build-report.mjs --input <report.json> --output <report.html> [--json-out <validated.json>] [--template <template.html>] [--open]
+  node scripts/build-report.mjs --input <report.json> --output <report.html> [--json-out <validated.json>] [--template <template.html>] [--open] [--require-full-content]
 
 What it does:
   1. Reads a research JSON file.
@@ -30,6 +30,7 @@ Examples:
     --input ~/tmp/20260401-120000-whats-new.raw.json \\
     --json-out ~/tmp/20260401-120000-whats-new.json \\
     --output ~/tmp/20260401-120000-whats-new.html \\
+    --require-full-content \\
     --open
 `);
 }
@@ -60,6 +61,7 @@ function parseArgs(argv) {
     jsonOut: "",
     template: DEFAULT_TEMPLATE,
     open: false,
+    requireFullContent: false,
     help: false
   };
 
@@ -71,6 +73,10 @@ function parseArgs(argv) {
     }
     if (arg === "--open") {
       args.open = true;
+      continue;
+    }
+    if (arg === "--require-full-content") {
+      args.requireFullContent = true;
       continue;
     }
     if (arg === "--input") {
@@ -98,6 +104,44 @@ function parseArgs(argv) {
   }
 
   return args;
+}
+
+function collectItems(report) {
+  return [
+    ...report.topItems,
+    ...report.sections.flatMap((section) => section.items)
+  ];
+}
+
+function validateFullContentEvidence(report) {
+  const failures = [];
+  const items = collectItems(report);
+
+  for (const item of items) {
+    const evidence = item.contentEvidence;
+    if (!evidence) {
+      failures.push(`${item.title}: missing contentEvidence`);
+      continue;
+    }
+    if (evidence.method !== "full-page") {
+      failures.push(`${item.title}: contentEvidence.method must be "full-page"`);
+    }
+
+    if (!Number.isInteger(evidence.chars) || evidence.chars < 200) {
+      failures.push(`${item.title}: contentEvidence.chars must be >= 200`);
+    }
+
+    const summaryLength = item.summary.trim().length;
+    if (summaryLength < 80) {
+      failures.push(`${item.title}: summary is too short (${summaryLength} chars)`);
+    }
+  }
+
+  if (failures.length > 0) {
+    throw new Error(
+      `Full-content validation failed (${failures.length} item issues):\n- ${failures.join("\n- ")}`
+    );
+  }
 }
 
 async function openInDefaultBrowser(filePath) {
@@ -140,6 +184,9 @@ async function main() {
   }
 
   const normalized = normalizeReportData(parsed);
+  if (args.requireFullContent) {
+    validateFullContentEvidence(normalized);
+  }
   const prettyJson = JSON.stringify(normalized, null, 2) + "\n";
 
   await fs.mkdir(path.dirname(jsonOutPath), { recursive: true });

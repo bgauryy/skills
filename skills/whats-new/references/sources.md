@@ -1,6 +1,6 @@
 # Source Catalog
 
-**Default:** `comprehensive` mode. Use Octocode GitHub tools, not web browsing.
+**Default:** `deep` mode. Use Octocode GitHub tools, not web browsing.
 
 ## Execution Protocol
 
@@ -12,6 +12,8 @@
 6. **Optional** → when primary exhausted or new signals emerge
 
 **Evidence:** 1 primary + 1 validation per item. Cite explicitly in report.
+
+**Web-content rule (all resources):** For every kept website/RSS item, open the canonical article URL and read full page content before summarizing. RSS snippets are discovery-only.
 
 **Expansion:** Catalog is baseline, not ceiling. Use any relevant source (GitHub, vendor changelogs, trending). Framework/niche sources allowed when trending or repeatedly surfaced.
 
@@ -203,7 +205,7 @@ Vulnerability databases, incident reporting, exploit activity, and supply-chain 
 | TLDR InfoSec | https://tldr.tech/infosec | Discovery signal |
 | Wiz Research | https://www.wiz.io/blog | Cloud-security context |
 | Socket.dev Blog | https://socket.dev/blog | Package-ecosystem context |
-| Phylum Blog | https://blog.phylum.io/ | Supply-chain research |
+| Veracode Blog (Phylum) | https://www.veracode.com/blog/ | Supply-chain research |
 
 ### Repos (Validation)
 
@@ -221,7 +223,7 @@ https://krebsonsecurity.com/feed/
 https://feeds.feedburner.com/TheHackersNews
 https://www.bleepingcomputer.com/feed/
 https://snyk.io/blog/feed/
-https://blog.phylum.io/rss/
+https://www.veracode.com/blog/feed/
 ```
 
 ### Custom Resources

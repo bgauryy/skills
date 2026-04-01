@@ -16,6 +16,12 @@ export const Reference = z.object({
   url: z.string().url()
 });
 
+export const ContentEvidence = z.object({
+  method: z.literal("full-page"),
+  chars: z.number().int().min(200),
+  fetchedAt: z.string().datetime({ offset: true }).optional()
+});
+
 export const Item = z.object({
   domain: DomainId,
   type: ItemType,
@@ -25,14 +31,15 @@ export const Item = z.object({
   source: z.string().min(1),
   sourceUrl: z.string().url().optional(),
   summary: z.string().min(1),
-  whyInteresting: z.string().optional(),
+  whyInteresting: z.string().min(1),
   date: z.string().min(1),
   dateISO: z.string().date(),
   heat: z.number().int().min(0).max(100),
   layer: z.number().int().min(0).max(4).optional(),
-  subjects: z.array(z.string().min(1)).min(1).max(3),
+  subjects: z.array(z.string().min(1)).min(1).max(8),
   stars: z.string().optional(),
-  references: z.array(Reference).max(4).default([])
+  references: z.array(Reference).min(1).max(12),
+  contentEvidence: ContentEvidence
 });
 
 export const Section = z.object({
@@ -74,7 +81,7 @@ export const ReportData = z.object({
   windowLabel: z.enum(["24h", "7d", "14d", "30d"]),
   generated: z.string().date(),
   tldr: z.string().min(1),
-  topItems: z.array(Item).min(3).max(5),
+  topItems: z.array(Item).min(3).max(30),
   sections: z.array(Section).length(DOMAIN_ORDER.length),
   watchlist: z.array(WatchlistEntry).default([]),
   sourcesChecked: z.array(SourceChecked).default([])
@@ -118,10 +125,10 @@ export const ReportData = z.object({
     data.topItems.length +
     data.sections.reduce((sum, section) => sum + section.items.length, 0);
 
-  if (totalItems < 3 || totalItems > 100) {
+  if (totalItems < 3 || totalItems > 300) {
     ctx.addIssue({
       code: z.ZodIssueCode.custom,
-      message: "Total item count must stay between 3 and 100.",
+      message: "Total item count must stay between 3 and 300.",
       path: ["sections"]
     });
   }
