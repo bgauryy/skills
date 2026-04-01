@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build-report": "node scripts/build-report.mjs"
+    "build-report": "node scripts/build-report.mjs",
+    "check-rss": "node scripts/check-rss.mjs"
   },
   "dependencies": {
     "zod": "^4.3.6"

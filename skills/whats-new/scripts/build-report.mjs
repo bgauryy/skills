@@ -154,7 +154,7 @@ async function main() {
     throw new Error(`Template placeholder ${PLACEHOLDER} not found in ${templatePath}.`);
   }
 
-  html = html.replace(PLACEHOLDER, embeddedJson);
+  html = html.replace(PLACEHOLDER, () => embeddedJson);
   await fs.writeFile(outputPath, html, "utf8");
 
   if (args.open) {

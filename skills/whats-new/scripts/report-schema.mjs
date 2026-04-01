@@ -118,10 +118,10 @@ export const ReportData = z.object({
     data.topItems.length +
     data.sections.reduce((sum, section) => sum + section.items.length, 0);
 
-  if (totalItems < 5 || totalItems > 15) {
+  if (totalItems < 3 || totalItems > 100) {
     ctx.addIssue({
       code: z.ZodIssueCode.custom,
-      message: "Total item count must stay between 5 and 15.",
+      message: "Total item count must stay between 3 and 100.",
       path: ["sections"]
     });
   }
