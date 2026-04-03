@@ -146,6 +146,7 @@ function parseRepoEntries(lines) {
   for (const match of matches) {
     const value = match.replace(/`/g, "").trim();
     if (extractUrl(value)) continue;
+    if (looksLikeFeedPath(value)) continue;
     if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(value)) continue;
     if (seen.has(value)) continue;
     seen.add(value);
@@ -153,6 +154,17 @@ function parseRepoEntries(lines) {
   }
 
   return repos;
+}
+
+function looksLikeFeedPath(value) {
+  const normalized = String(value || "")
+    .trim()
+    .toLowerCase();
+  if (!normalized.includes("/")) return false;
+  if (!/\.(xml|atom|rss|json)$/.test(normalized)) return false;
+
+  const [firstSegment] = normalized.split("/", 1);
+  return ["daily", "weekly", "monthly"].includes(firstSegment);
 }
 
 function extractRepoId(value) {

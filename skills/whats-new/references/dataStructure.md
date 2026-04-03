@@ -10,6 +10,14 @@ The only template placeholder is `__REPORT_DATA__`. Replace it with a JSON objec
 
 Helper modules stay in `src/` and are bundled into the runnable CLI scripts. `scripts/` only contains generated entrypoints plus the final HTML template.
 
+The authoring input can stay focused on the editorial story fields. During normalization, the build adds derived metadata used by the HTML and downstream bots, including:
+
+- item `theme`
+- item `referenceCount`
+- section `theme`
+- section `stats`
+- top-level `reportMeta`
+
 ## Zod Schema
 
 ```typescript
@@ -17,6 +25,7 @@ import { z } from "zod";
 
 const DomainId = z.enum(["ai", "devtools", "web", "security", "repos", "cross"]);
 const ItemType = z.enum(["release", "advisory", "blog", "changelog", "newsletter", "repo"]);
+const THEME_ORDER = ["ai", "tech", "security", "repositories", "others"] as const;
 
 const ContentEvidence = z.object({
   method: z.literal("full-page"),
@@ -90,36 +99,67 @@ const ReportData = z.object({
 });
 ```
 
-## Example
+## Example Authoring Input
 
 ```json
 {
   "window": "Mar 28-Apr 3, 2026",
   "windowLabel": "7d",
   "generated": "2026-04-03",
-  "tldr": "AI launch velocity stayed high, but the stronger pattern was broader: tooling kept improving operator workflows, security reporting stayed busy, and the repo layer kept producing useful practical signals.",
+  "tldr": "AI launch velocity stayed high, but the stronger pattern was broader: tooling kept improving operator workflows, security reporting stayed busy, and the repo layer kept producing useful practical signals across the week for engineers tracking both product and platform change.",
   "topItems": [
     {
       "domain": "ai",
       "type": "blog",
-      "title": "OpenAI ships a new enterprise infrastructure update",
+      "title": "OpenAI expands enterprise AI controls for production teams",
       "shortTitle": "OpenAI expands enterprise AI controls",
-      "link": "https://openai.com/news/example",
+      "link": "https://example.com/ai-1",
       "source": "OpenAI",
       "sourceUrl": "https://openai.com/news/",
-      "summary": "The release expands deployment controls and shifts more AI ops into managed enterprise workflows.",
+      "summary": "OpenAI published a product update describing new enterprise controls for managed AI deployments in production environments. The announcement landed online in late March 2026 and focuses on governance, rollout control, and operational safety for larger teams.",
       "shortDescription": "Enterprise AI deployment gets tighter governance and more managed operations.",
-      "whyImportant": "It changes the operational baseline for teams deploying managed AI into production.",
-      "whyInteresting": "It changes the operational baseline for teams deploying managed AI into production.",
+      "whyImportant": "The change matters because it shifts the baseline for how enterprises can govern production AI systems without building every control themselves.",
       "references": [
-        { "label": "OpenAI News", "url": "https://openai.com/news/example", "kind": "primary" }
+        { "label": "OpenAI News", "url": "https://example.com/ai-1", "kind": "primary" }
       ],
       "date": "Apr 3",
       "dateISO": "2026-04-03",
       "heat": 92,
-      "layer": 1,
-      "imageUrl": "https://images.example.com/openai-enterprise.jpg",
       "contentEvidence": { "method": "full-page", "chars": 864 }
+    },
+    {
+      "domain": "devtools",
+      "type": "changelog",
+      "title": "Node.js publishes a notable release train update",
+      "link": "https://example.com/dev-1",
+      "source": "Node.js",
+      "sourceUrl": "https://nodejs.org/en/blog",
+      "summary": "The Node.js project posted a release update covering supported versions, fixes, and maintenance guidance for developers this week. The release note was published on the official project blog and affects teams planning runtime upgrades.",
+      "whyImportant": "Runtime release changes affect upgrade timing, compatibility planning, and operational risk for teams maintaining production services.",
+      "references": [
+        { "label": "Node.js Blog", "url": "https://example.com/dev-1", "kind": "primary" }
+      ],
+      "date": "Apr 2",
+      "dateISO": "2026-04-02",
+      "heat": 84,
+      "contentEvidence": { "method": "full-page", "chars": 745 }
+    },
+    {
+      "domain": "security",
+      "type": "advisory",
+      "title": "Security advisory highlights urgent patch window for maintainers",
+      "link": "https://example.com/sec-1",
+      "source": "Vendor Security",
+      "sourceUrl": "https://example.com/security",
+      "summary": "A security advisory published this week described a vulnerability affecting internet-facing deployments and recommended immediate patching. The notice identified the affected software, explained exposure conditions, and set the timing for mitigation.",
+      "whyImportant": "Readers need to know quickly because patch timing and exposure details can directly affect production risk and incident response priorities.",
+      "references": [
+        { "label": "Security Advisory", "url": "https://example.com/sec-1", "kind": "primary" }
+      ],
+      "date": "Apr 1",
+      "dateISO": "2026-04-01",
+      "heat": 90,
+      "contentEvidence": { "method": "full-page", "chars": 703 }
     }
   ],
   "sections": [
@@ -154,7 +194,8 @@ const ReportData = z.object({
       "name": "Repos",
       "icon": "R",
       "iconClass": "si-repo",
-      "quiet": false,
+      "quiet": true,
+      "quietMsg": "No notable repository shifts in this window.",
       "items": []
     }
   ],
@@ -162,8 +203,8 @@ const ReportData = z.object({
     {
       "source": "OpenAI News",
       "status": "checked",
-      "found": 3,
-      "notes": "Used as a primary source for enterprise and API platform changes.",
+      "found": 1,
+      "notes": "Used as a primary source for the lead AI story.",
       "url": "https://openai.com/news/",
       "domain": "ai",
       "category": "website"
@@ -171,6 +212,16 @@ const ReportData = z.object({
   ]
 }
 ```
+
+## Normalized Output Additions
+
+After `build-report`, the canonical JSON may include extra derived fields such as:
+
+- `reportMeta.totalItems`, `reportMeta.themeCounts`, `reportMeta.totalReferences`
+- `sections[].theme`
+- `sections[].stats.itemCount`, `sections[].stats.sourceCount`, `sections[].stats.referenceCount`
+- `topItems[].theme`
+- `topItems[].referenceCount`
 
 ## Constraints
 
@@ -192,6 +243,7 @@ const ReportData = z.object({
 
 - Preserve original report data. Add concise display fields rather than replacing `title` or `summary`.
 - Every kept story should explain why it matters now, not just what changed.
+- Authoring input must still satisfy the strict schema before normalization: the example above is intentionally valid as raw input.
 
 ## Serialization
 

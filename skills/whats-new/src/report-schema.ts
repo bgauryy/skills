@@ -4,10 +4,20 @@ export const PRIMARY_DOMAIN_ORDER = ["ai", "devtools", "web", "security", "repos
 export const OPTIONAL_DOMAIN_ORDER = ["cross"] as const;
 export const DOMAIN_ORDER = [...PRIMARY_DOMAIN_ORDER, ...OPTIONAL_DOMAIN_ORDER] as const;
 export const DISPLAY_DOMAIN_ORDER = [...PRIMARY_DOMAIN_ORDER, ...OPTIONAL_DOMAIN_ORDER] as const;
+export const THEME_ORDER = ["ai", "tech", "security", "repositories", "others"] as const;
+export const DOMAIN_THEME_MAP = {
+  ai: "ai",
+  devtools: "tech",
+  web: "tech",
+  security: "security",
+  repos: "repositories",
+  cross: "others"
+} as const;
 
 export const DomainId = z.enum(DOMAIN_ORDER);
 export const ItemType = z.enum(["release", "advisory", "blog", "changelog", "newsletter", "repo"]);
 export const COMPACT_COPY_HEAT_THRESHOLD = 45;
+export const IMPORTANT_COPY_HEAT_THRESHOLD = 70;
 export const IconClass = z.enum([
   "si-ai",
   "si-dt",
@@ -53,10 +63,78 @@ function truncateAtWordBoundary(value: string, maxChars: number) {
   return `${base.trimEnd()}...`;
 }
 
+function themeForDomain(domain: string) {
+  return DOMAIN_THEME_MAP[domain as keyof typeof DOMAIN_THEME_MAP] || "others";
+}
+
+function countValues(values: string[]) {
+  return values.reduce<Record<string, number>>((acc, value) => {
+    const key = cleanText(value);
+    if (!key) {
+      return acc;
+    }
+    acc[key] = (acc[key] || 0) + 1;
+    return acc;
+  }, {});
+}
+
+function uniqueCount(values: string[]) {
+  return new Set(values.map((value) => cleanText(value)).filter(Boolean)).size;
+}
+
+function latestDateISO(items: Array<Record<string, unknown>>) {
+  return items.reduce((latest, item) => {
+    const candidate = cleanText(item.dateISO) || cleanText(item.date);
+    return candidate > latest ? candidate : latest;
+  }, "");
+}
+
+function referenceCount(item: Record<string, unknown>) {
+  return Array.isArray(item.references) ? item.references.length : 0;
+}
+
+function buildSectionStats(items: Array<Record<string, unknown>>, sourceCheckCount: number) {
+  return {
+    itemCount: items.length,
+    importantCount: items.filter(
+      (item) => typeof item.heat === "number" && item.heat >= IMPORTANT_COPY_HEAT_THRESHOLD
+    ).length,
+    sourceCount: uniqueCount(items.map((item) => String(item.source || ""))),
+    sourceCheckCount,
+    referenceCount: items.reduce((sum, item) => sum + referenceCount(item), 0),
+    latestDateISO: latestDateISO(items),
+    typeCounts: countValues(items.map((item) => String(item.type || "")))
+  };
+}
+
+function buildReportMeta(
+  topItems: Array<Record<string, unknown>>,
+  sections: Array<Record<string, unknown>>,
+  sourcesChecked: Array<Record<string, unknown>>
+) {
+  const sectionItems = sections.flatMap((section) =>
+    Array.isArray(section.items) ? section.items : []
+  ) as Array<Record<string, unknown>>;
+  const allItems = [...topItems, ...sectionItems];
+
+  return {
+    totalItems: allItems.length,
+    highlightCount: topItems.length,
+    sourcesChecked: sourcesChecked.length,
+    surfacedDomains: uniqueCount(allItems.map((item) => String(item.domain || ""))),
+    latestDateISO: latestDateISO(allItems),
+    totalReferences: allItems.reduce((sum, item) => sum + referenceCount(item), 0),
+    domainCounts: countValues(allItems.map((item) => String(item.domain || ""))),
+    themeCounts: countValues(allItems.map((item) => themeForDomain(String(item.domain || "")))),
+    typeCounts: countValues(allItems.map((item) => String(item.type || "")))
+  };
+}
+
 function normalizeItemCopy<T extends Record<string, unknown>>(item: T) {
   const whyImportant = cleanText(item.whyImportant) || cleanText(item.whyInteresting);
   const whyInteresting = cleanText(item.whyInteresting) || whyImportant;
   const heat = typeof item.heat === "number" ? item.heat : Number.NaN;
+  const theme = themeForDomain(cleanText(item.domain));
   const shouldAddCompactCopy =
     Boolean(cleanText(item.shortTitle) || cleanText(item.shortDescription)) ||
     (Number.isFinite(heat) && heat < COMPACT_COPY_HEAT_THRESHOLD);
@@ -65,6 +143,8 @@ function normalizeItemCopy<T extends Record<string, unknown>>(item: T) {
     ...item,
     whyImportant,
     whyInteresting,
+    theme,
+    referenceCount: referenceCount(item),
     ...(shouldAddCompactCopy
       ? {
           shortTitle:
@@ -214,6 +294,7 @@ export const ReportData = z
 
 export function normalizeReportData(input) {
   const parsed = ReportData.parse(input);
+  const topItems = parsed.topItems.map((item) => normalizeItemCopy(item));
   const sectionMap = new Map(parsed.sections.map((section) => [section.id, section]));
   const orderedSections = DISPLAY_DOMAIN_ORDER.flatMap((id) => {
     const section = sectionMap.get(id);
@@ -221,7 +302,12 @@ export function normalizeReportData(input) {
       ? [
           {
             ...section,
-            items: section.items.map((item) => normalizeItemCopy(item))
+            theme: themeForDomain(id),
+            items: section.items.map((item) => normalizeItemCopy(item)),
+            stats: buildSectionStats(
+              section.items as Array<Record<string, unknown>>,
+              parsed.sourcesChecked.filter((entry) => entry.domain === id).length
+            )
           }
         ]
       : [];
@@ -229,7 +315,12 @@ export function normalizeReportData(input) {
 
   return {
     ...parsed,
-    topItems: parsed.topItems.map((item) => normalizeItemCopy(item)),
+    reportMeta: buildReportMeta(
+      topItems as Array<Record<string, unknown>>,
+      orderedSections as Array<Record<string, unknown>>,
+      parsed.sourcesChecked as Array<Record<string, unknown>>
+    ),
+    topItems,
     sections: orderedSections
   };
 }

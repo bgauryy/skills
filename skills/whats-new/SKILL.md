@@ -33,6 +33,10 @@ Use defaults silently when the user did not provide a value. Only ask if the req
 10. Low-heat stories still need useful editorial framing via `shortTitle` and `shortDescription`.
 11. Deduplicate across RSS, manual browsing, and GitHub — same story from multiple sources counts once. Keep the richest version.
 12. Finish only when JSON exists, HTML exists, and browser open was attempted.
+13. When more than one domain is in scope, research each selected section/domain with its own subagent.
+14. Run section subagents in parallel after discovery. The coordinator owns dedupe, ranking, final JSON assembly, and HTML build.
+15. Every subagent must return mergeable structured findings only: `domain`, `candidateItems`, `sourcesChecked`, `coverageSummary`, `dedupeHints`, and `blockedOrStale`.
+16. Subagents must not write the final raw JSON, validated JSON, or HTML files directly.
 
 ## Workflow
 
@@ -75,18 +79,40 @@ After all three finish, you have:
 - `catalog.json` → every website, RSS feed, repo, and custom resource to track in `sourcesChecked`
 - `rss-check.json` → which feeds are broken/stale/empty — do not rely on those during research
 
-### 3) Research
+### 3) Research (parallel by section)
 
-Work through selected domains in priority order (highest-volume or highest-signal domains first):
+Create a worklist from the selected sections/domains, then spawn one subagent per selected section:
 
-1. **Triage RSS candidates** — scan the RSS candidate pool from step 2. Mark clear top stories for full-page reads.
-2. **Check non-RSS sources** — visit cataloged websites that don't expose RSS. Skip feeds flagged broken/stale by the health check.
-3. **Validate repo/release claims** — use Octocode GitHub tools for release notes, merged PRs, changelogs.
-4. **Log everything** — record checked, blocked, and skipped sources. These become `sourcesChecked` entries.
+- `ai`
+- `devtools`
+- `web`
+- `security`
+- `repos`
+- optional `cross` when a story clearly spans sections
+
+Each subagent runs the same four-step pass for its own section only:
+
+1. **Triage RSS candidates** — scan the RSS candidate pool from step 2 and mark clear top stories for full-page reads.
+2. **Check non-RSS sources** — visit cataloged websites that do not expose RSS. Skip feeds flagged broken/stale by the health check.
+3. **Validate repo/release claims** — use Octocode GitHub tools for release notes, merged PRs, changelogs, and repo context.
+4. **Log everything** — record checked, blocked, stale, empty, and skipped sources. These become `sourcesChecked` entries.
+
+Each subagent returns a mergeable payload:
+
+- `domain` — the owned section/domain id
+- `candidateItems[]` — normalized candidate stories for that domain only
+- `sourcesChecked[]` — every checked, stale, blocked, empty, or skipped source with notes
+- `coverageSummary` — what was covered, what was quiet, what needs follow-up
+- `dedupeHints[]` — URLs, repos, release pages, or products that may overlap another domain
+- `blockedOrStale[]` — sources or candidate stories that need coordinator review
+
+The coordinator waits for all selected subagents, merges their outputs, resolves cross-domain overlap, and only then moves to ranking and report assembly.
 
 Prefer Octocode for GitHub data, local scripts for catalog/RSS work, and direct web fetching for non-GitHub sources.
 
-**Stopping condition**: stop when the depth floor is met (brief: 15+, deep: 30+, comprehensive: 50+) AND every cataloged source for the selected domains has been checked or logged.
+**Subagent stopping condition**: stop when the domain slice has met its depth floor or exhausted the cataloged sources for that domain, and every checked/blocked/skipped source is logged.
+
+**Coordinator stopping condition**: stop only when every selected domain subagent has finished or explicitly reported blocked status, cross-domain duplicates are resolved, and the global depth floor is met (brief: 15+, deep: 30+, comprehensive: 50+).
 
 When changing the local tooling:
 
@@ -94,7 +120,18 @@ When changing the local tooling:
 - Regenerate runnable artifacts with `yarn --cwd skills/whats-new build:scripts`
 - Treat `scripts/` as built output, not the authoring source
 
-### 4) Filter + Rank
+### 4) Merge Domain Outputs
+
+Combine all domain subagent payloads before ranking:
+
+1. Merge `candidateItems[]` from all selected domains.
+2. Deduplicate by canonical URL, release page, repo, or product announcement.
+3. Promote genuinely multi-domain stories into `cross` only when they span more than one section.
+4. Union all `sourcesChecked[]` entries without dropping failures, timeouts, stale sources, or quiet passes.
+5. Preserve `dedupeHints[]` and `coverageSummary` notes until final editorial ranking is complete.
+6. Plan the HTML around smart theme lanes for humans and bots: `AI`, `Tech`, `Security`, `Repositories`, and `Others`, while keeping JSON sections in the canonical domain order.
+
+### 5) Filter + Rank
 
 Rank by recency, authority, shipped impact, and usefulness to a senior engineer.
 
@@ -110,13 +147,24 @@ Keep broadly useful signal:
 Quality gates:
 
 - `tldr`: 2-5 sentences, 120+ chars, editorial not fragmentary
-- item `summary`: usually 2-4 sentences, 120+ chars
-- item `whyImportant`: 1-2 sentences that explain why the story matters now
+- item `title`: write a unique, SEO-friendly headline that differs from the source headline while staying accurate and non-clickbait
+- item `summary`: 2-3 sentences, 120+ chars, written in your own words and covering who, what, where, and when
+- item `whyImportant`: one short paragraph focused on why the story matters to the reader right now
+- keep the combined reader-facing copy for `title` + `summary` + `whyImportant` under 150 words
+- maintain a neutral, objective tone throughout
 - low-heat items carry concise display copy via `shortTitle` and `shortDescription`
 - hero `topItems` must not be duplicated inside sections
 - preserve richer upstream fields in JSON even if the reader UI uses shorter display text
+- preserve machine-friendly metadata needed by the HTML and downstream bots: `references`, `contentEvidence`, dates, source info, and any derived section/report stats added during normalization
 
-### 5) Assemble Raw JSON
+Presentation rules for every kept item:
+
+- Act as a professional news editor when writing the displayed story copy.
+- Always include structured `references`; the rendered HTML must expose a visible `Source Link` action.
+- When an item has several references, collapse them behind a single refs affordance that reveals a hover/focus tooltip list so the reader can choose the source they want.
+- Keep the HTML concise in prose but dense in signal: theme summaries, section stats, source counts, freshness, and verification cues should be scannable without opening raw JSON.
+
+### 6) Assemble Raw JSON
 
 Write the report object to `~/tmp/{ts}-whats-new.raw.json`. Follow the schema in `references/dataStructure.md` (example + constraints) and the Zod source of truth in `src/report-schema.ts`.
 
@@ -130,9 +178,15 @@ Required top-level fields:
 - `sections` — one per domain: `ai`, `devtools`, `web`, `security`, `repos` (required); `cross` (optional, only when a story spans multiple domains)
 - `sourcesChecked` — audit trail from step 3
 
+Assembly rules:
+
+- Each `sections[].items` list comes from its domain subagent plus coordinator dedupe.
+- `cross` is coordinator-owned. Do not let a single domain subagent silently claim it as final output.
+- `sourcesChecked` is the union of all subagent logs, preserved as an audit trail.
+
 Set `quiet: true` + `quietMsg` on any domain section with no notable items.
 
-### 6) Build, Validate, and Open
+### 7) Build, Validate, and Open
 
 ```bash
 yarn --cwd skills/whats-new build-report \
@@ -156,8 +210,8 @@ Fallback only if the script itself is broken:
 | File | Purpose | Used in |
 |------|---------|---------|
 | `references/sources.md` | Source catalog — baseline for all research | Steps 2, 3 |
-| `references/dataStructure.md` | Schema guide + example JSON + constraints | Step 5 |
-| `src/report-schema.ts` | Zod schema — source of truth | Step 5 |
+| `references/dataStructure.md` | Schema guide + example JSON + constraints | Step 6 |
+| `src/report-schema.ts` | Zod schema — source of truth | Step 6 |
 | `src/` | Editable TypeScript + HTML source | Step 3 (tooling changes) |
-| `scripts/` | Bundled/minified runnable artifacts | Steps 2, 6 |
-| `scripts/report-template.html` | Self-contained UI template | Step 6 (fallback) |
+| `scripts/` | Bundled/minified runnable artifacts | Steps 2, 7 |
+| `scripts/report-template.html` | Self-contained UI template | Step 7 (fallback) |
