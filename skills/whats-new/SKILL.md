@@ -5,11 +5,11 @@ description: Researches what is new in AI, developer tools, web platform, securi
 
 # What's New — Tech Research Agent
 
-**Goal**: Ask for scope once, sweep RSS + cataloged sources, preserve the full research trail, produce a validated JSON report and an HTML report, then open the HTML in the default browser.
+**Goal**: Lock scope, sweep RSS + cataloged sources in parallel, research gaps, assemble a validated JSON report and an HTML report, then open the HTML in the default browser.
 
 ## Quick Input
 
-Ask once, only for values the user did not provide:
+Use defaults silently when the user did not provide a value. Only ask if the request is genuinely ambiguous.
 
 1. **Domains**: A=AI, B=DevTools, C=Web/JS, D=Security, E=Repos. Default: all
 2. **Window**: `24h` / `7d` / `14d` / `30d`. Default: `7d`
@@ -17,30 +17,36 @@ Ask once, only for values the user did not provide:
 
 ## Non-Negotiables
 
-1. Run RSS discovery first with `fetch-rss.mjs`.
-2. Run `catalog-sources.mjs` before manual browsing so the full source inventory is explicit.
-3. Treat `references/sources.md` as the baseline catalog, not a suggestion.
-4. Use official/product/project sources first; use secondary sources to validate or widen coverage.
-5. Read the full canonical page before writing a kept item summary. RSS snippets are discovery-only.
-6. When a source is a daily digest hub, open the dated daily post for the reporting window rather than summarizing the landing page.
-7. Every kept item must include:
-   - `summary` based on full-page content
-   - `whyImportant` (or legacy `whyInteresting`) that explains why the story matters to the reader
-   - `references`
-   - `contentEvidence.method = "full-page"`
-8. `topItems` are the top stories. `sourcesChecked` must be detailed enough for the report to surface top sources. Item `references` should be strong enough to surface top resources.
-9. Do not silently drop failed/blocked sources. Record them in `sourcesChecked` with `status`, `found`, and `notes`.
-10. Do not remove richer collected data just to make the reader UI shorter. Keep original item fields in JSON, then add concise display fields such as `shortTitle` and `shortDescription` when needed.
-11. Low-heat stories still need useful editorial framing. Add concise title/description copy for them without overwriting the original `title` or `summary`.
+1. Run all three discovery scripts before manual browsing.
+2. Treat `references/sources.md` as the baseline catalog, not a suggestion.
+3. Use official/product/project sources first; secondary sources validate or widen coverage.
+4. Read the full canonical page before writing a kept item summary. RSS snippets are discovery-only.
+5. When a source is a daily digest hub, open the dated daily post for the reporting window rather than summarizing the landing page.
+6. Every kept item must include:
+   - `summary` based on full-page content (120+ chars)
+   - `whyImportant` (or legacy `whyInteresting`) explaining why the story matters now
+   - `references` (at least one)
+   - `contentEvidence.method = "full-page"` with `chars >= 200`
+7. `topItems` are the hero stories — must not be duplicated inside `sections[].items`.
+8. Record every checked, blocked, stale, or skipped source in `sourcesChecked` with `status`, `found`, and `notes`. Never silently drop a failed source.
+9. Keep original item fields in JSON; add concise display fields (`shortTitle`, `shortDescription`) rather than replacing `title` or `summary`.
+10. Low-heat stories still need useful editorial framing via `shortTitle` and `shortDescription`.
+11. Deduplicate across RSS, manual browsing, and GitHub — same story from multiple sources counts once. Keep the richest version.
 12. Finish only when JSON exists, HTML exists, and browser open was attempted.
 
 ## Workflow
 
 ### 1) Lock Scope
 
-Use defaults when missing: `domains=all`, `window=7d`, `depth=deep`.
+Generate `{ts}` once as `YYYYMMDD-HHmmss` (e.g. `20260404-143000`) and reuse it for every output file path. Use defaults when missing: `domains=all`, `window=7d`, `depth=deep`.
 
-### 2) Fetch RSS First
+If dependencies are missing: `yarn --cwd skills/whats-new install`
+
+### 2) Discovery (parallel)
+
+Run all three scripts in parallel — they are independent and all read `references/sources.md`:
+
+**RSS fetch** — candidate pool and volume by domain:
 
 ```bash
 yarn --cwd skills/whats-new fetch-rss \
@@ -48,39 +54,47 @@ yarn --cwd skills/whats-new fetch-rss \
   --json-out ~/tmp/{ts}-whats-new-rss.json
 ```
 
-Use this output as the discovery backbone:
-
-- `summary` tells you where the volume is
-- `feeds` shows which feeds are active, empty, or stale
-- `items` gives you the candidate pool for top stories
-
-### 3) Build The Source Checklist
+**Source catalog** — full coverage checklist (websites, RSS, repos, custom resources per domain):
 
 ```bash
 yarn --cwd skills/whats-new catalog-sources \
   --json-out ~/tmp/{ts}-whats-new-catalog.json
 ```
 
-Use the catalog to make sure websites, RSS feeds, repos, and custom resources all show up in `sourcesChecked`.
+**RSS health check** — flags broken, stale, or empty feeds so you skip them during research:
 
-### 4) Research The Gaps
+```bash
+yarn --cwd skills/whats-new check-rss \
+  --window-label {window} \
+  --json-out ~/tmp/{ts}-whats-new-rss-check.json
+```
 
-For each selected domain:
+After all three finish, you have:
 
-1. Review the RSS candidate pool.
-2. Manually check cataloged websites that do not expose RSS.
-3. Validate repo/release claims with Octocode GitHub tools.
-4. Log blocked or skipped resources explicitly.
+- `rss.json` → `summary` shows volume by domain, `items` gives the candidate pool for top stories
+- `catalog.json` → every website, RSS feed, repo, and custom resource to track in `sourcesChecked`
+- `rss-check.json` → which feeds are broken/stale/empty — do not rely on those during research
 
-Prefer Octocode for GitHub data and local scripts for catalog/RSS work. Use direct web fetching for non-GitHub sources.
+### 3) Research
+
+Work through selected domains in priority order (highest-volume or highest-signal domains first):
+
+1. **Triage RSS candidates** — scan the RSS candidate pool from step 2. Mark clear top stories for full-page reads.
+2. **Check non-RSS sources** — visit cataloged websites that don't expose RSS. Skip feeds flagged broken/stale by the health check.
+3. **Validate repo/release claims** — use Octocode GitHub tools for release notes, merged PRs, changelogs.
+4. **Log everything** — record checked, blocked, and skipped sources. These become `sourcesChecked` entries.
+
+Prefer Octocode for GitHub data, local scripts for catalog/RSS work, and direct web fetching for non-GitHub sources.
+
+**Stopping condition**: stop when the depth floor is met (brief: 15+, deep: 30+, comprehensive: 50+) AND every cataloged source for the selected domains has been checked or logged.
 
 When changing the local tooling:
 
-- edit TypeScript in `src/`
-- regenerate runnable artifacts in `scripts/` with `yarn --cwd skills/whats-new build:scripts`
-- treat `scripts/` as built output, not the authoring source
+- Edit TypeScript in `src/`
+- Regenerate runnable artifacts with `yarn --cwd skills/whats-new build:scripts`
+- Treat `scripts/` as built output, not the authoring source
 
-### 5) Filter + Rank
+### 4) Filter + Rank
 
 Rank by recency, authority, shipped impact, and usefulness to a senior engineer.
 
@@ -93,32 +107,32 @@ Keep broadly useful signal:
 - repo momentum and release notes
 - infrastructure, pricing, and platform shifts
 
-Minimum output floors:
-
-- `brief`: 15+ items
-- `deep`: 30+ items
-- `comprehensive`: 50+ items
-
 Quality gates:
 
 - `tldr`: 2-5 sentences, 120+ chars, editorial not fragmentary
 - item `summary`: usually 2-4 sentences, 120+ chars
 - item `whyImportant`: 1-2 sentences that explain why the story matters now
-- low-heat items should still carry concise display copy via `shortTitle` and `shortDescription`
+- low-heat items carry concise display copy via `shortTitle` and `shortDescription`
 - hero `topItems` must not be duplicated inside sections
-- preserve richer upstream fields in the JSON even if the reader UI uses shorter display text
+- preserve richer upstream fields in JSON even if the reader UI uses shorter display text
 
-### 6) Verify RSS Health
+### 5) Assemble Raw JSON
 
-```bash
-yarn --cwd skills/whats-new check-rss \
-  --window-label {window} \
-  --json-out ~/tmp/{ts}-whats-new-rss-check.json
-```
+Write the report object to `~/tmp/{ts}-whats-new.raw.json`. Follow the schema in `references/dataStructure.md` (example + constraints) and the Zod source of truth in `src/report-schema.ts`.
 
-Use this to catch stale, empty, or broken feeds before finalizing the report.
+Required top-level fields:
 
-### 7) Build And Open The Report
+- `window` — human-readable date range (e.g. `"Mar 28-Apr 3, 2026"`)
+- `windowLabel` — one of `24h`, `7d`, `14d`, `30d`
+- `generated` — `YYYY-MM-DD`
+- `tldr` — executive summary (120+ chars)
+- `topItems` — 3-30 hero stories
+- `sections` — one per domain: `ai`, `devtools`, `web`, `security`, `repos` (required); `cross` (optional, only when a story spans multiple domains)
+- `sourcesChecked` — audit trail from step 3
+
+Set `quiet: true` + `quietMsg` on any domain section with no notable items.
+
+### 6) Build, Validate, and Open
 
 ```bash
 yarn --cwd skills/whats-new build-report \
@@ -129,27 +143,21 @@ yarn --cwd skills/whats-new build-report \
   --open
 ```
 
-If dependencies are missing:
+**If validation fails**: the error output lists every failing item and the reason (missing `whyImportant`, short `summary`, missing `references`, bad `contentEvidence`). Fix the failing items in the raw JSON and re-run. Do not skip `--require-full-content`.
 
-```bash
-yarn --cwd skills/whats-new install
-```
-
-Fallback only if needed:
+Fallback only if the script itself is broken:
 
 1. Copy `scripts/report-template.html`
-2. Replace `__REPORT_DATA__`
+2. Replace `__REPORT_DATA__` with the validated JSON string
 3. Open the HTML manually
 
-## Keep Nearby
+## Reference Files
 
-- `references/sources.md`: source catalog
-- `references/dataStructure.md`: schema guide
-- `src/`: editable TypeScript + HTML source
-- `scripts/`: bundled/minified runnable artifacts
-- `src/report-schema.ts`: schema source of truth
-- `scripts/fetch-rss.mjs`: RSS discovery
-- `scripts/catalog-sources.mjs`: source inventory
-- `scripts/check-rss.mjs`: feed health verification
-- `scripts/build-report.mjs`: validation + HTML generation
-- `scripts/report-template.html`: self-contained UI
+| File | Purpose | Used in |
+|------|---------|---------|
+| `references/sources.md` | Source catalog — baseline for all research | Steps 2, 3 |
+| `references/dataStructure.md` | Schema guide + example JSON + constraints | Step 5 |
+| `src/report-schema.ts` | Zod schema — source of truth | Step 5 |
+| `src/` | Editable TypeScript + HTML source | Step 3 (tooling changes) |
+| `scripts/` | Bundled/minified runnable artifacts | Steps 2, 6 |
+| `scripts/report-template.html` | Self-contained UI template | Step 6 (fallback) |
