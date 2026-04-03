@@ -22,8 +22,8 @@ What it does:
   1. Reads a research JSON file.
   2. Validates and normalizes it with Zod.
   3. Writes a canonical JSON output file.
-  4. Copies the HTML template to the output path.
-  5. Replaces ${PLACEHOLDER} in the copied HTML with the validated JSON string.
+  4. Loads the HTML template once.
+  5. Replaces ${PLACEHOLDER} with the validated JSON string and writes the final HTML.
 
 Examples:
   node skills/whats-new/scripts/build-report.mjs \\
@@ -117,6 +117,11 @@ function validateFullContentEvidence(report) {
   const failures = [];
   const items = collectItems(report);
 
+  const tldrLength = report.tldr.trim().length;
+  if (tldrLength < 120) {
+    failures.push(`tldr is too short (${tldrLength} chars). Write a fuller executive summary.`);
+  }
+
   for (const item of items) {
     const evidence = item.contentEvidence;
     if (!evidence) {
@@ -132,7 +137,7 @@ function validateFullContentEvidence(report) {
     }
 
     const summaryLength = item.summary.trim().length;
-    if (summaryLength < 80) {
+    if (summaryLength < 120) {
       failures.push(`${item.title}: summary is too short (${summaryLength} chars)`);
     }
   }
@@ -188,15 +193,14 @@ async function main() {
     validateFullContentEvidence(normalized);
   }
   const prettyJson = JSON.stringify(normalized, null, 2) + "\n";
+  const embeddedJson = prettyJson.trim().replace(/</g, "\\u003c");
 
   await fs.mkdir(path.dirname(jsonOutPath), { recursive: true });
   await fs.writeFile(jsonOutPath, prettyJson, "utf8");
-  const embeddedJson = (await fs.readFile(jsonOutPath, "utf8")).trim().replace(/</g, "\\u003c");
 
   await fs.mkdir(path.dirname(outputPath), { recursive: true });
-  await fs.copyFile(templatePath, outputPath);
-
-  let html = await fs.readFile(outputPath, "utf8");
+  const templateHtml = await fs.readFile(templatePath, "utf8");
+  let html = templateHtml;
   if (!html.includes(PLACEHOLDER)) {
     throw new Error(`Template placeholder ${PLACEHOLDER} not found in ${templatePath}.`);
   }

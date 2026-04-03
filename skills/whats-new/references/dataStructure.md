@@ -9,8 +9,8 @@ Recommended flow:
 1. Build a draft report object.
 2. Validate and normalize it with `scripts/report-schema.mjs`.
 3. Save the canonical JSON artifact.
-4. Copy `scripts/report-template.html`.
-5. Replace `__REPORT_DATA__` in the copied HTML with the saved JSON payload.
+4. Load `scripts/report-template.html`.
+5. Replace `__REPORT_DATA__` with the saved JSON payload and write the final HTML.
 
 ## Zod Schema
 
@@ -82,11 +82,11 @@ const ReportData = z.object({
   window:         z.string(),                  // "Mar 24–31, 2026"
   windowLabel:    z.enum(["24h", "7d", "14d", "30d"]),
   generated:      z.string().date(),           // "2026-03-31"
-  tldr:           z.string(),                  // one bold sentence for banner
+  tldr:           z.string().min(120),         // multi-sentence editorial summary for hero
   topItems:       z.array(Item).min(3).max(30), // hero cards — NOT duplicated in sections
   sections:       z.array(Section).length(5),  // one per domain, in order
   watchlist:      z.array(WatchlistEntry).default([]),
-  sourcesChecked: z.array(SourceChecked).default([]),
+  sourcesChecked: z.array(SourceChecked).min(1), // at least one audited source is required
 });
 ```
 
@@ -97,7 +97,7 @@ const ReportData = z.object({
   "window": "Mar 24–31, 2026",
   "windowLabel": "7d",
   "generated": "2026-03-31",
-  "tldr": "GPT-5 drops, Deno 2.2 ships, and a critical npm supply-chain advisory hits lodash.",
+  "tldr": "Frontier model launches dominated the week, but the broader signal was just as important: developer tooling kept shipping smaller but meaningful operational gains, security feeds stayed active, and the repo ecosystem showed steady release velocity. The report should feel like a short executive brief, not a one-line headline.",
   "topItems": [
     {
       "tag": "FR",
@@ -163,7 +163,7 @@ const ReportData = z.object({
 
 | Rule | Detail |
 |------|--------|
-| `topItems` exclusivity | Hero items must NOT also appear in `sections[].items` |
+| `topItems` exclusivity | Hero items are the top stories and must NOT also appear in `sections[].items` |
 | `domain` on each item | Required so the web app can color, filter, and label hero cards consistently |
 | `tag` format | Store raw values (`FR`, `SEC`, `BREAKING`); the template renders the bracketed label |
 | `heat` thresholds | 80+ = red HOT badge, 50-79 = orange WARM, <50 = blue/gray |
@@ -171,8 +171,11 @@ const ReportData = z.object({
 | `whyInteresting` | Required on every item; explicit reason this update matters |
 | `references` | Required on every item (1-12); at least one primary/validation for major claims |
 | `contentEvidence` | Required on every item with `method: "full-page"` and `chars >= 200` |
+| `tldr` | Write a multi-sentence editorial summary (120+ chars), not a short label |
 | Section order | ai, devtools, web, security, repos — always all 5 present |
 | `quiet` sections | Set `quiet: true` + `quietMsg` when a domain has nothing notable |
+| `sourcesChecked` | At least one entry is required; in normal runs it should cover the whole attempted sweep and support top-sources summaries |
+| `references` as resources | The template also uses item reference links to surface top resources/reference hosts |
 | Total items | 3-300 items across topItems + all sections combined; keep all strong signals, do not over-trim |
 
 ## Serialization Note

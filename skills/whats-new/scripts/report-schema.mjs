@@ -80,11 +80,11 @@ export const ReportData = z.object({
   window: z.string().min(1),
   windowLabel: z.enum(["24h", "7d", "14d", "30d"]),
   generated: z.string().date(),
-  tldr: z.string().min(1),
+  tldr: z.string().min(120),
   topItems: z.array(Item).min(3).max(30),
   sections: z.array(Section).length(DOMAIN_ORDER.length),
   watchlist: z.array(WatchlistEntry).default([]),
-  sourcesChecked: z.array(SourceChecked).default([])
+  sourcesChecked: z.array(SourceChecked).min(1)
 }).superRefine((data, ctx) => {
   const ids = data.sections.map((section) => section.id);
   const uniqueIds = new Set(ids);

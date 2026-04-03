@@ -25,33 +25,95 @@
 
 Model labs, API/platform changes, research, and open-model momentum.
 
-### Websites
+### Official Sources
 
-| Source | URL | Why it matters |
-|--------|-----|----------------|
-| OpenAI Blog | https://openai.com/blog | Model launches, pricing, product changes |
-| OpenAI News | https://openai.com/news | Product launches, funding, research previews, and official company updates |
-| OpenAI Changelog | https://platform.openai.com/docs/changelog | API-level changes and deprecations |
-| Anthropic News | https://www.anthropic.com/news | Claude model/platform updates |
-| Google AI Blog | https://blog.google/technology/ai/ | Gemini and DeepMind launches |
-| Hugging Face Blog | https://huggingface.co/blog | Open models, datasets, tooling |
-| The Decoder | https://the-decoder.com/ | Independent AI reporting with strong product and industry coverage |
-| Meta AI Blog | https://ai.meta.com/blog/ | Llama and research releases |
-| Mistral News | https://mistral.ai/news/ | Model and platform updates |
-| DeepSeek News | https://api-docs.deepseek.com/news | Model and API updates |
-| xAI Blog | https://x.ai/blog | Grok launches and capabilities |
-| Stability AI News | https://stability.ai/news | Image/video/audio model releases |
-| NVIDIA AI Blog | https://blogs.nvidia.com/blog/category/deep-learning/ | Inference, GPUs, AI infra launches |
-| AINews (smol.ai) | https://news.smol.ai | High-signal roundup |
-| The Batch | https://www.deeplearning.ai/the-batch/ | Curated research/product recap |
-| arXiv cs.AI | https://arxiv.org/list/cs.AI/recent | Raw paper flow |
-| arXiv cs.CL | https://arxiv.org/list/cs.CL/recent | NLP/LLM papers |
+| Source | URL | Rating | Why it matters |
+|--------|-----|--------|----------------|
+| OpenAI Blog | https://openai.com/blog | 10/10 | Model launches, pricing, product changes |
+| OpenAI News | https://openai.com/news | 9.5/10 | Product launches, funding, research previews, and official company updates |
+| OpenAI Changelog | https://platform.openai.com/docs/changelog | 10/10 | API-level changes and deprecations |
+| Anthropic News | https://www.anthropic.com/news | 9/10 | Claude model/platform updates |
+| Google AI Blog | https://blog.google/technology/ai/ | 9/10 | Gemini and DeepMind launches |
+| Google DeepMind Blog | https://deepmind.google/discover/blog/ | 9/10 | Frontier model, research, and product launches |
+| Gemini API Changelog | https://ai.google.dev/gemini-api/docs/changelog | 9.5/10 | Gemini API changes, deprecations, and SDK updates |
+| Hugging Face Blog | https://huggingface.co/blog | 9/10 | Open models, datasets, tooling |
+| Meta AI Blog | https://ai.meta.com/blog/ | 8/10 | Llama and research releases |
+| Mistral News | https://mistral.ai/news/ | 8.5/10 | Model and platform updates |
+| DeepSeek News | https://api-docs.deepseek.com/news | 8.5/10 | Model and API updates |
+| xAI Blog | https://x.ai/blog | 7.5/10 | Grok launches and capabilities |
+| Together AI Blog | https://www.together.ai/blog | 8/10 | Open-model serving, inference, and API launches |
+| Fireworks AI Blog | https://fireworks.ai/blog | 7.5/10 | Inference platform and model-serving updates |
+| Replicate Blog | https://replicate.com/blog | 8/10 | Open-model deployment and tooling launches |
+| ElevenLabs Blog | https://elevenlabs.io/blog | 8/10 | Voice model and API product launches |
+| Runway Research | https://runwayml.com/research/ | 8/10 | Generative video model and research releases |
+| Allen AI Blog | https://allenai.org/blog | 8/10 | Research, open models, and evaluation work |
+| Cerebras Blog | https://www.cerebras.ai/blog | 8/10 | AI hardware and inference stack launches |
+| Sakana AI Blog | https://sakana.ai/blog/ | 8/10 | Frontier research and product updates |
+| Qwen Blog | https://qwenlm.github.io/blog/ | 8.5/10 | Alibaba Qwen model and agent launches |
+| Stability AI News | https://stability.ai/news | 7.5/10 | Image/video/audio model releases |
+| NVIDIA AI Blog | https://blogs.nvidia.com/blog/category/deep-learning/ | 8/10 | Inference, GPUs, AI infra launches |
+
+### News (Primary Reporting)
+
+| Source | URL | Rating | Why it matters | Role |
+|--------|-----|--------|----------------|------|
+| Reuters AI | https://www.reuters.com/technology/artificial-intelligence/ | 9.5/10 | Wire-level business, regulation, and enterprise AI reporting | Keep primary |
+| TechCrunch AI | https://techcrunch.com/category/artificial-intelligence/ | 9/10 | High-volume startup, launch, and product coverage with a working AI category RSS feed | Keep primary |
+| The Decoder | https://the-decoder.com/ | 8.5/10 | Independent AI reporting with strong product and industry coverage | Keep primary |
+| IEEE Spectrum AI | https://spectrum.ieee.org/topic/artificial-intelligence/ | 8.5/10 | Broad engineering and industry AI reporting from a strong editorial source | Keep primary |
+| Artificial Intelligence News | https://www.artificialintelligence-news.com/ | 8/10 | Dedicated AI news outlet with a working public RSS feed | Keep primary |
+| The Information | https://www.theinformation.com/ | 8.5/10 | High-signal enterprise AI reporting; expect paywalls on many stories | Keep primary when accessible |
+
+### Newsletters & Roundups
+
+| Source | URL | Rating | Why it matters | Role |
+|--------|-----|--------|----------------|------|
+| Superhuman AI | https://www.superhuman.ai/ | 7.5/10 | Fast daily AI roundup with broad launch coverage, but challenge-protected here | Keep secondary |
+| The Rundown AI | https://www.therundown.ai/ | 7.5/10 | Fast daily AI roundup with strong breadth, but challenge-protected here | Keep secondary |
+| AINews (smol.ai) | https://news.smol.ai | 8/10 | High-signal roundup with strong community discovery value | Keep secondary |
+| The Batch | https://www.deeplearning.ai/the-batch/ | 8/10 | Curated research and product recap with better filtering than most newsletters | Keep secondary |
+| TLDR AI | https://tldr.tech/ai | 7/10 | Broad discovery signal and launch coverage, but overlaps other roundup sources | Keep tertiary |
+
+### Vertical Industry Watch
+
+| Source | URL | Rating | Why it matters | Role |
+|--------|-----|--------|----------------|------|
+| Accounting Today AI | https://www.accountingtoday.com/artificial-intelligence | 6.5/10 | Niche AI adoption and workflow coverage in accounting and finance with an AI-specific RSS feed | Keep tertiary |
+
+### Research & Papers
+
+| Source | URL | Rating | Why it matters |
+|--------|-----|--------|----------------|
+| arXiv cs.AI | https://arxiv.org/list/cs.AI/recent | 8.5/10 | Raw paper flow |
+| arXiv cs.CL | https://arxiv.org/list/cs.CL/recent | 8/10 | NLP/LLM papers |
+
+### Trend Surfaces
+
+| Source | URL | Rating | Why it matters |
+|--------|-----|--------|----------------|
+| Hugging Face Trending Models | https://huggingface.co/models?sort=trending | 9/10 | Fast signal for open-model momentum |
+| Hugging Face Trending Datasets | https://huggingface.co/datasets?sort=trending | 8/10 | Dataset launches and evaluation momentum |
+| Hugging Face Trending Papers | https://huggingface.co/papers/trending | 8/10 | Research papers with strong current attention |
+| Hugging Face Trending Spaces | https://huggingface.co/spaces?sort=trending | 7.5/10 | Demo/app momentum and multimodal experiments |
+| GitHub Trending Daily | https://github.com/trending?since=daily | 9.5/10 | Must-scan daily breakout repos across categories |
+| GitHub Trending Python (Daily) | https://github.com/trending/python?since=daily | 9/10 | Daily Python breakout repos, including many model and agent projects |
+| GitHub Trending TypeScript (Daily) | https://github.com/trending/typescript?since=daily | 9/10 | Daily TypeScript breakout repos, especially coding agents and app shells |
+| GitHub AI Topic | https://github.com/topics/artificial-intelligence | 7.5/10 | High-level repo discovery and momentum |
+| Papers with Code Latest | https://paperswithcode.com/latest | 8/10 | Paper and implementation discovery |
+| Artificial Analysis | https://artificialanalysis.ai/ | 8.5/10 | Benchmark and model-comparison signal |
+| LMArena | https://lmarena.ai/ | 8/10 | Public preference signal for model quality |
 
 ### Repos (Validation)
 
-`huggingface/transformers`, `vllm-project/vllm`, `ollama/ollama`, `ggerganov/llama.cpp`, `openai/openai-python`, `anthropics/anthropic-sdk-python`, `modelcontextprotocol/servers`, `microsoft/autogen`, `crewAIInc/crewAI`, `run-llama/llama_index`, `langchain-ai/langchain`, `open-webui/open-webui`, `deepseek-ai/DeepSeek-V3`, `openai/tiktoken`
+`google-gemini/gemini-cli`, `openai/codex`, `openclaw/openclaw`
 
-### RSS Feeds (verified 2026-04-01)
+`huggingface/transformers`, `huggingface/datasets`, `huggingface/text-generation-inference`, `huggingface/text-embeddings-inference`, `vllm-project/vllm`, `sgl-project/sglang`, `ollama/ollama`, `ggml-org/llama.cpp`, `NVIDIA/TensorRT-LLM`, `BerriAI/litellm`
+
+`openai/openai-python`, `openai/openai-node`, `openai/tiktoken`, `anthropics/anthropic-sdk-python`, `anthropics/anthropic-sdk-typescript`, `googleapis/python-genai`, `mistralai/client-python`, `cohere-ai/cohere-python`, `deepseek-ai/DeepSeek-V3`, `QwenLM/Qwen`, `QwenLM/Qwen-Agent`, `QwenLM/Qwen-Image`
+
+`modelcontextprotocol/servers`, `microsoft/autogen`, `crewAIInc/crewAI`, `run-llama/llama_index`, `langchain-ai/langchain`, `open-webui/open-webui`, `Comfy-Org/ComfyUI`, `AUTOMATIC1111/stable-diffusion-webui`
+
+### RSS Feeds (verified 2026-04-03)
 
 ```
 https://openai.com/blog/rss.xml
@@ -59,6 +121,10 @@ https://openai.com/news/rss.xml
 https://blog.google/technology/ai/rss
 https://huggingface.co/blog/feed.xml
 https://blogs.nvidia.com/blog/category/deep-learning/feed/
+https://www.together.ai/blog/rss.xml
+https://www.artificialintelligence-news.com/feed/
+https://techcrunch.com/category/artificial-intelligence/feed/
+https://www.accountingtoday.com/artificial-intelligence.rss
 https://simonwillison.net/atom/everything/
 https://www.latent.space/feed
 https://www.bensbites.com/feed
@@ -72,12 +138,14 @@ https://arxiv.org/rss/cs.AI
 https://arxiv.org/rss/cs.CL
 ```
 
-**Note:** Anthropic, Hugging Face Papers, Meta AI, Mistral, DeepSeek, xAI, Cohere, Stability AI, TLDR AI do not provide public RSS feeds.
+**Note:** No stable public RSS feed found in this check for Anthropic, DeepMind, Meta AI, Mistral, DeepSeek, xAI, Cohere, Fireworks AI, Replicate, ElevenLabs, Allen AI, Cerebras, Sakana AI, Qwen, Stability AI, Reuters AI, Superhuman AI, The Rundown AI, The Neuron, or Turing Post.
 
 ### Custom Resources
 
-- **Optional aggregators:** Ben's Bites, AI Engineer, The Rundown AI, The Neuron, Turing Post, Techpresso
-- **Community discovery:** r/LocalLLaMA, r/MachineLearning (use cautiously, verify via primary sources)
+- **Optional aggregators:** Ben's Bites, AI Engineer, The Neuron, Turing Post, Techpresso
+- **Premium or challenge-protected news:** The AI Report Newsletter, AI Magazine, Superhuman AI, The Rundown AI, Reuters AI
+- **Trend dashboards:** Hugging Face trending pages, Artificial Analysis, LMArena, Papers with Code Latest
+- **Community discovery:** r/LocalLLaMA, r/MachineLearning, Hacker News AI threads (use cautiously, verify via primary sources)
 
 ---
 

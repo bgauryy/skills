@@ -1,0 +1,404 @@
+#!/usr/bin/env node
+
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const DEFAULT_SOURCES = path.resolve(SCRIPT_DIR, "..", "references", "sources.md");
+
+const DOMAIN_ORDER = ["cross", "ai", "devtools", "web", "security", "repos"];
+const SECTION_DOMAIN_MAP = {
+  "A — AI": "ai",
+  "B — Devtools": "devtools",
+  "C — Web Platform": "web",
+  "D — Security": "security",
+  "E — Repos & Releases": "repos",
+  "Cross-Domain Discovery": "cross",
+};
+
+function expandUser(filePath) {
+  if (!filePath) return filePath;
+  if (filePath === "~") return os.homedir();
+  if (filePath.startsWith("~/")) return path.join(os.homedir(), filePath.slice(2));
+  return filePath;
+}
+
+function resolvePath(filePath) {
+  return path.resolve(expandUser(filePath));
+}
+
+function parseArgs(argv) {
+  const args = {
+    sources: DEFAULT_SOURCES,
+    jsonOut: "",
+    domains: "",
+    help: false,
+  };
+
+  for (let index = 0; index < argv.length; index += 1) {
+    const arg = argv[index];
+    if (arg === "--help" || arg === "-h") {
+      args.help = true;
+      continue;
+    }
+    if (arg === "--sources") {
+      args.sources = argv[index + 1] || "";
+      index += 1;
+      continue;
+    }
+    if (arg === "--json-out") {
+      args.jsonOut = argv[index + 1] || "";
+      index += 1;
+      continue;
+    }
+    if (arg === "--domains") {
+      args.domains = argv[index + 1] || "";
+      index += 1;
+      continue;
+    }
+    throw new Error(`Unknown argument: ${arg}`);
+  }
+
+  return args;
+}
+
+function printUsage() {
+  console.log(`Usage:
+  node skills/whats-new/scripts/catalog-sources.mjs [--sources <sources.md>] [--json-out <catalog.json>] [--domains <ai,devtools,...>]
+
+What it does:
+  1. Parses the whats-new sources catalog.
+  2. Extracts websites, RSS feeds, validation repos, and custom resources.
+  3. Outputs a machine-readable checklist for full coverage research runs.`);
+}
+
+function sectionToDomain(section) {
+  if (!section) return "";
+  if (/^Cross[-\s]Domain/i.test(section)) return "cross";
+  for (const [label, domain] of Object.entries(SECTION_DOMAIN_MAP)) {
+    if (section === label || section.startsWith(label)) {
+      return domain;
+    }
+  }
+  return "";
+}
+
+function cleanCell(value) {
+  return String(value || "")
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/`/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function extractUrl(value) {
+  const markdownLink = String(value || "").match(/\((https?:\/\/[^\s)]+)\)/);
+  if (markdownLink) return markdownLink[1];
+  const direct = String(value || "").match(/https?:\/\/[^\s|)]+/);
+  return direct ? direct[0].replace(/[),.;]+$/, "") : "";
+}
+
+function parseMarkdownTable(blockLines) {
+  if (blockLines.length < 2) return [];
+
+  const rows = blockLines.map((line) =>
+    line
+      .trim()
+      .replace(/^\|/, "")
+      .replace(/\|$/, "")
+      .split("|")
+      .map((cell) => cleanCell(cell))
+  );
+
+  const headers = rows[0];
+  const body = rows
+    .slice(2)
+    .filter((cells) => cells.some((cell) => cell));
+
+  return body.map((cells) =>
+    headers.reduce((acc, header, index) => {
+      acc[header] = cells[index] || "";
+      return acc;
+    }, {})
+  );
+}
+
+function parseRepoEntries(lines) {
+  const joined = lines.join("\n");
+  const matches = joined.match(/`([^`]+)`/g) || [];
+  const repos = [];
+  const seen = new Set();
+
+  for (const match of matches) {
+    const value = match.replace(/`/g, "").trim();
+    if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(value)) continue;
+    if (seen.has(value)) continue;
+    seen.add(value);
+    repos.push({ repo: value });
+  }
+
+  return repos;
+}
+
+function parseCustomResources(lines) {
+  return lines
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("**"))
+    .map((line) => line.replace(/^-\s+/, "").replace(/\*\*/g, "").trim())
+    .filter(Boolean)
+    .map((label) => ({ label }));
+}
+
+function ensureDomainBucket(catalog, section, domain) {
+  if (!domain) return null;
+  if (!catalog.has(domain)) {
+    catalog.set(domain, {
+      id: domain,
+      section,
+      websites: [],
+      rssFeeds: [],
+      repos: [],
+      customResources: [],
+    });
+  }
+  return catalog.get(domain);
+}
+
+function pushUnique(list, item, uniqueKey) {
+  if (!item) return;
+  const key = uniqueKey(item);
+  if (list.some((entry) => uniqueKey(entry) === key)) return;
+  list.push(item);
+}
+
+function flushTableBlock(catalog, tableLines, section, subsection) {
+  if (!tableLines.length) return;
+  const domain = sectionToDomain(section);
+  const bucket = ensureDomainBucket(catalog, section, domain);
+  if (!bucket) return;
+
+  const rows = parseMarkdownTable(tableLines);
+  for (const row of rows) {
+    const url = extractUrl(row.URL || row.Url || row.Link || "");
+    if (!url) continue;
+    const name = row.Source || row.Repo || row.Name || url;
+    const notes = [row["Why it matters"], row.Notes, row.Role, row.Coverage]
+      .filter(Boolean)
+      .join(" ")
+      .trim();
+
+    pushUnique(
+      bucket.websites,
+      {
+        name,
+        url,
+        notes,
+        subsection: subsection || "Websites",
+      },
+      (entry) => `${entry.name}::${entry.url}`
+    );
+  }
+}
+
+function flushFencedBlock(catalog, fenceLines, section, subsection) {
+  if (!fenceLines.length || !/^RSS Feeds/i.test(subsection || "")) return;
+  const domain = sectionToDomain(section);
+  const bucket = ensureDomainBucket(catalog, section, domain);
+  if (!bucket) return;
+
+  for (const line of fenceLines) {
+    const url = extractUrl(line);
+    if (!url) continue;
+    pushUnique(
+      bucket.rssFeeds,
+      {
+        url,
+        subsection: subsection || "RSS Feeds",
+      },
+      (entry) => entry.url
+    );
+  }
+}
+
+function flushTextBlock(catalog, textLines, section, subsection) {
+  if (!textLines.length) return;
+  const domain = sectionToDomain(section);
+  const bucket = ensureDomainBucket(catalog, section, domain);
+  if (!bucket) return;
+
+  if (/^Repos/i.test(subsection || "")) {
+    for (const repo of parseRepoEntries(textLines)) {
+      pushUnique(bucket.repos, repo, (entry) => entry.repo);
+    }
+    return;
+  }
+
+  if (/^Custom Resources/i.test(subsection || "")) {
+    for (const resource of parseCustomResources(textLines)) {
+      pushUnique(bucket.customResources, resource, (entry) => entry.label);
+    }
+  }
+}
+
+function parseCatalog(markdown) {
+  const lines = markdown.split(/\r?\n/);
+  const catalog = new Map();
+  let currentSection = "";
+  let currentSubsection = "";
+  let tableLines = [];
+  let textLines = [];
+  let fenceLines = [];
+  let insideFence = false;
+
+  function flushOpenBlocks() {
+    flushTableBlock(catalog, tableLines, currentSection, currentSubsection);
+    flushTextBlock(catalog, textLines, currentSection, currentSubsection);
+    flushFencedBlock(catalog, fenceLines, currentSection, currentSubsection);
+    tableLines = [];
+    textLines = [];
+    fenceLines = [];
+  }
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    const sectionMatch = line.match(/^##\s+(.+)$/);
+    const subsectionMatch = line.match(/^###\s+(.+)$/);
+
+    if (sectionMatch) {
+      flushOpenBlocks();
+      currentSection = sectionMatch[1].trim();
+      currentSubsection = "";
+      continue;
+    }
+
+    if (subsectionMatch) {
+      flushOpenBlocks();
+      currentSubsection = subsectionMatch[1].trim();
+      continue;
+    }
+
+    if (/^```/.test(trimmed)) {
+      if (insideFence) {
+        insideFence = false;
+      } else {
+        flushTableBlock(catalog, tableLines, currentSection, currentSubsection);
+        flushTextBlock(catalog, textLines, currentSection, currentSubsection);
+        tableLines = [];
+        textLines = [];
+        insideFence = true;
+      }
+      continue;
+    }
+
+    if (insideFence) {
+      fenceLines.push(line);
+      continue;
+    }
+
+    if (trimmed.startsWith("|")) {
+      tableLines.push(line);
+      continue;
+    }
+
+    if (tableLines.length && !trimmed.startsWith("|")) {
+      flushTableBlock(catalog, tableLines, currentSection, currentSubsection);
+      tableLines = [];
+    }
+
+    if (!trimmed || trimmed === "---") {
+      continue;
+    }
+
+    textLines.push(line);
+  }
+
+  flushOpenBlocks();
+
+  return DOMAIN_ORDER.map((domain) => catalog.get(domain))
+    .filter(Boolean)
+    .map((entry) => ({
+      ...entry,
+      counts: {
+        websites: entry.websites.length,
+        rssFeeds: entry.rssFeeds.length,
+        repos: entry.repos.length,
+        customResources: entry.customResources.length,
+        total:
+          entry.websites.length +
+          entry.rssFeeds.length +
+          entry.repos.length +
+          entry.customResources.length,
+      },
+    }));
+}
+
+function buildSummary(domains) {
+  const byDomain = {};
+  let totalWebsites = 0;
+  let totalRssFeeds = 0;
+  let totalRepos = 0;
+  let totalCustomResources = 0;
+
+  for (const domain of domains) {
+    byDomain[domain.id] = domain.counts;
+    totalWebsites += domain.counts.websites;
+    totalRssFeeds += domain.counts.rssFeeds;
+    totalRepos += domain.counts.repos;
+    totalCustomResources += domain.counts.customResources;
+  }
+
+  return {
+    totalDomains: domains.length,
+    totalWebsites,
+    totalRssFeeds,
+    totalRepos,
+    totalCustomResources,
+    totalResources: totalWebsites + totalRssFeeds + totalRepos + totalCustomResources,
+    byDomain,
+  };
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  if (args.help) {
+    printUsage();
+    return;
+  }
+
+  const sourcesPath = resolvePath(args.sources);
+  const markdown = await fs.readFile(sourcesPath, "utf8");
+  const allDomains = parseCatalog(markdown);
+  const requestedDomains = new Set(
+    String(args.domains || "")
+      .split(",")
+      .map((value) => value.trim())
+      .filter(Boolean)
+  );
+
+  const domains = requestedDomains.size
+    ? allDomains.filter((domain) => requestedDomains.has(domain.id))
+    : allDomains;
+
+  const output = {
+    generatedAt: new Date().toISOString(),
+    sourcesPath,
+    summary: buildSummary(domains),
+    domains,
+  };
+
+  if (args.jsonOut) {
+    const outPath = resolvePath(args.jsonOut);
+    await fs.mkdir(path.dirname(outPath), { recursive: true });
+    await fs.writeFile(outPath, JSON.stringify(output, null, 2) + "\n", "utf8");
+    console.log(`Catalog written: ${outPath}`);
+  }
+
+  console.log(JSON.stringify(output, null, 2));
+}
+
+main().catch((error) => {
+  console.error(error.message || String(error));
+  process.exitCode = 1;
+});

@@ -3,8 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "catalog-sources": "node scripts/catalog-sources.mjs",
     "build-report": "node scripts/build-report.mjs",
-    "check-rss": "node scripts/check-rss.mjs"
+    "check-rss": "node scripts/check-rss.mjs",
+    "fetch-rss": "node scripts/fetch-rss.mjs"
   },
   "dependencies": {
     "zod": "^4.3.6"
