@@ -10,6 +10,7 @@ description: Researches what is new in AI, developer tools, web platform, securi
 ## Quick Input
 
 Ask once, only for values the user did not provide:
+
 1. **Domains**: A=AI, B=DevTools, C=Web/JS, D=Security, E=Repos. Default: all
 2. **Window**: `24h` / `7d` / `14d` / `30d`. Default: `7d`
 3. **Depth**: `brief` / `deep` / `comprehensive`. Default: `deep`
@@ -39,12 +40,13 @@ Use defaults when missing: `domains=all`, `window=7d`, `depth=deep`.
 ### 2) Fetch RSS First
 
 ```bash
-node skills/whats-new/scripts/fetch-rss.mjs \
+yarn --cwd skills/whats-new fetch-rss \
   --window {window} \
   --json-out ~/tmp/{ts}-whats-new-rss.json
 ```
 
 Use this output as the discovery backbone:
+
 - `summary` tells you where the volume is
 - `feeds` shows which feeds are active, empty, or stale
 - `items` gives you the candidate pool for top stories
@@ -52,8 +54,7 @@ Use this output as the discovery backbone:
 ### 3) Build The Source Checklist
 
 ```bash
-node skills/whats-new/scripts/catalog-sources.mjs \
-  --sources skills/whats-new/references/sources.md \
+yarn --cwd skills/whats-new catalog-sources \
   --json-out ~/tmp/{ts}-whats-new-catalog.json
 ```
 
@@ -62,6 +63,7 @@ Use the catalog to make sure websites, RSS feeds, repos, and custom resources al
 ### 4) Research The Gaps
 
 For each selected domain:
+
 1. Review the RSS candidate pool.
 2. Manually check cataloged websites that do not expose RSS.
 3. Validate repo/release claims with Octocode GitHub tools.
@@ -69,11 +71,18 @@ For each selected domain:
 
 Prefer Octocode for GitHub data and local scripts for catalog/RSS work. Use direct web fetching for non-GitHub sources.
 
+When changing the local tooling:
+
+- edit TypeScript in `src/`
+- regenerate runnable artifacts in `scripts/` with `yarn --cwd skills/whats-new build:scripts`
+- treat `scripts/` as built output, not the authoring source
+
 ### 5) Filter + Rank
 
 Rank by recency, authority, shipped impact, and usefulness to a senior engineer.
 
 Keep broadly useful signal:
+
 - launches and releases
 - product changes and deprecations
 - advisories and incidents
@@ -82,11 +91,13 @@ Keep broadly useful signal:
 - infrastructure, pricing, and platform shifts
 
 Minimum output floors:
+
 - `brief`: 15+ items
 - `deep`: 30+ items
 - `comprehensive`: 50+ items
 
 Quality gates:
+
 - `tldr`: 2-5 sentences, 120+ chars, editorial not fragmentary
 - item `summary`: usually 2-4 sentences, 120+ chars
 - hero `topItems` must not be duplicated inside sections
@@ -94,8 +105,7 @@ Quality gates:
 ### 6) Verify RSS Health
 
 ```bash
-node skills/whats-new/scripts/check-rss.mjs \
-  --sources skills/whats-new/references/sources.md \
+yarn --cwd skills/whats-new check-rss \
   --window-label {window} \
   --json-out ~/tmp/{ts}-whats-new-rss-check.json
 ```
@@ -105,7 +115,7 @@ Use this to catch stale, empty, or broken feeds before finalizing the report.
 ### 7) Build And Open The Report
 
 ```bash
-node skills/whats-new/scripts/build-report.mjs \
+yarn --cwd skills/whats-new build-report \
   --input ~/tmp/{ts}-whats-new.raw.json \
   --json-out ~/tmp/{ts}-whats-new.json \
   --output ~/tmp/{ts}-whats-new.html \
@@ -116,10 +126,11 @@ node skills/whats-new/scripts/build-report.mjs \
 If dependencies are missing:
 
 ```bash
-npm install --prefix skills/whats-new
+yarn --cwd skills/whats-new install
 ```
 
 Fallback only if needed:
+
 1. Copy `scripts/report-template.html`
 2. Replace `__REPORT_DATA__`
 3. Open the HTML manually
@@ -128,7 +139,9 @@ Fallback only if needed:
 
 - `references/sources.md`: source catalog
 - `references/dataStructure.md`: schema guide
-- `scripts/report-schema.mjs`: executable schema source of truth
+- `src/`: editable TypeScript + HTML source
+- `scripts/`: bundled/minified runnable artifacts
+- `src/report-schema.ts`: schema source of truth
 - `scripts/fetch-rss.mjs`: RSS discovery
 - `scripts/catalog-sources.mjs`: source inventory
 - `scripts/check-rss.mjs`: feed health verification

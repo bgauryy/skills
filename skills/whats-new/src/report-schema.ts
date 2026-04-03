@@ -1,0 +1,174 @@
+import { z } from "zod";
+
+export const PRIMARY_DOMAIN_ORDER = ["ai", "devtools", "web", "security", "repos"] as const;
+export const OPTIONAL_DOMAIN_ORDER = ["cross"] as const;
+export const DOMAIN_ORDER = [...PRIMARY_DOMAIN_ORDER, ...OPTIONAL_DOMAIN_ORDER] as const;
+export const DISPLAY_DOMAIN_ORDER = [...PRIMARY_DOMAIN_ORDER, ...OPTIONAL_DOMAIN_ORDER] as const;
+
+export const DomainId = z.enum(DOMAIN_ORDER);
+export const ItemType = z.enum(["release", "advisory", "blog", "changelog", "newsletter", "repo"]);
+export const IconClass = z.enum([
+  "si-ai",
+  "si-dt",
+  "si-web",
+  "si-sec",
+  "si-repo",
+  "si-cross",
+  "si-neutral"
+]);
+
+export const ContentEvidence = z.object({
+  method: z.literal("full-page"),
+  chars: z.number().int().min(200),
+  fetchedAt: z.string().datetime({ offset: true }).optional()
+});
+
+export const Reference = z.union([
+  z.string().url(),
+  z
+    .object({
+      label: z.string().min(1).optional(),
+      title: z.string().min(1).optional(),
+      source: z.string().min(1).optional(),
+      url: z.string().url(),
+      kind: z.string().min(1).optional()
+    })
+    .passthrough()
+]);
+
+export const Item = z
+  .object({
+    domain: DomainId,
+    type: ItemType,
+    title: z.string().min(1),
+    link: z.string().url(),
+    source: z.string().min(1),
+    sourceUrl: z.string().url().optional(),
+    summary: z.string().min(1),
+    whyInteresting: z.string().min(1).optional(),
+    references: z.array(Reference).default([]),
+    date: z.string().min(1),
+    dateISO: z.string().date(),
+    heat: z.number().int().min(0).max(100),
+    layer: z.number().int().min(0).max(4).optional(),
+    stars: z.string().optional(),
+    imageUrl: z.string().url().optional(),
+    contentEvidence: ContentEvidence
+  })
+  .passthrough();
+
+export const SourceCheck = z
+  .object({
+    source: z.string().min(1),
+    status: z.string().min(1),
+    found: z.union([z.boolean(), z.number().int().min(0), z.string().min(1)]),
+    notes: z.string().default(""),
+    url: z.string().url().optional(),
+    domain: DomainId.optional(),
+    category: z.string().min(1).optional()
+  })
+  .passthrough();
+
+export const Section = z
+  .object({
+    id: DomainId,
+    name: z.string().min(1),
+    icon: z.string().min(1),
+    iconClass: IconClass,
+    quiet: z.boolean(),
+    quietMsg: z.string().optional(),
+    items: z.array(Item).default([])
+  })
+  .passthrough()
+  .superRefine((section, ctx) => {
+    if (section.quiet && section.items.length > 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Quiet sections must not include items.",
+        path: ["items"]
+      });
+    }
+
+    for (const [index, item] of section.items.entries()) {
+      if (item.domain !== section.id) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: `Section item domain must match section id (${section.id}).`,
+          path: ["items", index, "domain"]
+        });
+      }
+    }
+  });
+
+export const ReportData = z
+  .object({
+    window: z.string().min(1),
+    windowLabel: z.enum(["24h", "7d", "14d", "30d"]),
+    generated: z.string().date(),
+    tldr: z.string().min(120),
+    topItems: z.array(Item).min(3).max(30),
+    sections: z.array(Section).min(PRIMARY_DOMAIN_ORDER.length).max(DOMAIN_ORDER.length),
+    sourcesChecked: z.array(SourceCheck).default([])
+  })
+  .passthrough()
+  .superRefine((data, ctx) => {
+    const ids = data.sections.map((section) => section.id);
+    const uniqueIds = new Set(ids);
+
+    if (uniqueIds.size !== ids.length) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Sections must not repeat domain ids.",
+        path: ["sections"]
+      });
+    }
+
+    const missing = PRIMARY_DOMAIN_ORDER.filter((id) => !uniqueIds.has(id));
+    if (missing.length > 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: `Missing required sections: ${missing.join(", ")}.`,
+        path: ["sections"]
+      });
+    }
+
+    const sectionLinks = new Set(
+      data.sections.flatMap((section) => section.items.map((item) => item.link))
+    );
+    const duplicatedHeroLinks = data.topItems
+      .map((item) => item.link)
+      .filter((link) => sectionLinks.has(link));
+
+    if (duplicatedHeroLinks.length > 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Hero items must not be duplicated inside section items.",
+        path: ["topItems"]
+      });
+    }
+
+    const totalItems =
+      data.topItems.length + data.sections.reduce((sum, section) => sum + section.items.length, 0);
+
+    if (totalItems < 3 || totalItems > 300) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Total item count must stay between 3 and 300.",
+        path: ["sections"]
+      });
+    }
+  });
+
+export function normalizeReportData(input) {
+  const parsed = ReportData.parse(input);
+  const sectionMap = new Map(parsed.sections.map((section) => [section.id, section]));
+  const orderedSections = DISPLAY_DOMAIN_ORDER.flatMap((id) => {
+    const section = sectionMap.get(id);
+    return section ? [section] : [];
+  });
+
+  return {
+    ...parsed,
+    sections: orderedSections
+  };
+}

@@ -1,7 +1,5 @@
 # Source Catalog
 
-**Default:** `deep` mode. Use Octocode GitHub tools, not web browsing.
-
 ## Execution Protocol
 
 1. **User overrides** → apply first
@@ -13,11 +11,9 @@
 
 **Evidence:** 1 primary + 1 validation per item. Cite explicitly in report.
 
-**Web-content rule (all resources):** For every kept website/RSS item, open the canonical article URL and read full page content before summarizing. RSS snippets are discovery-only.
+**Web-content rule:** For every kept website/RSS item, open the canonical article URL and read full page content before summarizing. RSS snippets are discovery-only.
 
-**Expansion:** Catalog is baseline, not ceiling. Use any relevant source (GitHub, vendor changelogs, trending). Framework/niche sources allowed when trending or repeatedly surfaced.
-
-**Comprehensive:** Cross-domain → all Primary → all Secondary → all Validation → Optional. Log all sources checked.
+**Expansion:** Catalog is baseline, not ceiling. Use any relevant source (GitHub, vendor changelogs, trending).
 
 ---
 
@@ -27,81 +23,117 @@ Model labs, API/platform changes, research, and open-model momentum.
 
 ### Official Sources
 
-| Source | URL | Rating | Why it matters |
-|--------|-----|--------|----------------|
-| OpenAI Blog | https://openai.com/blog | 10/10 | Model launches, pricing, product changes |
-| OpenAI News | https://openai.com/news | 9.5/10 | Product launches, funding, research previews, and official company updates |
-| OpenAI Changelog | https://platform.openai.com/docs/changelog | 10/10 | API-level changes and deprecations |
-| Anthropic News | https://www.anthropic.com/news | 9/10 | Claude model/platform updates |
-| Google AI Blog | https://blog.google/technology/ai/ | 9/10 | Gemini and DeepMind launches |
-| Google DeepMind Blog | https://deepmind.google/discover/blog/ | 9/10 | Frontier model, research, and product launches |
-| Gemini API Changelog | https://ai.google.dev/gemini-api/docs/changelog | 9.5/10 | Gemini API changes, deprecations, and SDK updates |
-| Hugging Face Blog | https://huggingface.co/blog | 9/10 | Open models, datasets, tooling |
-| Meta AI Blog | https://ai.meta.com/blog/ | 8/10 | Llama and research releases |
-| Mistral News | https://mistral.ai/news/ | 8.5/10 | Model and platform updates |
-| DeepSeek News | https://api-docs.deepseek.com/news | 8.5/10 | Model and API updates |
-| xAI Blog | https://x.ai/blog | 7.5/10 | Grok launches and capabilities |
-| Together AI Blog | https://www.together.ai/blog | 8/10 | Open-model serving, inference, and API launches |
-| Fireworks AI Blog | https://fireworks.ai/blog | 7.5/10 | Inference platform and model-serving updates |
-| Replicate Blog | https://replicate.com/blog | 8/10 | Open-model deployment and tooling launches |
-| ElevenLabs Blog | https://elevenlabs.io/blog | 8/10 | Voice model and API product launches |
-| Runway Research | https://runwayml.com/research/ | 8/10 | Generative video model and research releases |
-| Allen AI Blog | https://allenai.org/blog | 8/10 | Research, open models, and evaluation work |
-| Cerebras Blog | https://www.cerebras.ai/blog | 8/10 | AI hardware and inference stack launches |
-| Sakana AI Blog | https://sakana.ai/blog/ | 8/10 | Frontier research and product updates |
-| Qwen Blog | https://qwenlm.github.io/blog/ | 8.5/10 | Alibaba Qwen model and agent launches |
-| Stability AI News | https://stability.ai/news | 7.5/10 | Image/video/audio model releases |
-| NVIDIA AI Blog | https://blogs.nvidia.com/blog/category/deep-learning/ | 8/10 | Inference, GPUs, AI infra launches |
+| Source | URL | RSS |
+| --- | --- | --- |
+| OpenAI Blog | https://openai.com/blog | `openai.com/blog/rss.xml` |
+| OpenAI News | https://openai.com/news | `openai.com/news/rss.xml` |
+| OpenAI Changelog | https://platform.openai.com/docs/changelog | — |
+| Anthropic News | https://www.anthropic.com/news | — |
+| Google AI Blog | https://blog.google/technology/ai/ | `blog.google/technology/ai/rss` |
+| Google DeepMind Blog | https://deepmind.google/discover/blog/ | `deepmind.google/blog/rss.xml` |
+| Gemini API Changelog | https://ai.google.dev/gemini-api/docs/changelog | — |
+| Hugging Face Blog | https://huggingface.co/blog | `huggingface.co/blog/feed.xml` |
+| Meta AI Blog | https://ai.meta.com/blog/ | — |
+| Mistral News | https://mistral.ai/news/ | — |
+| DeepSeek News | https://api-docs.deepseek.com/news | — |
+| xAI Blog | https://x.ai/blog | — |
+| Together AI Blog | https://www.together.ai/blog | `together.ai/blog/rss.xml` |
+| Fireworks AI Blog | https://fireworks.ai/blog | — |
+| Replicate Blog | https://replicate.com/blog | — |
+| ElevenLabs Blog | https://elevenlabs.io/blog | — |
+| Runway Research | https://runwayml.com/research/ | — |
+| Allen AI Blog | https://allenai.org/blog | — |
+| Cerebras Blog | https://www.cerebras.ai/blog | — |
+| Sakana AI Blog | https://sakana.ai/blog/ | — |
+| Qwen Blog | https://qwenlm.github.io/blog/ | — |
+| Stability AI News | https://stability.ai/news | — |
+| NVIDIA AI Blog | https://blogs.nvidia.com/blog/category/deep-learning/ | `blogs.nvidia.com/blog/category/deep-learning/feed/` |
+| Microsoft Research | https://www.microsoft.com/en-us/research/ | `microsoft.com/en-us/research/feed/` |
+| LangChain Blog | https://blog.langchain.dev/ | `blog.langchain.dev/rss/` |
+| TensorFlow Blog | https://blog.tensorflow.org/ | `blog.tensorflow.org/feeds/posts/default?alt=rss` |
+| Cohere Blog | https://txt.cohere.ai/ | `txt.cohere.ai/rss/` |
+| EleutherAI Blog | https://blog.eleuther.ai/ | `blog.eleuther.ai/index.xml` |
+| Explosion (spaCy) | https://explosion.ai/ | `explosion.ai/feed` |
 
-### News (Primary Reporting)
+### News
 
-| Source | URL | Rating | Why it matters | Role |
-|--------|-----|--------|----------------|------|
-| Reuters AI | https://www.reuters.com/technology/artificial-intelligence/ | 9.5/10 | Wire-level business, regulation, and enterprise AI reporting | Keep primary |
-| TechCrunch AI | https://techcrunch.com/category/artificial-intelligence/ | 9/10 | High-volume startup, launch, and product coverage with a working AI category RSS feed | Keep primary |
-| The Decoder | https://the-decoder.com/ | 8.5/10 | Independent AI reporting with strong product and industry coverage | Keep primary |
-| IEEE Spectrum AI | https://spectrum.ieee.org/topic/artificial-intelligence/ | 8.5/10 | Broad engineering and industry AI reporting from a strong editorial source | Keep primary |
-| Artificial Intelligence News | https://www.artificialintelligence-news.com/ | 8/10 | Dedicated AI news outlet with a working public RSS feed | Keep primary |
-| The Information | https://www.theinformation.com/ | 8.5/10 | High-signal enterprise AI reporting; expect paywalls on many stories | Keep primary when accessible |
+| Source | URL | RSS |
+| --- | --- | --- |
+| The Decoder | https://the-decoder.com/ | `the-decoder.com/feed/` |
+| IEEE Spectrum AI | https://spectrum.ieee.org/topic/artificial-intelligence/ | — |
+| Artificial Intelligence News | https://www.artificialintelligence-news.com/ | `artificialintelligence-news.com/feed/` |
+| The Information | https://www.theinformation.com/ | — (paywalled) |
+| The Guardian AI | https://www.theguardian.com/technology/artificialintelligenceai | `theguardian.com/technology/artificialintelligenceai/rss` |
+| MarkTechPost | https://www.marktechpost.com/ | `marktechpost.com/feed` |
+| 404 Media | https://www.404media.co/ | `404media.co/rss` |
+| ScienceDaily AI | https://www.sciencedaily.com/news/computers_math/artificial_intelligence/ | `sciencedaily.com/rss/computers_math/artificial_intelligence.xml` |
+| Synced Review | https://syncedreview.com/ | `syncedreview.com/feed` |
+| Accounting Today AI | https://www.accountingtoday.com/artificial-intelligence | `accountingtoday.com/artificial-intelligence.rss` |
 
 ### Newsletters & Roundups
 
-| Source | URL | Rating | Why it matters | Role |
-|--------|-----|--------|----------------|------|
-| Superhuman AI | https://www.superhuman.ai/ | 7.5/10 | Fast daily AI roundup with broad launch coverage, but challenge-protected here | Keep secondary |
-| The Rundown AI | https://www.therundown.ai/ | 7.5/10 | Fast daily AI roundup with strong breadth, but challenge-protected here | Keep secondary |
-| AINews (smol.ai) | https://news.smol.ai | 8/10 | High-signal roundup with strong community discovery value | Keep secondary |
-| The Batch | https://www.deeplearning.ai/the-batch/ | 8/10 | Curated research and product recap with better filtering than most newsletters | Keep secondary |
-| TLDR AI | https://tldr.tech/ai | 7/10 | Broad discovery signal and launch coverage, but overlaps other roundup sources | Keep tertiary |
-
-### Vertical Industry Watch
-
-| Source | URL | Rating | Why it matters | Role |
-|--------|-----|--------|----------------|------|
-| Accounting Today AI | https://www.accountingtoday.com/artificial-intelligence | 6.5/10 | Niche AI adoption and workflow coverage in accounting and finance with an AI-specific RSS feed | Keep tertiary |
+| Source | URL | RSS |
+| --- | --- | --- |
+| Superhuman AI | https://www.superhuman.ai/ | — (challenge-protected) |
+| The Rundown AI | https://www.therundown.ai/ | — (challenge-protected) |
+| AINews (smol.ai) | https://news.smol.ai | `news.smol.ai/rss.xml` |
+| The Batch | https://www.deeplearning.ai/the-batch/ | — |
+| TLDR AI | https://tldr.tech/ai | — |
+| Last Week in AI | https://lastweekin.ai/ | `lastweekin.ai/feed` |
+| SemiAnalysis | https://www.semianalysis.com/ | `semianalysis.com/feed` |
+| AI Snake Oil | https://aisnakeoil.substack.com/ | `aisnakeoil.substack.com/feed` |
+| The Gradient | https://thegradient.pub/ | `thegradient.pub/rss/` |
+| KDnuggets | https://www.kdnuggets.com/ | `kdnuggets.com/feed` |
+| AIModels.fyi | https://aimodels.substack.com/ | `aimodels.substack.com/feed` |
+| Data Machina | https://datamachina.substack.com/ | `datamachina.substack.com/feed` |
+| Generational | https://www.generational.pub/ | `generational.pub/feed` |
+| Chain of Thought | https://every.to/chain-of-thought/ | `every.to/chain-of-thought/feed.xml` |
+| Ben's Bites | https://www.bensbites.com/ | `bensbites.com/feed` |
+| Import AI | https://importai.substack.com/ | `importai.substack.com/feed` |
+| The Sequence | https://thesequence.substack.com/ | `thesequence.substack.com/feed` |
+| Latent Space | https://www.latent.space/ | `latent.space/feed` |
+| Interconnects | https://www.interconnects.ai/ | `interconnects.ai/feed` |
 
 ### Research & Papers
 
-| Source | URL | Rating | Why it matters |
-|--------|-----|--------|----------------|
-| arXiv cs.AI | https://arxiv.org/list/cs.AI/recent | 8.5/10 | Raw paper flow |
-| arXiv cs.CL | https://arxiv.org/list/cs.CL/recent | 8/10 | NLP/LLM papers |
+| Source | URL | RSS |
+| --- | --- | --- |
+| arXiv cs.AI | https://arxiv.org/list/cs.AI/recent | `arxiv.org/rss/cs.AI` |
+| arXiv cs.CL | https://arxiv.org/list/cs.CL/recent | `arxiv.org/rss/cs.CL` |
+| arXiv cs.LG | https://arxiv.org/list/cs.LG/recent | `arxiv.org/rss/cs.LG` |
+| arXiv cs.CV | https://arxiv.org/list/cs.CV/recent | `arxiv.org/rss/cs.CV` |
+| JMLR | https://www.jmlr.org/ | `jmlr.org/jmlr.xml` |
+| Stanford AI Blog | https://ai.stanford.edu/blog/ | `ai.stanford.edu/blog/feed.xml` |
+| MIT News AI | https://news.mit.edu/topic/artificial-intelligence2 | `news.mit.edu/rss/topic/artificial-intelligence2` |
+| Berkeley BAIR Blog | https://bair.berkeley.edu/blog/ | `bair.berkeley.edu/blog/feed.xml` |
+| ML@CMU Blog | https://blog.ml.cmu.edu/ | `blog.ml.cmu.edu/feed` |
+
+### Personal Blogs
+
+| Source | URL | RSS |
+| --- | --- | --- |
+| Simon Willison | https://simonwillison.net/ | `simonwillison.net/atom/everything/` |
+| Chip Huyen | https://huyenchip.com/ | `huyenchip.com/feed` |
+| Lil'Log (Lilian Weng) | https://lilianweng.github.io/ | `lilianweng.github.io/index.xml` |
+| Eugene Yan | https://eugeneyan.com/ | `eugeneyan.com/rss/` |
+| Machine Learning Mastery | https://machinelearningmastery.com/ | `machinelearningmastery.com/blog/feed` |
+| Sebastian Raschka | https://magazine.sebastianraschka.com/ | `magazine.sebastianraschka.com/feed` |
 
 ### Trend Surfaces
 
-| Source | URL | Rating | Why it matters |
-|--------|-----|--------|----------------|
-| Hugging Face Trending Models | https://huggingface.co/models?sort=trending | 9/10 | Fast signal for open-model momentum |
-| Hugging Face Trending Datasets | https://huggingface.co/datasets?sort=trending | 8/10 | Dataset launches and evaluation momentum |
-| Hugging Face Trending Papers | https://huggingface.co/papers/trending | 8/10 | Research papers with strong current attention |
-| Hugging Face Trending Spaces | https://huggingface.co/spaces?sort=trending | 7.5/10 | Demo/app momentum and multimodal experiments |
-| GitHub Trending Daily | https://github.com/trending?since=daily | 9.5/10 | Must-scan daily breakout repos across categories |
-| GitHub Trending Python (Daily) | https://github.com/trending/python?since=daily | 9/10 | Daily Python breakout repos, including many model and agent projects |
-| GitHub Trending TypeScript (Daily) | https://github.com/trending/typescript?since=daily | 9/10 | Daily TypeScript breakout repos, especially coding agents and app shells |
-| GitHub AI Topic | https://github.com/topics/artificial-intelligence | 7.5/10 | High-level repo discovery and momentum |
-| Papers with Code Latest | https://paperswithcode.com/latest | 8/10 | Paper and implementation discovery |
-| Artificial Analysis | https://artificialanalysis.ai/ | 8.5/10 | Benchmark and model-comparison signal |
-| LMArena | https://lmarena.ai/ | 8/10 | Public preference signal for model quality |
+| Source | URL |
+| --- | --- |
+| HF Trending Models | https://huggingface.co/models?sort=trending |
+| HF Trending Datasets | https://huggingface.co/datasets?sort=trending |
+| HF Trending Papers | https://huggingface.co/papers/trending |
+| HF Trending Spaces | https://huggingface.co/spaces?sort=trending |
+| GitHub Trending (Daily) | https://github.com/trending?since=daily |
+| GitHub Trending Python | https://github.com/trending/python?since=daily |
+| GitHub Trending TypeScript | https://github.com/trending/typescript?since=daily |
+| GitHub AI Topic | https://github.com/topics/artificial-intelligence |
+| Papers with Code | https://paperswithcode.com/latest |
+| Artificial Analysis | https://artificialanalysis.ai/ |
+| LMArena | https://lmarena.ai/ |
 
 ### Repos (Validation)
 
@@ -113,39 +145,15 @@ Model labs, API/platform changes, research, and open-model momentum.
 
 `modelcontextprotocol/servers`, `microsoft/autogen`, `crewAIInc/crewAI`, `run-llama/llama_index`, `langchain-ai/langchain`, `open-webui/open-webui`, `Comfy-Org/ComfyUI`, `AUTOMATIC1111/stable-diffusion-webui`
 
-### RSS Feeds (verified 2026-04-03)
+### Community
 
-```
-https://openai.com/blog/rss.xml
-https://openai.com/news/rss.xml
-https://blog.google/technology/ai/rss
-https://huggingface.co/blog/feed.xml
-https://blogs.nvidia.com/blog/category/deep-learning/feed/
-https://www.together.ai/blog/rss.xml
-https://www.artificialintelligence-news.com/feed/
-https://techcrunch.com/category/artificial-intelligence/feed/
-https://www.accountingtoday.com/artificial-intelligence.rss
-https://simonwillison.net/atom/everything/
-https://www.latent.space/feed
-https://www.bensbites.com/feed
-https://news.smol.ai/rss.xml
-https://www.interconnects.ai/feed
-https://magazine.sebastianraschka.com/feed
-https://importai.substack.com/feed
-https://thesequence.substack.com/feed
-https://the-decoder.com/feed/
-https://arxiv.org/rss/cs.AI
-https://arxiv.org/rss/cs.CL
-```
+r/LocalLLaMA, r/MachineLearning, r/deeplearning, r/artificial, Hacker News AI threads — verify via primary sources.
 
-**Note:** No stable public RSS feed found in this check for Anthropic, DeepMind, Meta AI, Mistral, DeepSeek, xAI, Cohere, Fireworks AI, Replicate, ElevenLabs, Allen AI, Cerebras, Sakana AI, Qwen, Stability AI, Reuters AI, Superhuman AI, The Rundown AI, The Neuron, or Turing Post.
+Reddit RSS pattern: `https://www.reddit.com/r/{subreddit}/.rss` (blocked by curl, works in readers).
 
-### Custom Resources
+### Optional Aggregators
 
-- **Optional aggregators:** Ben's Bites, AI Engineer, The Neuron, Turing Post, Techpresso
-- **Premium or challenge-protected news:** The AI Report Newsletter, AI Magazine, Superhuman AI, The Rundown AI, Reuters AI
-- **Trend dashboards:** Hugging Face trending pages, Artificial Analysis, LMArena, Papers with Code Latest
-- **Community discovery:** r/LocalLLaMA, r/MachineLearning, Hacker News AI threads (use cautiously, verify via primary sources)
+Ben's Bites, AI Engineer, The Neuron, Turing Post, Techpresso
 
 ---
 
@@ -155,49 +163,32 @@ Runtimes, cloud platforms, build tools, package managers, and infra changelogs.
 
 ### Websites
 
-| Source | URL | Why it matters |
-|--------|-----|----------------|
-| Vercel Changelog | https://vercel.com/changelog | Next.js and platform changes |
-| Cloudflare Blog | https://blog.cloudflare.com | Workers, R2, D1, platform updates |
-| Node.js Blog | https://nodejs.org/en/blog | Releases and security updates |
-| Bun Blog | https://bun.sh/blog | Runtime releases and perf claims |
-| Deno Blog | https://deno.com/blog | Runtime and Deploy updates |
-| TypeScript Blog | https://devblogs.microsoft.com/typescript/ | TS releases and compiler changes |
-| Kubernetes Releases | https://kubernetes.io/releases/ | Major orchestrator version changes |
-| Docker Blog | https://www.docker.com/blog/ | Engine/Desktop/Hub changes |
-| GitHub Changelog | https://github.blog/changelog/ | Actions, API, Copilot, platform changes |
-| Cursor Changelog | https://cursor.com/changelog | Cursor agent, Composer, and enterprise/runtime changes |
-| Rust Blog | https://blog.rust-lang.org/ | Language/tooling shifts |
-| Go Blog | https://go.dev/blog | Language/tooling shifts |
-| AWS What's New | https://aws.amazon.com/new/ | Platform launches and pricing changes |
-| Google Cloud Blog | https://cloud.google.com/blog | Cloud platform and AI infra |
-| TLDR DevOps | https://tldr.tech/devops | Discovery signal |
-| InfoQ | https://www.infoq.com | Curated engineering coverage |
-| The New Stack | https://thenewstack.io | Infra/devtools context |
-| Node Weekly | https://nodeweekly.com | Node-specific recap |
-| Golang Weekly | https://golangweekly.com | Go-specific recap |
+| Source | URL | RSS |
+| --- | --- | --- |
+| Vercel Changelog | https://vercel.com/changelog | `vercel.com/atom` |
+| Cloudflare Blog | https://blog.cloudflare.com | `blog.cloudflare.com/rss/` |
+| Node.js Blog | https://nodejs.org/en/blog | `nodejs.org/en/feed/blog.xml` |
+| Bun Blog | https://bun.sh/blog | `bun.com/rss.xml` |
+| Deno Blog | https://deno.com/blog | `deno.com/blog/rss.xml` |
+| TypeScript Blog | https://devblogs.microsoft.com/typescript/ | `devblogs.microsoft.com/typescript/feed/` |
+| Kubernetes Releases | https://kubernetes.io/releases/ | `kubernetes.io/feed.xml` |
+| Docker Blog | https://www.docker.com/blog/ | `docker.com/blog/feed/` |
+| GitHub Changelog | https://github.blog/changelog/ | `github.blog/changelog/feed/` |
+| Cursor Changelog | https://cursor.com/changelog | `cursor.com/changelog/rss.xml` |
+| Rust Blog | https://blog.rust-lang.org/ | `blog.rust-lang.org/feed.xml` |
+| Go Blog | https://go.dev/blog | `go.dev/blog/feed.atom` |
+| AWS What's New | https://aws.amazon.com/new/ | `aws.amazon.com/about-aws/whats-new/recent/feed/` |
+| Google Cloud Blog | https://cloud.google.com/blog | — |
+| InfoQ | https://www.infoq.com | `feed.infoq.com/` |
+| The New Stack | https://thenewstack.io | `thenewstack.io/feed/` |
+| TLDR DevOps | https://tldr.tech/devops | — |
+| Node Weekly | https://nodeweekly.com | `nodeweekly.com/rss/` |
+| Golang Weekly | https://golangweekly.com | `golangweekly.com/rss/` |
+| Changelog News | https://changelog.com/news | `changelog.com/news/feed` |
 
 ### Repos (Validation)
 
 `oven-sh/bun`, `denoland/deno`, `nodejs/node`, `microsoft/TypeScript`, `pnpm/pnpm`, `biomejs/biome`, `vercel/turborepo`, `evanw/esbuild`, `docker/cli`, `kubernetes/kubernetes`, `rust-lang/rust`
-
-### RSS Feeds
-
-```
-https://changelog.com/news/feed
-https://blog.cloudflare.com/rss/
-https://kubernetes.io/feed.xml
-https://nodejs.org/en/feed/blog.xml
-https://bun.com/rss.xml
-https://cursor.com/changelog/rss.xml
-https://github.com/biomejs/biome/releases.atom
-https://github.com/evanw/esbuild/releases.atom
-https://github.com/vercel/turborepo/releases.atom
-```
-
-### Custom Resources
-
-- Vendor release pages and changelogs for niche tools surfaced during discovery
 
 ---
 
@@ -207,44 +198,32 @@ Browser APIs, JavaScript language proposals, CSS/platform features, and cross-br
 
 ### Websites
 
-| Source | URL | Why it matters |
-|--------|-----|----------------|
-| Chrome Dev Blog | https://developer.chrome.com/blog | Browser releases, DevTools, API launches |
-| web.dev | https://web.dev | Performance and best practices |
-| WebKit Blog | https://webkit.org/blog/ | Safari and WebKit changes |
-| MDN Blog | https://developer.mozilla.org/en-US/blog/ | Standards and compat guidance |
-| Mozilla Hacks | https://hacks.mozilla.org/ | Firefox and platform engineering |
-| TC39 Proposals | https://github.com/tc39/proposals | ECMAScript stage movement |
-| Chrome Platform Status | https://chromestatus.com/features | Shipping status confirmation |
-| Baseline | https://github.com/web-platform-dx/web-features | Browser support confirmation |
-| JavaScript Weekly | https://javascriptweekly.com | Ecosystem scan |
-| Frontend Focus | https://frontendfoc.us | Frontend scan |
-| Bytes.dev | https://bytes.dev | Digest and discovery |
-| CSS Weekly | https://css-weekly.com | CSS-specific changes |
-| Smashing Magazine | https://www.smashingmagazine.com/the-smashing-newsletter/ | Frontend context |
-| State of JS | https://stateofjs.com | Ecosystem trends (not breaking news) |
+| Source | URL | RSS |
+| --- | --- | --- |
+| Chrome Dev Blog | https://developer.chrome.com/blog | `developer.chrome.com/blog/feed.xml` |
+| web.dev | https://web.dev | `web.dev/feed.xml` |
+| WebKit Blog | https://webkit.org/blog/ | `webkit.org/feed/` |
+| MDN Blog | https://developer.mozilla.org/en-US/blog/ | — |
+| Mozilla Hacks | https://hacks.mozilla.org/ | `hacks.mozilla.org/feed/` |
+| TC39 Proposals | https://github.com/tc39/proposals | — |
+| Chrome Platform Status | https://chromestatus.com/features | — |
+| Baseline | https://github.com/web-platform-dx/web-features | — |
+| JavaScript Weekly | https://javascriptweekly.com | `javascriptweekly.com/rss/` |
+| Frontend Focus | https://frontendfoc.us | `frontendfoc.us/rss/` |
+| Bytes.dev | https://bytes.dev | — |
+| CSS Weekly | https://css-weekly.com | — |
+| Smashing Magazine | https://www.smashingmagazine.com/the-smashing-newsletter/ | — |
+| State of JS | https://stateofjs.com | — |
 
 ### Repos (Validation)
 
 `tc39/proposals`, `whatwg/html`, `w3c/csswg-drafts`, `mdn/content`, `mdn/browser-compat-data`, `web-platform-dx/web-features`
 
-### RSS Feeds
+### Framework-specific (when trending)
 
-```
-https://developer.chrome.com/blog/feed.xml
-https://web.dev/feed.xml
-https://webkit.org/feed/
-https://hacks.mozilla.org/feed/
-https://javascriptweekly.com/rss/
-https://frontendfoc.us/rss/
-https://github.com/honojs/hono/releases.atom
-```
+React Blog, Vue Blog, Svelte Blog, Angular Blog, This Week In React
 
-### Custom Resources
-
-**Framework-specific (when trending):**
-- React Blog, Vue Blog, Svelte Blog, Angular Blog, This Week In React
-- Repos: `facebook/react`, `vercel/next.js`, `vitejs/vite`, `vuejs/core`, `sveltejs/svelte`, `nuxt/nuxt`, `angular/angular`, `tailwindlabs/tailwindcss`, `honojs/hono`
+`facebook/react`, `vercel/next.js`, `vitejs/vite`, `vuejs/core`, `sveltejs/svelte`, `nuxt/nuxt`, `angular/angular`, `tailwindlabs/tailwindcss`, `honojs/hono`
 
 ---
 
@@ -254,51 +233,31 @@ Vulnerability databases, incident reporting, exploit activity, and supply-chain 
 
 ### Websites
 
-| Source | URL | Why it matters |
-|--------|-----|----------------|
-| CISA KEV | https://www.cisa.gov/known-exploited-vulnerabilities-catalog | Active exploitation signal |
-| GitHub Advisories | https://github.com/advisories | Package and repo advisories |
-| NVD | https://nvd.nist.gov/ | CVE source of record |
-| OSV.dev | https://osv.dev/ | Open source vuln database |
-| OpenCVE | https://opencve.io/ | Filterable CVE workflow |
-| Google Project Zero | https://googleprojectzero.blogspot.com/ | High-impact research |
-| Microsoft Security | https://msrc.microsoft.com/blog | Microsoft advisories |
-| Snyk Advisories | https://security.snyk.io/ | Package-focused advisory follow-up |
-| Cloudflare Security | https://blog.cloudflare.com/tag/security/ | Incidents and platform defense |
-| tl;dr sec | https://tldrsec.com | Strong curated digest |
-| Krebs on Security | https://krebsonsecurity.com | Incident context |
-| Risky Business | https://risky.biz/ | Industry recap |
-| BleepingComputer | https://www.bleepingcomputer.com | Incident discovery |
-| The Hacker News | https://thehackernews.com | Discovery only (verify first) |
-| TLDR InfoSec | https://tldr.tech/infosec | Discovery signal |
-| Wiz Research | https://www.wiz.io/blog | Cloud-security context |
-| Socket.dev Blog | https://socket.dev/blog | Package-ecosystem context |
-| Veracode Blog (Phylum) | https://www.veracode.com/blog/ | Supply-chain research |
+| Source | URL | RSS |
+| --- | --- | --- |
+| CISA KEV | https://www.cisa.gov/known-exploited-vulnerabilities-catalog | `cisa.gov/cybersecurity-advisories/all.xml` |
+| GitHub Advisories | https://github.com/advisories | — |
+| NVD | https://nvd.nist.gov/ | — |
+| OSV.dev | https://osv.dev/ | — |
+| OpenCVE | https://opencve.io/ | — |
+| Google Project Zero | https://googleprojectzero.blogspot.com/ | `googleprojectzero.blogspot.com/feeds/posts/default` |
+| Microsoft Security | https://msrc.microsoft.com/blog | — |
+| Snyk Advisories | https://security.snyk.io/ | `snyk.io/blog/feed/` |
+| Cloudflare Security | https://blog.cloudflare.com/tag/security/ | — |
+| tl;dr sec | https://tldrsec.com | — |
+| Krebs on Security | https://krebsonsecurity.com | `krebsonsecurity.com/feed/` |
+| Risky Business | https://risky.biz/ | — |
+| BleepingComputer | https://www.bleepingcomputer.com | `bleepingcomputer.com/feed/` |
+| The Hacker News | https://thehackernews.com | `feeds.feedburner.com/TheHackersNews` |
+| TLDR InfoSec | https://tldr.tech/infosec | — |
+| Wiz Research | https://www.wiz.io/blog | — |
+| Socket.dev Blog | https://socket.dev/blog | — |
 
-### Repos (Validation)
+### Validation
 
 - Affected project GHSA pages (GitHub advisories)
-- Patched release notes
-- Incident postmortems
-- Use `githubSearchCode` and `githubViewRepoStructure` to confirm vulnerable package / fix landed
-
-### RSS Feeds
-
-```
-https://www.cisa.gov/cybersecurity-advisories/all.xml
-https://googleprojectzero.blogspot.com/feeds/posts/default
-https://krebsonsecurity.com/feed/
-https://feeds.feedburner.com/TheHackersNews
-https://www.bleepingcomputer.com/feed/
-https://snyk.io/blog/feed/
-https://www.veracode.com/blog/feed/
-```
-
-### Custom Resources
-
-- Vendor trust centers
-- CERT advisories
-- Language/package-specific security feeds
+- Patched release notes and incident postmortems
+- Use `githubSearchCode` / `githubViewRepoStructure` to confirm fix landed
 
 ---
 
@@ -308,108 +267,96 @@ Trending repositories, star velocity, changelogs, and release notes across categ
 
 ### Websites
 
-| Source | URL | Why it matters |
-|--------|-----|----------------|
-| GitHub Trending | https://github.com/trending | Fresh repo momentum and category discovery |
-| GitHub Explore | https://github.com/explore | Curated ecosystem entry points |
-| GitHub Blog | https://github.blog | Product and ecosystem signals |
-| Best of JS | https://bestofjs.org | Strong JS/TS signal |
-| Socket Trending | https://socket.dev/npm/category/trending | npm momentum plus risk context |
-| LibHunt | https://www.libhunt.com | Trend discovery |
-| npm trends | https://npmtrends.com | Package adoption comparison |
-| PyPI Stats | https://pypistats.org | Python package adoption comparison |
-| Star History | https://star-history.com | Growth-shape validation |
+| Source | URL |
+| --- | --- |
+| GitHub Trending | https://github.com/trending |
+| GitHub Explore | https://github.com/explore |
+| GitHub Blog | https://github.blog |
+| Best of JS | https://bestofjs.org |
+| Socket Trending | https://socket.dev/npm/category/trending |
+| LibHunt | https://www.libhunt.com |
+| npm trends | https://npmtrends.com |
+| PyPI Stats | https://pypistats.org |
+| Star History | https://star-history.com |
 
-### Repos (Validation)
+### Release Feed Pattern
 
-Use Octocode tools:
-- `githubSearchRepositories` — Find candidates by stars/topic/push date
-- `githubViewRepoStructure` — Find changelog/release docs
-- `githubGetFileContent` — Read release notes and changelogs
-- `githubSearchCode` — Validate specific deprecations or APIs
-- Check merged PRs — Prove shipped work, not hype alone
+`https://github.com/{owner}/{repo}/releases.atom`
+
+Examples: `biomejs/biome`, `evanw/esbuild`, `vercel/turborepo`, `honojs/hono`
+
+### Validation Tools
+
+- `githubSearchRepositories` — candidates by stars/topic/push date
+- `githubViewRepoStructure` — changelog/release docs
+- `githubGetFileContent` — release notes and changelogs
+- `githubSearchCode` — validate specific deprecations or APIs
+- Check merged PRs — prove shipped work
 
 **High-value categories:** AI tooling, TS/JS tooling, build tools, browser frameworks, infra/observability, security tools, DB tools, CLI tools
-
-### RSS Feeds
-
-```
-# GitHub repo releases (examples)
-https://github.com/biomejs/biome/releases.atom
-https://github.com/evanw/esbuild/releases.atom
-https://github.com/vercel/turborepo/releases.atom
-https://github.com/honojs/hono/releases.atom
-```
-
-**Pattern:** `https://github.com/{owner}/{repo}/releases.atom`
-
-### Custom Resources
-
-- Language-specific trending sites surfaced during discovery
-- Topic-specific GitHub searches: `topics:["ai"]`, `topics:["typescript"]`, etc.
 
 ---
 
 ## Cross-Domain Discovery
 
-Use these for initial scan and catching cross-domain signals. They do not replace domain-primary verification.
+Initial scan and cross-domain signal catching. Does not replace domain-primary verification.
 
 ### Tier 1 (scan early)
 
-| Source | URL | Notes |
-|--------|-----|-------|
-| Hacker News | https://news.ycombinator.com | Best single cross-domain discovery source |
-| Techmeme | https://www.techmeme.com/ | Best pure tech-news aggregator for executive and product momentum scans |
-| TechCrunch | https://techcrunch.com/ | Strong startup, funding, product, AI/devtools discovery |
-| Reuters Tech | https://www.reuters.com/technology/ | Top-tier business/industry reporting |
-| CNBC Tech | https://www.cnbc.com/technology/ | Broad market + product + startup coverage |
-| WIRED | https://www.wired.com/ | Strong long-form tech, AI, security coverage |
-| The Verge | https://www.theverge.com/ | Strong consumer tech, platform, policy coverage |
-| Ars Technica | https://arstechnica.com | Strong engineering-oriented tech reporting |
+| Source | URL | RSS |
+| --- | --- | --- |
+| Hacker News | https://news.ycombinator.com | `hnrss.org/frontpage` |
+| Techmeme | https://www.techmeme.com/ | `techmeme.com/feed.xml` |
+| TechCrunch | https://techcrunch.com/ | `techcrunch.com/feed/` |
+| Reuters Tech | https://www.reuters.com/technology/ | — |
+| CNBC Tech | https://www.cnbc.com/technology/ | — |
+| WIRED | https://www.wired.com/ | `wired.com/feed/rss` |
+| The Verge | https://www.theverge.com/ | `theverge.com/rss/index.xml` |
+| Ars Technica | https://arstechnica.com | `feeds.arstechnica.com/arstechnica/index` |
 
 ### Tier 2 (broad scan)
 
-| Source | URL | Role |
-|--------|-----|------|
-| MIT Tech Review | https://www.technologyreview.com | Strong AI/science/industry trends |
-| VentureBeat | https://venturebeat.com | Strong AI, enterprise, startup coverage |
-| Yahoo Tech | https://tech.yahoo.com/news/ | Broad tech discovery and syndication surface; useful for scan breadth, not as a primary source |
-| Yahoo Finance News | https://finance.yahoo.com/news/ | Strong business/market pulse around AI funding, public companies, and industry context; discovery only |
-| TLDR Tech | https://tldr.tech | Broad, fast scan |
-| Changelog News | https://changelog.com/news | Strong for devtools/web/repos |
-| Hacker Newsletter | https://hackernewsletter.com | Curated HN recap |
-| Lobsters | https://lobste.rs | Good for devtools/web/security |
+| Source | URL | RSS |
+| --- | --- | --- |
+| MIT Tech Review | https://www.technologyreview.com | `technologyreview.com/feed/` |
+| VentureBeat | https://venturebeat.com | `venturebeat.com/feed` |
+| Bloomberg Tech | https://bloomberg.com/technology/ | `feeds.bloomberg.com/technology/news.rss` |
+| Yahoo Tech | https://tech.yahoo.com/news/ | — |
+| Yahoo Finance | https://finance.yahoo.com/news/ | — |
+| TLDR Tech | https://tldr.tech | — |
+| Changelog News | https://changelog.com/news | `changelog.com/news/feed` |
+| Hacker Newsletter | https://hackernewsletter.com | — |
+| Lobsters | https://lobste.rs | `lobste.rs/rss` |
+| DEV Community | https://dev.to | `dev.to/feed` |
+| Hacker Noon AI | https://hackernoon.com/tagged/ai | `hackernoon.com/tagged/ai/feed` |
 
 ### Tier 3 (supplemental)
 
-TechURLs, Engadget, daily.dev, Product Hunt, Exploding Topics, Google Trends (weak signal, use cautiously)
+TechURLs, Engadget (`engadget.com/rss.xml`), Gizmodo (`gizmodo.com/rss`), daily.dev, Product Hunt, Exploding Topics, Google Trends
 
-### RSS Feeds (Cross-Domain)
-
-```
-https://techcrunch.com/feed/
-https://www.techmeme.com/feed.xml
-https://www.wired.com/feed/rss
-https://www.theverge.com/rss/index.xml
-https://feeds.arstechnica.com/arstechnica/index
-https://www.engadget.com/rss.xml
-https://www.technologyreview.com/feed/
-https://venturebeat.com/feed
-```
+**AI-specific cross-domain feeds:** `techcrunch.com/category/artificial-intelligence/feed/`, `venturebeat.com/category/ai/feed/`
 
 ---
 
 ## Awesome Lists (Catalog Expansion)
 
-Community-maintained discovery sources for expanding the catalog later. Not part of the default execution path.
+Not part of the default execution path.
 
 | Repo | Coverage |
-|------|----------|
+| --- | --- |
+| `plenaryapp/awesome-rss-feeds` | RSS/OPML collections (canonical) |
+| `foorilla/allainews_sources` | 200+ AI/ML/Data Science sources with RSS URLs |
+| `finaldie/auto-news` | LLM-powered multi-source news aggregator |
+| `alvinreal/awesome-opensource-ai` | Curated open-source AI projects and tools |
+| `vishalshar/awesome_ML_AI_RSS_feed` | ML/AI RSS feeds |
+| `wyattowalsh/ai-web-feeds` | Categorized AI OPML files + enriched feed data |
+| `watchstep/ai-weekly-report` | Clean OPML (Official/Community/Papers) |
 | `kilimchoi/engineering-blogs` | Engineering blog directory + OPML |
 | `zudochkin/awesome-newsletters` | Newsletter master list |
-| `plenaryapp/awesome-rss-feeds` | RSS/OPML collections |
 | `vitalets/github-trending-repos` | Trending repo notifications |
 | `TalEliyahu/awesome-security-newsletters` | Security newsletters |
+| `clivoa/awesome-security-feeds` | Structured security RSS/Atom collection |
 | `alternbits/awesome-ai-newsletters` | AI newsletters |
-| `vishalshar/awesome_ML_AI_RSS_feed` | ML/AI RSS feeds |
 | `duanyytop/agents-radar` | AI agent ecosystem tracker |
+| `anuj0456/ailert` | 230+ AI source aggregator |
+| `DongjunLee/awesome-feeds` | Tech, ML, and business feeds |
