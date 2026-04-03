@@ -7,6 +7,7 @@ export const DISPLAY_DOMAIN_ORDER = [...PRIMARY_DOMAIN_ORDER, ...OPTIONAL_DOMAIN
 
 export const DomainId = z.enum(DOMAIN_ORDER);
 export const ItemType = z.enum(["release", "advisory", "blog", "changelog", "newsletter", "repo"]);
+export const COMPACT_COPY_HEAT_THRESHOLD = 45;
 export const IconClass = z.enum([
   "si-ai",
   "si-dt",
@@ -36,15 +37,58 @@ export const Reference = z.union([
     .passthrough()
 ]);
 
+function cleanText(value: unknown) {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function truncateAtWordBoundary(value: string, maxChars: number) {
+  const text = cleanText(value).replace(/\s+/g, " ");
+  if (!text || text.length <= maxChars) {
+    return text;
+  }
+
+  const clipped = text.slice(0, maxChars - 1);
+  const boundary = clipped.lastIndexOf(" ");
+  const base = boundary >= Math.floor(maxChars * 0.6) ? clipped.slice(0, boundary) : clipped;
+  return `${base.trimEnd()}...`;
+}
+
+function normalizeItemCopy<T extends Record<string, unknown>>(item: T) {
+  const whyImportant = cleanText(item.whyImportant) || cleanText(item.whyInteresting);
+  const whyInteresting = cleanText(item.whyInteresting) || whyImportant;
+  const heat = typeof item.heat === "number" ? item.heat : Number.NaN;
+  const shouldAddCompactCopy =
+    Boolean(cleanText(item.shortTitle) || cleanText(item.shortDescription)) ||
+    (Number.isFinite(heat) && heat < COMPACT_COPY_HEAT_THRESHOLD);
+
+  return {
+    ...item,
+    whyImportant,
+    whyInteresting,
+    ...(shouldAddCompactCopy
+      ? {
+          shortTitle:
+            cleanText(item.shortTitle) || truncateAtWordBoundary(String(item.title || ""), 72),
+          shortDescription:
+            cleanText(item.shortDescription) ||
+            truncateAtWordBoundary(String(item.summary || ""), 180)
+        }
+      : {})
+  };
+}
+
 export const Item = z
   .object({
     domain: DomainId,
     type: ItemType,
     title: z.string().min(1),
+    shortTitle: z.string().min(1).optional(),
     link: z.string().url(),
     source: z.string().min(1),
     sourceUrl: z.string().url().optional(),
     summary: z.string().min(1),
+    shortDescription: z.string().min(1).optional(),
+    whyImportant: z.string().min(1).optional(),
     whyInteresting: z.string().min(1).optional(),
     references: z.array(Reference).default([]),
     date: z.string().min(1),
@@ -55,7 +99,16 @@ export const Item = z
     imageUrl: z.string().url().optional(),
     contentEvidence: ContentEvidence
   })
-  .passthrough();
+  .passthrough()
+  .superRefine((item, ctx) => {
+    if (!cleanText(item.whyImportant) && !cleanText(item.whyInteresting)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Items must include whyImportant or whyInteresting.",
+        path: ["whyImportant"]
+      });
+    }
+  });
 
 export const SourceCheck = z
   .object({
@@ -164,11 +217,19 @@ export function normalizeReportData(input) {
   const sectionMap = new Map(parsed.sections.map((section) => [section.id, section]));
   const orderedSections = DISPLAY_DOMAIN_ORDER.flatMap((id) => {
     const section = sectionMap.get(id);
-    return section ? [section] : [];
+    return section
+      ? [
+          {
+            ...section,
+            items: section.items.map((item) => normalizeItemCopy(item))
+          }
+        ]
+      : [];
   });
 
   return {
     ...parsed,
+    topItems: parsed.topItems.map((item) => normalizeItemCopy(item)),
     sections: orderedSections
   };
 }

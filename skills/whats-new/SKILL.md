@@ -5,7 +5,7 @@ description: Researches what is new in AI, developer tools, web platform, securi
 
 # What's New — Tech Research Agent
 
-**Goal**: Ask for scope once, sweep RSS + cataloged sources, produce a validated JSON report and an HTML report, then open the HTML in the default browser.
+**Goal**: Ask for scope once, sweep RSS + cataloged sources, preserve the full research trail, produce a validated JSON report and an HTML report, then open the HTML in the default browser.
 
 ## Quick Input
 
@@ -22,14 +22,17 @@ Ask once, only for values the user did not provide:
 3. Treat `references/sources.md` as the baseline catalog, not a suggestion.
 4. Use official/product/project sources first; use secondary sources to validate or widen coverage.
 5. Read the full canonical page before writing a kept item summary. RSS snippets are discovery-only.
-6. Every kept item must include:
+6. When a source is a daily digest hub, open the dated daily post for the reporting window rather than summarizing the landing page.
+7. Every kept item must include:
    - `summary` based on full-page content
-   - `whyInteresting`
+   - `whyImportant` (or legacy `whyInteresting`) that explains why the story matters to the reader
    - `references`
    - `contentEvidence.method = "full-page"`
-7. `topItems` are the top stories. `sourcesChecked` must be detailed enough for the report to surface top sources. Item `references` should be strong enough to surface top resources.
-8. Do not silently drop failed/blocked sources. Record them in `sourcesChecked` with `status`, `found`, and `notes`.
-9. Finish only when JSON exists, HTML exists, and browser open was attempted.
+8. `topItems` are the top stories. `sourcesChecked` must be detailed enough for the report to surface top sources. Item `references` should be strong enough to surface top resources.
+9. Do not silently drop failed/blocked sources. Record them in `sourcesChecked` with `status`, `found`, and `notes`.
+10. Do not remove richer collected data just to make the reader UI shorter. Keep original item fields in JSON, then add concise display fields such as `shortTitle` and `shortDescription` when needed.
+11. Low-heat stories still need useful editorial framing. Add concise title/description copy for them without overwriting the original `title` or `summary`.
+12. Finish only when JSON exists, HTML exists, and browser open was attempted.
 
 ## Workflow
 
@@ -100,7 +103,10 @@ Quality gates:
 
 - `tldr`: 2-5 sentences, 120+ chars, editorial not fragmentary
 - item `summary`: usually 2-4 sentences, 120+ chars
+- item `whyImportant`: 1-2 sentences that explain why the story matters now
+- low-heat items should still carry concise display copy via `shortTitle` and `shortDescription`
 - hero `topItems` must not be duplicated inside sections
+- preserve richer upstream fields in the JSON even if the reader UI uses shorter display text
 
 ### 6) Verify RSS Health
 

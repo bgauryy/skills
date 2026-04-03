@@ -28,10 +28,13 @@ const Item = z.object({
   domain: DomainId,
   type: ItemType,
   title: z.string(),
+  shortTitle: z.string().optional(),
   link: z.string().url(),
   source: z.string(),
   sourceUrl: z.string().url().optional(),
   summary: z.string(),
+  shortDescription: z.string().optional(),
+  whyImportant: z.string().optional(),
   whyInteresting: z.string().optional(),
   references: z
     .array(
@@ -100,10 +103,13 @@ const ReportData = z.object({
       "domain": "ai",
       "type": "blog",
       "title": "OpenAI ships a new enterprise infrastructure update",
+      "shortTitle": "OpenAI expands enterprise AI controls",
       "link": "https://openai.com/news/example",
       "source": "OpenAI",
       "sourceUrl": "https://openai.com/news/",
       "summary": "The release expands deployment controls and shifts more AI ops into managed enterprise workflows.",
+      "shortDescription": "Enterprise AI deployment gets tighter governance and more managed operations.",
+      "whyImportant": "It changes the operational baseline for teams deploying managed AI into production.",
       "whyInteresting": "It changes the operational baseline for teams deploying managed AI into production.",
       "references": [
         { "label": "OpenAI News", "url": "https://openai.com/news/example", "kind": "primary" }
@@ -118,10 +124,39 @@ const ReportData = z.object({
   ],
   "sections": [
     { "id": "ai", "name": "AI", "icon": "A", "iconClass": "si-ai", "quiet": false, "items": [] },
-    { "id": "devtools", "name": "Devtools", "icon": "D", "iconClass": "si-dt", "quiet": false, "items": [] },
-    { "id": "web", "name": "Web Platform", "icon": "W", "iconClass": "si-web", "quiet": true, "quietMsg": "No notable web platform changes in this window.", "items": [] },
-    { "id": "security", "name": "Security", "icon": "S", "iconClass": "si-sec", "quiet": false, "items": [] },
-    { "id": "repos", "name": "Repos", "icon": "R", "iconClass": "si-repo", "quiet": false, "items": [] }
+    {
+      "id": "devtools",
+      "name": "Devtools",
+      "icon": "D",
+      "iconClass": "si-dt",
+      "quiet": false,
+      "items": []
+    },
+    {
+      "id": "web",
+      "name": "Web Platform",
+      "icon": "W",
+      "iconClass": "si-web",
+      "quiet": true,
+      "quietMsg": "No notable web platform changes in this window.",
+      "items": []
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "icon": "S",
+      "iconClass": "si-sec",
+      "quiet": false,
+      "items": []
+    },
+    {
+      "id": "repos",
+      "name": "Repos",
+      "icon": "R",
+      "iconClass": "si-repo",
+      "quiet": false,
+      "items": []
+    }
   ],
   "sourcesChecked": [
     {
@@ -139,18 +174,24 @@ const ReportData = z.object({
 
 ## Constraints
 
-| Rule | Detail |
-| --- | --- |
-| `topItems` exclusivity | Hero stories must not also appear in `sections[].items` |
-| `heat` ordering | Template sorts by `heat` first, then `dateISO`/`date` |
-| `dateISO` format | `YYYY-MM-DD` |
-| `contentEvidence` | Required on every item: `method: "full-page"`, `chars >= 200` |
-| `whyInteresting` + `references` | Required by the full-content build gate on every kept item |
-| `imageUrl` | Optional; only when a strong story image is available |
-| Section order | Always include `ai`, `devtools`, `web`, `security`, `repos`; optional `cross` may be appended |
-| `quiet` sections | `quiet: true` + `quietMsg` when a domain has no notable items |
-| `sourcesChecked` | Keep the audit trail for checked, blocked, stale, or skipped sources |
-| Total items | 3–300 across `topItems` + all sections |
+| Rule                              | Detail                                                                                                               |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `topItems` exclusivity            | Hero stories must not also appear in `sections[].items`                                                              |
+| `heat` ordering                   | Template sorts by `heat` first, then `dateISO`/`date`                                                                |
+| `dateISO` format                  | `YYYY-MM-DD`                                                                                                         |
+| `contentEvidence`                 | Required on every item: `method: "full-page"`, `chars >= 200`                                                        |
+| `whyImportant` + `references`     | Required by the full-content build gate on every kept item; legacy `whyInteresting` is still accepted and normalized |
+| `shortTitle` / `shortDescription` | Recommended for lower-heat items so the reader UI can stay compact without overwriting the original title/summary    |
+| `imageUrl`                        | Optional; only when a strong story image is available                                                                |
+| Section order                     | Always include `ai`, `devtools`, `web`, `security`, `repos`; optional `cross` may be appended                        |
+| `quiet` sections                  | `quiet: true` + `quietMsg` when a domain has no notable items                                                        |
+| `sourcesChecked`                  | Keep the audit trail for checked, blocked, stale, or skipped sources                                                 |
+| Total items                       | 3–300 across `topItems` + all sections                                                                               |
+
+## Authoring Notes
+
+- Preserve original report data. Add concise display fields rather than replacing `title` or `summary`.
+- Every kept story should explain why it matters now, not just what changed.
 
 ## Serialization
 

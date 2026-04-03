@@ -23,117 +23,121 @@ Model labs, API/platform changes, research, and open-model momentum.
 
 ### Official Sources
 
-| Source | URL | RSS |
-| --- | --- | --- |
-| OpenAI Blog | https://openai.com/blog | `openai.com/blog/rss.xml` |
-| OpenAI News | https://openai.com/news | `openai.com/news/rss.xml` |
-| OpenAI Changelog | https://platform.openai.com/docs/changelog | — |
-| Anthropic News | https://www.anthropic.com/news | — |
-| Google AI Blog | https://blog.google/technology/ai/ | `blog.google/technology/ai/rss` |
-| Google DeepMind Blog | https://deepmind.google/discover/blog/ | `deepmind.google/blog/rss.xml` |
-| Gemini API Changelog | https://ai.google.dev/gemini-api/docs/changelog | — |
-| Hugging Face Blog | https://huggingface.co/blog | `huggingface.co/blog/feed.xml` |
-| Meta AI Blog | https://ai.meta.com/blog/ | — |
-| Mistral News | https://mistral.ai/news/ | — |
-| DeepSeek News | https://api-docs.deepseek.com/news | — |
-| xAI Blog | https://x.ai/blog | — |
-| Together AI Blog | https://www.together.ai/blog | `together.ai/blog/rss.xml` |
-| Fireworks AI Blog | https://fireworks.ai/blog | — |
-| Replicate Blog | https://replicate.com/blog | — |
-| ElevenLabs Blog | https://elevenlabs.io/blog | — |
-| Runway Research | https://runwayml.com/research/ | — |
-| Allen AI Blog | https://allenai.org/blog | — |
-| Cerebras Blog | https://www.cerebras.ai/blog | — |
-| Sakana AI Blog | https://sakana.ai/blog/ | — |
-| Qwen Blog | https://qwenlm.github.io/blog/ | — |
-| Stability AI News | https://stability.ai/news | — |
-| NVIDIA AI Blog | https://blogs.nvidia.com/blog/category/deep-learning/ | `blogs.nvidia.com/blog/category/deep-learning/feed/` |
-| Microsoft Research | https://www.microsoft.com/en-us/research/ | `microsoft.com/en-us/research/feed/` |
-| LangChain Blog | https://blog.langchain.dev/ | `blog.langchain.dev/rss/` |
-| TensorFlow Blog | https://blog.tensorflow.org/ | `blog.tensorflow.org/feeds/posts/default?alt=rss` |
-| Cohere Blog | https://txt.cohere.ai/ | `txt.cohere.ai/rss/` |
-| EleutherAI Blog | https://blog.eleuther.ai/ | `blog.eleuther.ai/index.xml` |
-| Explosion (spaCy) | https://explosion.ai/ | `explosion.ai/feed` |
+| Source               | URL                                                   | RSS                                                  |
+| -------------------- | ----------------------------------------------------- | ---------------------------------------------------- |
+| OpenAI Blog          | https://openai.com/blog                               | `openai.com/blog/rss.xml`                            |
+| OpenAI News          | https://openai.com/news                               | `openai.com/news/rss.xml`                            |
+| OpenAI Changelog     | https://platform.openai.com/docs/changelog            | —                                                    |
+| Anthropic News       | https://www.anthropic.com/news                        | —                                                    |
+| Google AI Blog       | https://blog.google/technology/ai/                    | `blog.google/technology/ai/rss`                      |
+| Google DeepMind Blog | https://deepmind.google/discover/blog/                | `deepmind.google/blog/rss.xml`                       |
+| Gemini API Changelog | https://ai.google.dev/gemini-api/docs/changelog       | —                                                    |
+| Hugging Face Blog    | https://huggingface.co/blog                           | `huggingface.co/blog/feed.xml`                       |
+| Meta AI Blog         | https://ai.meta.com/blog/                             | —                                                    |
+| Mistral News         | https://mistral.ai/news/                              | —                                                    |
+| DeepSeek News        | https://api-docs.deepseek.com/news                    | —                                                    |
+| xAI Blog             | https://x.ai/blog                                     | —                                                    |
+| Together AI Blog     | https://www.together.ai/blog                          | `together.ai/blog/rss.xml`                           |
+| Fireworks AI Blog    | https://fireworks.ai/blog                             | —                                                    |
+| Replicate Blog       | https://replicate.com/blog                            | —                                                    |
+| ElevenLabs Blog      | https://elevenlabs.io/blog                            | —                                                    |
+| Runway Research      | https://runwayml.com/research/                        | —                                                    |
+| Allen AI Blog        | https://allenai.org/blog                              | —                                                    |
+| Cerebras Blog        | https://www.cerebras.ai/blog                          | —                                                    |
+| Sakana AI Blog       | https://sakana.ai/blog/                               | —                                                    |
+| Qwen Blog            | https://qwenlm.github.io/blog/                        | —                                                    |
+| Stability AI News    | https://stability.ai/news                             | —                                                    |
+| NVIDIA AI Blog       | https://blogs.nvidia.com/blog/category/deep-learning/ | `blogs.nvidia.com/blog/category/deep-learning/feed/` |
+| Microsoft Research   | https://www.microsoft.com/en-us/research/             | `microsoft.com/en-us/research/feed/`                 |
+| LangChain Blog       | https://blog.langchain.dev/                           | `blog.langchain.dev/rss/`                            |
+| TensorFlow Blog      | https://blog.tensorflow.org/                          | `blog.tensorflow.org/feeds/posts/default?alt=rss`    |
+| Cohere Blog          | https://txt.cohere.ai/                                | `txt.cohere.ai/rss/`                                 |
+| EleutherAI Blog      | https://blog.eleuther.ai/                             | `blog.eleuther.ai/index.xml`                         |
+| Explosion (spaCy)    | https://explosion.ai/                                 | `explosion.ai/feed`                                  |
 
 ### News
 
-| Source | URL | RSS |
-| --- | --- | --- |
-| The Decoder | https://the-decoder.com/ | `the-decoder.com/feed/` |
-| IEEE Spectrum AI | https://spectrum.ieee.org/topic/artificial-intelligence/ | — |
-| Artificial Intelligence News | https://www.artificialintelligence-news.com/ | `artificialintelligence-news.com/feed/` |
-| The Information | https://www.theinformation.com/ | — (paywalled) |
-| The Guardian AI | https://www.theguardian.com/technology/artificialintelligenceai | `theguardian.com/technology/artificialintelligenceai/rss` |
-| MarkTechPost | https://www.marktechpost.com/ | `marktechpost.com/feed` |
-| 404 Media | https://www.404media.co/ | `404media.co/rss` |
-| ScienceDaily AI | https://www.sciencedaily.com/news/computers_math/artificial_intelligence/ | `sciencedaily.com/rss/computers_math/artificial_intelligence.xml` |
-| Synced Review | https://syncedreview.com/ | `syncedreview.com/feed` |
-| Accounting Today AI | https://www.accountingtoday.com/artificial-intelligence | `accountingtoday.com/artificial-intelligence.rss` |
+| Source                       | URL                                                                       | RSS                                                               |
+| ---------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| The Decoder                  | https://the-decoder.com/                                                  | `the-decoder.com/feed/`                                           |
+| IEEE Spectrum AI             | https://spectrum.ieee.org/topic/artificial-intelligence/                  | —                                                                 |
+| Artificial Intelligence News | https://www.artificialintelligence-news.com/                              | `artificialintelligence-news.com/feed/`                           |
+| The Information              | https://www.theinformation.com/                                           | — (paywalled)                                                     |
+| The Guardian AI              | https://www.theguardian.com/technology/artificialintelligenceai           | `theguardian.com/technology/artificialintelligenceai/rss`         |
+| MarkTechPost                 | https://www.marktechpost.com/                                             | `marktechpost.com/feed`                                           |
+| 404 Media                    | https://www.404media.co/                                                  | `404media.co/rss`                                                 |
+| ScienceDaily AI              | https://www.sciencedaily.com/news/computers_math/artificial_intelligence/ | `sciencedaily.com/rss/computers_math/artificial_intelligence.xml` |
+| Synced Review                | https://syncedreview.com/                                                 | `syncedreview.com/feed`                                           |
+| Accounting Today AI          | https://www.accountingtoday.com/artificial-intelligence                   | `accountingtoday.com/artificial-intelligence.rss`                 |
 
 ### Newsletters & Roundups
 
-| Source | URL | RSS |
-| --- | --- | --- |
-| Superhuman AI | https://www.superhuman.ai/ | — (challenge-protected) |
-| The Rundown AI | https://www.therundown.ai/ | — (challenge-protected) |
-| AINews (smol.ai) | https://news.smol.ai | `news.smol.ai/rss.xml` |
-| The Batch | https://www.deeplearning.ai/the-batch/ | — |
-| TLDR AI | https://tldr.tech/ai | — |
-| Last Week in AI | https://lastweekin.ai/ | `lastweekin.ai/feed` |
-| SemiAnalysis | https://www.semianalysis.com/ | `semianalysis.com/feed` |
-| AI Snake Oil | https://aisnakeoil.substack.com/ | `aisnakeoil.substack.com/feed` |
-| The Gradient | https://thegradient.pub/ | `thegradient.pub/rss/` |
-| KDnuggets | https://www.kdnuggets.com/ | `kdnuggets.com/feed` |
-| AIModels.fyi | https://aimodels.substack.com/ | `aimodels.substack.com/feed` |
-| Data Machina | https://datamachina.substack.com/ | `datamachina.substack.com/feed` |
-| Generational | https://www.generational.pub/ | `generational.pub/feed` |
-| Chain of Thought | https://every.to/chain-of-thought/ | `every.to/chain-of-thought/feed.xml` |
-| Ben's Bites | https://www.bensbites.com/ | `bensbites.com/feed` |
-| Import AI | https://importai.substack.com/ | `importai.substack.com/feed` |
-| The Sequence | https://thesequence.substack.com/ | `thesequence.substack.com/feed` |
-| Latent Space | https://www.latent.space/ | `latent.space/feed` |
-| Interconnects | https://www.interconnects.ai/ | `interconnects.ai/feed` |
+| Source                  | URL                                    | RSS                                  |
+| ----------------------- | -------------------------------------- | ------------------------------------ |
+| Superhuman AI           | https://www.superhuman.ai/             | — (challenge-protected)              |
+| The Rundown AI          | https://www.therundown.ai/             | — (challenge-protected)              |
+| AINews (smol.ai)        | https://news.smol.ai                   | `news.smol.ai/rss.xml`               |
+| The Batch               | https://www.deeplearning.ai/the-batch/ | —                                    |
+| TLDR AI                 | https://tldr.tech/ai                   | —                                    |
+| Last Week in AI         | https://lastweekin.ai/                 | `lastweekin.ai/feed`                 |
+| SemiAnalysis            | https://www.semianalysis.com/          | `semianalysis.com/feed`              |
+| AI Snake Oil            | https://aisnakeoil.substack.com/       | `aisnakeoil.substack.com/feed`       |
+| The Gradient            | https://thegradient.pub/               | `thegradient.pub/rss/`               |
+| KDnuggets               | https://www.kdnuggets.com/             | `kdnuggets.com/feed`                 |
+| AIModels.fyi            | https://aimodels.substack.com/         | `aimodels.substack.com/feed`         |
+| Data Machina            | https://datamachina.substack.com/      | `datamachina.substack.com/feed`      |
+| Generational            | https://www.generational.pub/          | `generational.pub/feed`              |
+| Chain of Thought        | https://every.to/chain-of-thought/     | `every.to/chain-of-thought/feed.xml` |
+| Ben's Bites             | https://www.bensbites.com/             | `bensbites.com/feed`                 |
+| Import AI               | https://importai.substack.com/         | `importai.substack.com/feed`         |
+| The Sequence            | https://thesequence.substack.com/      | `thesequence.substack.com/feed`      |
+| Latent Space            | https://www.latent.space/              | `latent.space/feed`                  |
+| Interconnects           | https://www.interconnects.ai/          | `interconnects.ai/feed`              |
+| Let's Data Science Blog | https://letsdatascience.com/blog       | —                                    |
+| Waivio AI News Daily    | https://www.waivio.com/@ai-news-daily  | —                                    |
+
+Waivio usage note: start at the profile page, then open the dated daily post for the reporting window, for example `https://www.waivio.com/@ai-news-daily/ai-news-daily-2026-04-03`.
 
 ### Research & Papers
 
-| Source | URL | RSS |
-| --- | --- | --- |
-| arXiv cs.AI | https://arxiv.org/list/cs.AI/recent | `arxiv.org/rss/cs.AI` |
-| arXiv cs.CL | https://arxiv.org/list/cs.CL/recent | `arxiv.org/rss/cs.CL` |
-| arXiv cs.LG | https://arxiv.org/list/cs.LG/recent | `arxiv.org/rss/cs.LG` |
-| arXiv cs.CV | https://arxiv.org/list/cs.CV/recent | `arxiv.org/rss/cs.CV` |
-| JMLR | https://www.jmlr.org/ | `jmlr.org/jmlr.xml` |
-| Stanford AI Blog | https://ai.stanford.edu/blog/ | `ai.stanford.edu/blog/feed.xml` |
-| MIT News AI | https://news.mit.edu/topic/artificial-intelligence2 | `news.mit.edu/rss/topic/artificial-intelligence2` |
-| Berkeley BAIR Blog | https://bair.berkeley.edu/blog/ | `bair.berkeley.edu/blog/feed.xml` |
-| ML@CMU Blog | https://blog.ml.cmu.edu/ | `blog.ml.cmu.edu/feed` |
+| Source             | URL                                                 | RSS                                               |
+| ------------------ | --------------------------------------------------- | ------------------------------------------------- |
+| arXiv cs.AI        | https://arxiv.org/list/cs.AI/recent                 | `arxiv.org/rss/cs.AI`                             |
+| arXiv cs.CL        | https://arxiv.org/list/cs.CL/recent                 | `arxiv.org/rss/cs.CL`                             |
+| arXiv cs.LG        | https://arxiv.org/list/cs.LG/recent                 | `arxiv.org/rss/cs.LG`                             |
+| arXiv cs.CV        | https://arxiv.org/list/cs.CV/recent                 | `arxiv.org/rss/cs.CV`                             |
+| JMLR               | https://www.jmlr.org/                               | `jmlr.org/jmlr.xml`                               |
+| Stanford AI Blog   | https://ai.stanford.edu/blog/                       | `ai.stanford.edu/blog/feed.xml`                   |
+| MIT News AI        | https://news.mit.edu/topic/artificial-intelligence2 | `news.mit.edu/rss/topic/artificial-intelligence2` |
+| Berkeley BAIR Blog | https://bair.berkeley.edu/blog/                     | `bair.berkeley.edu/blog/feed.xml`                 |
+| ML@CMU Blog        | https://blog.ml.cmu.edu/                            | `blog.ml.cmu.edu/feed`                            |
 
 ### Personal Blogs
 
-| Source | URL | RSS |
-| --- | --- | --- |
-| Simon Willison | https://simonwillison.net/ | `simonwillison.net/atom/everything/` |
-| Chip Huyen | https://huyenchip.com/ | `huyenchip.com/feed` |
-| Lil'Log (Lilian Weng) | https://lilianweng.github.io/ | `lilianweng.github.io/index.xml` |
-| Eugene Yan | https://eugeneyan.com/ | `eugeneyan.com/rss/` |
-| Machine Learning Mastery | https://machinelearningmastery.com/ | `machinelearningmastery.com/blog/feed` |
-| Sebastian Raschka | https://magazine.sebastianraschka.com/ | `magazine.sebastianraschka.com/feed` |
+| Source                   | URL                                    | RSS                                    |
+| ------------------------ | -------------------------------------- | -------------------------------------- |
+| Simon Willison           | https://simonwillison.net/             | `simonwillison.net/atom/everything/`   |
+| Chip Huyen               | https://huyenchip.com/                 | `huyenchip.com/feed`                   |
+| Lil'Log (Lilian Weng)    | https://lilianweng.github.io/          | `lilianweng.github.io/index.xml`       |
+| Eugene Yan               | https://eugeneyan.com/                 | `eugeneyan.com/rss/`                   |
+| Machine Learning Mastery | https://machinelearningmastery.com/    | `machinelearningmastery.com/blog/feed` |
+| Sebastian Raschka        | https://magazine.sebastianraschka.com/ | `magazine.sebastianraschka.com/feed`   |
 
 ### Trend Surfaces
 
-| Source | URL |
-| --- | --- |
-| HF Trending Models | https://huggingface.co/models?sort=trending |
-| HF Trending Datasets | https://huggingface.co/datasets?sort=trending |
-| HF Trending Papers | https://huggingface.co/papers/trending |
-| HF Trending Spaces | https://huggingface.co/spaces?sort=trending |
-| GitHub Trending (Daily) | https://github.com/trending?since=daily |
-| GitHub Trending Python | https://github.com/trending/python?since=daily |
+| Source                     | URL                                                |
+| -------------------------- | -------------------------------------------------- |
+| HF Trending Models         | https://huggingface.co/models?sort=trending        |
+| HF Trending Datasets       | https://huggingface.co/datasets?sort=trending      |
+| HF Trending Papers         | https://huggingface.co/papers/trending             |
+| HF Trending Spaces         | https://huggingface.co/spaces?sort=trending        |
+| GitHub Trending (Daily)    | https://github.com/trending?since=daily            |
+| GitHub Trending Python     | https://github.com/trending/python?since=daily     |
 | GitHub Trending TypeScript | https://github.com/trending/typescript?since=daily |
-| GitHub AI Topic | https://github.com/topics/artificial-intelligence |
-| Papers with Code | https://paperswithcode.com/latest |
-| Artificial Analysis | https://artificialanalysis.ai/ |
-| LMArena | https://lmarena.ai/ |
+| GitHub AI Topic            | https://github.com/topics/artificial-intelligence  |
+| Papers with Code           | https://paperswithcode.com/latest                  |
+| Artificial Analysis        | https://artificialanalysis.ai/                     |
+| LMArena                    | https://lmarena.ai/                                |
 
 ### Repos (Validation)
 
@@ -163,28 +167,28 @@ Runtimes, cloud platforms, build tools, package managers, and infra changelogs.
 
 ### Websites
 
-| Source | URL | RSS |
-| --- | --- | --- |
-| Vercel Changelog | https://vercel.com/changelog | `vercel.com/atom` |
-| Cloudflare Blog | https://blog.cloudflare.com | `blog.cloudflare.com/rss/` |
-| Node.js Blog | https://nodejs.org/en/blog | `nodejs.org/en/feed/blog.xml` |
-| Bun Blog | https://bun.sh/blog | `bun.com/rss.xml` |
-| Deno Blog | https://deno.com/blog | `deno.com/blog/rss.xml` |
-| TypeScript Blog | https://devblogs.microsoft.com/typescript/ | `devblogs.microsoft.com/typescript/feed/` |
-| Kubernetes Releases | https://kubernetes.io/releases/ | `kubernetes.io/feed.xml` |
-| Docker Blog | https://www.docker.com/blog/ | `docker.com/blog/feed/` |
-| GitHub Changelog | https://github.blog/changelog/ | `github.blog/changelog/feed/` |
-| Cursor Changelog | https://cursor.com/changelog | `cursor.com/changelog/rss.xml` |
-| Rust Blog | https://blog.rust-lang.org/ | `blog.rust-lang.org/feed.xml` |
-| Go Blog | https://go.dev/blog | `go.dev/blog/feed.atom` |
-| AWS What's New | https://aws.amazon.com/new/ | `aws.amazon.com/about-aws/whats-new/recent/feed/` |
-| Google Cloud Blog | https://cloud.google.com/blog | — |
-| InfoQ | https://www.infoq.com | `feed.infoq.com/` |
-| The New Stack | https://thenewstack.io | `thenewstack.io/feed/` |
-| TLDR DevOps | https://tldr.tech/devops | — |
-| Node Weekly | https://nodeweekly.com | `nodeweekly.com/rss/` |
-| Golang Weekly | https://golangweekly.com | `golangweekly.com/rss/` |
-| Changelog News | https://changelog.com/news | `changelog.com/news/feed` |
+| Source              | URL                                        | RSS                                               |
+| ------------------- | ------------------------------------------ | ------------------------------------------------- |
+| Vercel Changelog    | https://vercel.com/changelog               | `vercel.com/atom`                                 |
+| Cloudflare Blog     | https://blog.cloudflare.com                | `blog.cloudflare.com/rss/`                        |
+| Node.js Blog        | https://nodejs.org/en/blog                 | `nodejs.org/en/feed/blog.xml`                     |
+| Bun Blog            | https://bun.sh/blog                        | `bun.com/rss.xml`                                 |
+| Deno Blog           | https://deno.com/blog                      | `deno.com/blog/rss.xml`                           |
+| TypeScript Blog     | https://devblogs.microsoft.com/typescript/ | `devblogs.microsoft.com/typescript/feed/`         |
+| Kubernetes Releases | https://kubernetes.io/releases/            | `kubernetes.io/feed.xml`                          |
+| Docker Blog         | https://www.docker.com/blog/               | `docker.com/blog/feed/`                           |
+| GitHub Changelog    | https://github.blog/changelog/             | `github.blog/changelog/feed/`                     |
+| Cursor Changelog    | https://cursor.com/changelog               | `cursor.com/changelog/rss.xml`                    |
+| Rust Blog           | https://blog.rust-lang.org/                | `blog.rust-lang.org/feed.xml`                     |
+| Go Blog             | https://go.dev/blog                        | `go.dev/blog/feed.atom`                           |
+| AWS What's New      | https://aws.amazon.com/new/                | `aws.amazon.com/about-aws/whats-new/recent/feed/` |
+| Google Cloud Blog   | https://cloud.google.com/blog              | —                                                 |
+| InfoQ               | https://www.infoq.com                      | `feed.infoq.com/`                                 |
+| The New Stack       | https://thenewstack.io                     | `thenewstack.io/feed/`                            |
+| TLDR DevOps         | https://tldr.tech/devops                   | —                                                 |
+| Node Weekly         | https://nodeweekly.com                     | `nodeweekly.com/rss/`                             |
+| Golang Weekly       | https://golangweekly.com                   | `golangweekly.com/rss/`                           |
+| Changelog News      | https://changelog.com/news                 | `changelog.com/news/feed`                         |
 
 ### Repos (Validation)
 
@@ -198,22 +202,22 @@ Browser APIs, JavaScript language proposals, CSS/platform features, and cross-br
 
 ### Websites
 
-| Source | URL | RSS |
-| --- | --- | --- |
-| Chrome Dev Blog | https://developer.chrome.com/blog | `developer.chrome.com/blog/feed.xml` |
-| web.dev | https://web.dev | `web.dev/feed.xml` |
-| WebKit Blog | https://webkit.org/blog/ | `webkit.org/feed/` |
-| MDN Blog | https://developer.mozilla.org/en-US/blog/ | — |
-| Mozilla Hacks | https://hacks.mozilla.org/ | `hacks.mozilla.org/feed/` |
-| TC39 Proposals | https://github.com/tc39/proposals | — |
-| Chrome Platform Status | https://chromestatus.com/features | — |
-| Baseline | https://github.com/web-platform-dx/web-features | — |
-| JavaScript Weekly | https://javascriptweekly.com | `javascriptweekly.com/rss/` |
-| Frontend Focus | https://frontendfoc.us | `frontendfoc.us/rss/` |
-| Bytes.dev | https://bytes.dev | — |
-| CSS Weekly | https://css-weekly.com | — |
-| Smashing Magazine | https://www.smashingmagazine.com/the-smashing-newsletter/ | — |
-| State of JS | https://stateofjs.com | — |
+| Source                 | URL                                                       | RSS                                  |
+| ---------------------- | --------------------------------------------------------- | ------------------------------------ |
+| Chrome Dev Blog        | https://developer.chrome.com/blog                         | `developer.chrome.com/blog/feed.xml` |
+| web.dev                | https://web.dev                                           | `web.dev/feed.xml`                   |
+| WebKit Blog            | https://webkit.org/blog/                                  | `webkit.org/feed/`                   |
+| MDN Blog               | https://developer.mozilla.org/en-US/blog/                 | —                                    |
+| Mozilla Hacks          | https://hacks.mozilla.org/                                | `hacks.mozilla.org/feed/`            |
+| TC39 Proposals         | https://github.com/tc39/proposals                         | —                                    |
+| Chrome Platform Status | https://chromestatus.com/features                         | —                                    |
+| Baseline               | https://github.com/web-platform-dx/web-features           | —                                    |
+| JavaScript Weekly      | https://javascriptweekly.com                              | `javascriptweekly.com/rss/`          |
+| Frontend Focus         | https://frontendfoc.us                                    | `frontendfoc.us/rss/`                |
+| Bytes.dev              | https://bytes.dev                                         | —                                    |
+| CSS Weekly             | https://css-weekly.com                                    | —                                    |
+| Smashing Magazine      | https://www.smashingmagazine.com/the-smashing-newsletter/ | —                                    |
+| State of JS            | https://stateofjs.com                                     | —                                    |
 
 ### Repos (Validation)
 
@@ -233,25 +237,25 @@ Vulnerability databases, incident reporting, exploit activity, and supply-chain 
 
 ### Websites
 
-| Source | URL | RSS |
-| --- | --- | --- |
-| CISA KEV | https://www.cisa.gov/known-exploited-vulnerabilities-catalog | `cisa.gov/cybersecurity-advisories/all.xml` |
-| GitHub Advisories | https://github.com/advisories | — |
-| NVD | https://nvd.nist.gov/ | — |
-| OSV.dev | https://osv.dev/ | — |
-| OpenCVE | https://opencve.io/ | — |
-| Google Project Zero | https://googleprojectzero.blogspot.com/ | `googleprojectzero.blogspot.com/feeds/posts/default` |
-| Microsoft Security | https://msrc.microsoft.com/blog | — |
-| Snyk Advisories | https://security.snyk.io/ | `snyk.io/blog/feed/` |
-| Cloudflare Security | https://blog.cloudflare.com/tag/security/ | — |
-| tl;dr sec | https://tldrsec.com | — |
-| Krebs on Security | https://krebsonsecurity.com | `krebsonsecurity.com/feed/` |
-| Risky Business | https://risky.biz/ | — |
-| BleepingComputer | https://www.bleepingcomputer.com | `bleepingcomputer.com/feed/` |
-| The Hacker News | https://thehackernews.com | `feeds.feedburner.com/TheHackersNews` |
-| TLDR InfoSec | https://tldr.tech/infosec | — |
-| Wiz Research | https://www.wiz.io/blog | — |
-| Socket.dev Blog | https://socket.dev/blog | — |
+| Source              | URL                                                          | RSS                                                  |
+| ------------------- | ------------------------------------------------------------ | ---------------------------------------------------- |
+| CISA KEV            | https://www.cisa.gov/known-exploited-vulnerabilities-catalog | `cisa.gov/cybersecurity-advisories/all.xml`          |
+| GitHub Advisories   | https://github.com/advisories                                | —                                                    |
+| NVD                 | https://nvd.nist.gov/                                        | —                                                    |
+| OSV.dev             | https://osv.dev/                                             | —                                                    |
+| OpenCVE             | https://opencve.io/                                          | —                                                    |
+| Google Project Zero | https://googleprojectzero.blogspot.com/                      | `googleprojectzero.blogspot.com/feeds/posts/default` |
+| Microsoft Security  | https://msrc.microsoft.com/blog                              | —                                                    |
+| Snyk Advisories     | https://security.snyk.io/                                    | `snyk.io/blog/feed/`                                 |
+| Cloudflare Security | https://blog.cloudflare.com/tag/security/                    | —                                                    |
+| tl;dr sec           | https://tldrsec.com                                          | —                                                    |
+| Krebs on Security   | https://krebsonsecurity.com                                  | `krebsonsecurity.com/feed/`                          |
+| Risky Business      | https://risky.biz/                                           | —                                                    |
+| BleepingComputer    | https://www.bleepingcomputer.com                             | `bleepingcomputer.com/feed/`                         |
+| The Hacker News     | https://thehackernews.com                                    | `feeds.feedburner.com/TheHackersNews`                |
+| TLDR InfoSec        | https://tldr.tech/infosec                                    | —                                                    |
+| Wiz Research        | https://www.wiz.io/blog                                      | —                                                    |
+| Socket.dev Blog     | https://socket.dev/blog                                      | —                                                    |
 
 ### Validation
 
@@ -267,17 +271,17 @@ Trending repositories, star velocity, changelogs, and release notes across categ
 
 ### Websites
 
-| Source | URL |
-| --- | --- |
-| GitHub Trending | https://github.com/trending |
-| GitHub Explore | https://github.com/explore |
-| GitHub Blog | https://github.blog |
-| Best of JS | https://bestofjs.org |
+| Source          | URL                                      |
+| --------------- | ---------------------------------------- |
+| GitHub Trending | https://github.com/trending              |
+| GitHub Explore  | https://github.com/explore               |
+| GitHub Blog     | https://github.blog                      |
+| Best of JS      | https://bestofjs.org                     |
 | Socket Trending | https://socket.dev/npm/category/trending |
-| LibHunt | https://www.libhunt.com |
-| npm trends | https://npmtrends.com |
-| PyPI Stats | https://pypistats.org |
-| Star History | https://star-history.com |
+| LibHunt         | https://www.libhunt.com                  |
+| npm trends      | https://npmtrends.com                    |
+| PyPI Stats      | https://pypistats.org                    |
+| Star History    | https://star-history.com                 |
 
 ### Release Feed Pattern
 
@@ -303,32 +307,32 @@ Initial scan and cross-domain signal catching. Does not replace domain-primary v
 
 ### Tier 1 (scan early)
 
-| Source | URL | RSS |
-| --- | --- | --- |
-| Hacker News | https://news.ycombinator.com | `hnrss.org/frontpage` |
-| Techmeme | https://www.techmeme.com/ | `techmeme.com/feed.xml` |
-| TechCrunch | https://techcrunch.com/ | `techcrunch.com/feed/` |
-| Reuters Tech | https://www.reuters.com/technology/ | — |
-| CNBC Tech | https://www.cnbc.com/technology/ | — |
-| WIRED | https://www.wired.com/ | `wired.com/feed/rss` |
-| The Verge | https://www.theverge.com/ | `theverge.com/rss/index.xml` |
-| Ars Technica | https://arstechnica.com | `feeds.arstechnica.com/arstechnica/index` |
+| Source       | URL                                 | RSS                                       |
+| ------------ | ----------------------------------- | ----------------------------------------- |
+| Hacker News  | https://news.ycombinator.com        | `hnrss.org/frontpage`                     |
+| Techmeme     | https://www.techmeme.com/           | `techmeme.com/feed.xml`                   |
+| TechCrunch   | https://techcrunch.com/             | `techcrunch.com/feed/`                    |
+| Reuters Tech | https://www.reuters.com/technology/ | —                                         |
+| CNBC Tech    | https://www.cnbc.com/technology/    | —                                         |
+| WIRED        | https://www.wired.com/              | `wired.com/feed/rss`                      |
+| The Verge    | https://www.theverge.com/           | `theverge.com/rss/index.xml`              |
+| Ars Technica | https://arstechnica.com             | `feeds.arstechnica.com/arstechnica/index` |
 
 ### Tier 2 (broad scan)
 
-| Source | URL | RSS |
-| --- | --- | --- |
-| MIT Tech Review | https://www.technologyreview.com | `technologyreview.com/feed/` |
-| VentureBeat | https://venturebeat.com | `venturebeat.com/feed` |
-| Bloomberg Tech | https://bloomberg.com/technology/ | `feeds.bloomberg.com/technology/news.rss` |
-| Yahoo Tech | https://tech.yahoo.com/news/ | — |
-| Yahoo Finance | https://finance.yahoo.com/news/ | — |
-| TLDR Tech | https://tldr.tech | — |
-| Changelog News | https://changelog.com/news | `changelog.com/news/feed` |
-| Hacker Newsletter | https://hackernewsletter.com | — |
-| Lobsters | https://lobste.rs | `lobste.rs/rss` |
-| DEV Community | https://dev.to | `dev.to/feed` |
-| Hacker Noon AI | https://hackernoon.com/tagged/ai | `hackernoon.com/tagged/ai/feed` |
+| Source            | URL                               | RSS                                       |
+| ----------------- | --------------------------------- | ----------------------------------------- |
+| MIT Tech Review   | https://www.technologyreview.com  | `technologyreview.com/feed/`              |
+| VentureBeat       | https://venturebeat.com           | `venturebeat.com/feed`                    |
+| Bloomberg Tech    | https://bloomberg.com/technology/ | `feeds.bloomberg.com/technology/news.rss` |
+| Yahoo Tech        | https://tech.yahoo.com/news/      | —                                         |
+| Yahoo Finance     | https://finance.yahoo.com/news/   | —                                         |
+| TLDR Tech         | https://tldr.tech                 | —                                         |
+| Changelog News    | https://changelog.com/news        | `changelog.com/news/feed`                 |
+| Hacker Newsletter | https://hackernewsletter.com      | —                                         |
+| Lobsters          | https://lobste.rs                 | `lobste.rs/rss`                           |
+| DEV Community     | https://dev.to                    | `dev.to/feed`                             |
+| Hacker Noon AI    | https://hackernoon.com/tagged/ai  | `hackernoon.com/tagged/ai/feed`           |
 
 ### Tier 3 (supplemental)
 
@@ -342,21 +346,21 @@ TechURLs, Engadget (`engadget.com/rss.xml`), Gizmodo (`gizmodo.com/rss`), daily.
 
 Not part of the default execution path.
 
-| Repo | Coverage |
-| --- | --- |
-| `plenaryapp/awesome-rss-feeds` | RSS/OPML collections (canonical) |
-| `foorilla/allainews_sources` | 200+ AI/ML/Data Science sources with RSS URLs |
-| `finaldie/auto-news` | LLM-powered multi-source news aggregator |
-| `alvinreal/awesome-opensource-ai` | Curated open-source AI projects and tools |
-| `vishalshar/awesome_ML_AI_RSS_feed` | ML/AI RSS feeds |
-| `wyattowalsh/ai-web-feeds` | Categorized AI OPML files + enriched feed data |
-| `watchstep/ai-weekly-report` | Clean OPML (Official/Community/Papers) |
-| `kilimchoi/engineering-blogs` | Engineering blog directory + OPML |
-| `zudochkin/awesome-newsletters` | Newsletter master list |
-| `vitalets/github-trending-repos` | Trending repo notifications |
-| `TalEliyahu/awesome-security-newsletters` | Security newsletters |
-| `clivoa/awesome-security-feeds` | Structured security RSS/Atom collection |
-| `alternbits/awesome-ai-newsletters` | AI newsletters |
-| `duanyytop/agents-radar` | AI agent ecosystem tracker |
-| `anuj0456/ailert` | 230+ AI source aggregator |
-| `DongjunLee/awesome-feeds` | Tech, ML, and business feeds |
+| Repo                                      | Coverage                                       |
+| ----------------------------------------- | ---------------------------------------------- |
+| `plenaryapp/awesome-rss-feeds`            | RSS/OPML collections (canonical)               |
+| `foorilla/allainews_sources`              | 200+ AI/ML/Data Science sources with RSS URLs  |
+| `finaldie/auto-news`                      | LLM-powered multi-source news aggregator       |
+| `alvinreal/awesome-opensource-ai`         | Curated open-source AI projects and tools      |
+| `vishalshar/awesome_ML_AI_RSS_feed`       | ML/AI RSS feeds                                |
+| `wyattowalsh/ai-web-feeds`                | Categorized AI OPML files + enriched feed data |
+| `watchstep/ai-weekly-report`              | Clean OPML (Official/Community/Papers)         |
+| `kilimchoi/engineering-blogs`             | Engineering blog directory + OPML              |
+| `zudochkin/awesome-newsletters`           | Newsletter master list                         |
+| `vitalets/github-trending-repos`          | Trending repo notifications                    |
+| `TalEliyahu/awesome-security-newsletters` | Security newsletters                           |
+| `clivoa/awesome-security-feeds`           | Structured security RSS/Atom collection        |
+| `alternbits/awesome-ai-newsletters`       | AI newsletters                                 |
+| `duanyytop/agents-radar`                  | AI agent ecosystem tracker                     |
+| `anuj0456/ailert`                         | 230+ AI source aggregator                      |
+| `DongjunLee/awesome-feeds`                | Tech, ML, and business feeds                   |

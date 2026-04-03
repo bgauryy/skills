@@ -123,8 +123,9 @@ function validateFullContentEvidence(report) {
       failures.push(`${item.title}: missing contentEvidence`);
       continue;
     }
-    if (!item.whyInteresting || !item.whyInteresting.trim()) {
-      failures.push(`${item.title}: missing whyInteresting`);
+    const whyImportant = item.whyImportant || item.whyInteresting;
+    if (!whyImportant || !whyImportant.trim()) {
+      failures.push(`${item.title}: missing whyImportant`);
     }
     if (!Array.isArray(item.references) || item.references.length === 0) {
       failures.push(`${item.title}: missing references`);

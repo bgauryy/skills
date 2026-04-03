@@ -10,6 +10,7 @@ import { minify } from "html-minifier-terser";
 const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const SRC_DIR = path.join(ROOT_DIR, "src");
 const OUT_DIR = path.join(ROOT_DIR, "scripts");
+const TEMPLATE_ENTRYPOINTS = ["report-template.html"];
 const ENTRYPOINTS = [
   "build-report.ts",
   "catalog-sources.ts",
@@ -19,6 +20,101 @@ const ENTRYPOINTS = [
   "rss-core.ts"
 ];
 const CLI_ENTRYPOINTS = ["build-report.ts", "catalog-sources.ts", "check-rss.ts", "fetch-rss.ts"];
+const SUPPORTED_SOURCE_EXTENSIONS = new Set([".ts", ".html"]);
+
+async function listDirectFiles(dirPath) {
+  const entries = await fs.readdir(dirPath, { withFileTypes: true });
+  return entries
+    .filter((entry) => entry.isFile())
+    .map((entry) => entry.name)
+    .sort();
+}
+
+function expectedOutputForSource(sourceFile) {
+  if (sourceFile.endsWith(".ts")) {
+    return sourceFile.replace(/\.ts$/, ".mjs");
+  }
+  if (sourceFile.endsWith(".html")) {
+    return sourceFile;
+  }
+  throw new Error(`Unsupported source file: ${sourceFile}`);
+}
+
+async function validateSourceCoverage() {
+  const sourceFiles = await listDirectFiles(SRC_DIR);
+  const unsupportedSourceFiles = sourceFiles.filter(
+    (sourceFile) => !SUPPORTED_SOURCE_EXTENSIONS.has(path.extname(sourceFile))
+  );
+
+  if (unsupportedSourceFiles.length) {
+    throw new Error(
+      `Unsupported src files found. Only .ts and .html are buildable: ${unsupportedSourceFiles.join(", ")}`
+    );
+  }
+
+  const missingTsEntrypoints = sourceFiles.filter(
+    (sourceFile) => sourceFile.endsWith(".ts") && !ENTRYPOINTS.includes(sourceFile)
+  );
+  if (missingTsEntrypoints.length) {
+    throw new Error(
+      `Every src TypeScript file must be listed in ENTRYPOINTS. Missing: ${missingTsEntrypoints.join(", ")}`
+    );
+  }
+
+  const missingTemplateEntrypoints = sourceFiles.filter(
+    (sourceFile) => sourceFile.endsWith(".html") && !TEMPLATE_ENTRYPOINTS.includes(sourceFile)
+  );
+  if (missingTemplateEntrypoints.length) {
+    throw new Error(
+      `Every src HTML file must be listed in TEMPLATE_ENTRYPOINTS. Missing: ${missingTemplateEntrypoints.join(", ")}`
+    );
+  }
+
+  const declaredSources = [...ENTRYPOINTS, ...TEMPLATE_ENTRYPOINTS].sort();
+  const unknownDeclaredSources = declaredSources.filter(
+    (sourceFile) => !sourceFiles.includes(sourceFile)
+  );
+  if (unknownDeclaredSources.length) {
+    throw new Error(
+      `Declared build sources do not exist in src/: ${unknownDeclaredSources.join(", ")}`
+    );
+  }
+
+  return sourceFiles;
+}
+
+async function resetOutputDir() {
+  await fs.rm(OUT_DIR, { recursive: true, force: true });
+  await fs.mkdir(OUT_DIR, { recursive: true });
+}
+
+async function validateBuiltOutputs(sourceFiles) {
+  const actualOutputs = await listDirectFiles(OUT_DIR);
+  const expectedOutputs = sourceFiles.map(expectedOutputForSource).sort();
+
+  const missingOutputs = expectedOutputs.filter(
+    (outputFile) => !actualOutputs.includes(outputFile)
+  );
+  const unexpectedOutputs = actualOutputs.filter(
+    (outputFile) => !expectedOutputs.includes(outputFile)
+  );
+
+  if (missingOutputs.length || unexpectedOutputs.length) {
+    const parts = [];
+    if (missingOutputs.length) {
+      parts.push(`missing outputs: ${missingOutputs.join(", ")}`);
+    }
+    if (unexpectedOutputs.length) {
+      parts.push(`unexpected outputs: ${unexpectedOutputs.join(", ")}`);
+    }
+    throw new Error(`scripts/ build output does not match src/ coverage (${parts.join("; ")})`);
+  }
+
+  return {
+    expectedOutputs,
+    actualOutputs
+  };
+}
 
 async function bundleEntryPoints(entrypoints, { banner } = {}) {
   if (!entrypoints.length) return;
@@ -43,8 +139,9 @@ async function bundleEntryPoints(entrypoints, { banner } = {}) {
 }
 
 async function buildTemplate() {
-  const templatePath = path.join(SRC_DIR, "report-template.html");
-  const outputPath = path.join(OUT_DIR, "report-template.html");
+  const templateName = TEMPLATE_ENTRYPOINTS[0];
+  const templatePath = path.join(SRC_DIR, templateName);
+  const outputPath = path.join(OUT_DIR, templateName);
   const templateHtml = await fs.readFile(templatePath, "utf8");
   const minifiedHtml = await minify(templateHtml, {
     collapseBooleanAttributes: true,
@@ -61,11 +158,12 @@ async function buildTemplate() {
 }
 
 async function main() {
-  await fs.rm(OUT_DIR, { recursive: true, force: true });
-  await fs.mkdir(OUT_DIR, { recursive: true });
+  const sourceFiles = await validateSourceCoverage();
+  await resetOutputDir();
   await bundleEntryPoints(CLI_ENTRYPOINTS, { banner: "#!/usr/bin/env node" });
   await bundleEntryPoints(ENTRYPOINTS.filter((entry) => !CLI_ENTRYPOINTS.includes(entry)));
   await buildTemplate();
+  const outputCheck = await validateBuiltOutputs(sourceFiles);
 
   console.log(
     JSON.stringify(
@@ -73,9 +171,11 @@ async function main() {
         builtAt: new Date().toISOString(),
         sourceDir: SRC_DIR,
         outputDir: OUT_DIR,
+        sourceFiles,
         cliEntrypoints: CLI_ENTRYPOINTS,
         moduleEntrypoints: ENTRYPOINTS.filter((entry) => !CLI_ENTRYPOINTS.includes(entry)),
-        template: "report-template.html"
+        template: TEMPLATE_ENTRYPOINTS[0],
+        outputFiles: outputCheck.actualOutputs
       },
       null,
       2
