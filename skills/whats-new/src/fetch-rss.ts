@@ -1,7 +1,5 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import os from "node:os";
-import { fileURLToPath } from "node:url";
 
 import {
   WINDOW_OFFSETS,
@@ -10,20 +8,7 @@ import {
   parseFeedCatalog,
   readResponseBody
 } from "./rss-core.ts";
-
-const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
-const DEFAULT_SOURCES = path.resolve(SCRIPT_DIR, "..", "references", "sources.md");
-
-function expandUser(p) {
-  if (!p) return p;
-  if (p === "~") return os.homedir();
-  if (p.startsWith("~/")) return path.join(os.homedir(), p.slice(2));
-  return p;
-}
-
-function resolvePath(p) {
-  return path.resolve(expandUser(p));
-}
+import { DEFAULT_SOURCES, mapConcurrent, resolvePath } from "./shared.ts";
 
 function parseArgs(argv) {
   const args = {
@@ -115,20 +100,6 @@ async function fetchFeed(feed, opts) {
       durationMs: Date.now() - start
     };
   }
-}
-
-async function mapConcurrent(items, concurrency, fn) {
-  const results = new Array(items.length);
-  let cursor = 0;
-  async function worker() {
-    while (true) {
-      const idx = cursor++;
-      if (idx >= items.length) return;
-      results[idx] = await fn(items[idx], idx);
-    }
-  }
-  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, () => worker()));
-  return results;
 }
 
 async function main() {

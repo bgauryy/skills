@@ -1,20 +1,9 @@
 import fs from "node:fs/promises";
-import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
-const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
-const DEFAULT_SOURCES = path.resolve(SCRIPT_DIR, "..", "references", "sources.md");
+import { DEFAULT_SOURCES, resolvePath, sectionToDomain } from "./shared.ts";
 
 const DOMAIN_ORDER = ["cross", "ai", "devtools", "web", "security", "repos"];
-const SECTION_DOMAIN_MAP = {
-  "A — AI": "ai",
-  "B — Devtools": "devtools",
-  "C — Web Platform": "web",
-  "D — Security": "security",
-  "E — Repos & Releases": "repos",
-  "Cross-Domain Discovery": "cross"
-};
 const CUSTOM_RESOURCE_SUBSECTION_PATTERNS = [
   /^Community/i,
   /^Optional Aggregators/i,
@@ -24,17 +13,6 @@ const CUSTOM_RESOURCE_SUBSECTION_PATTERNS = [
   /^Release Feed Pattern/i,
   /^Validation Tools/i
 ];
-
-function expandUser(filePath) {
-  if (!filePath) return filePath;
-  if (filePath === "~") return os.homedir();
-  if (filePath.startsWith("~/")) return path.join(os.homedir(), filePath.slice(2));
-  return filePath;
-}
-
-function resolvePath(filePath) {
-  return path.resolve(expandUser(filePath));
-}
 
 function parseArgs(argv) {
   const args = {
@@ -79,17 +57,6 @@ What it does:
   1. Parses the whats-new sources catalog.
   2. Extracts websites, RSS feeds, validation repos, and custom resources.
   3. Outputs a machine-readable checklist for full coverage research runs.`);
-}
-
-function sectionToDomain(section) {
-  if (!section) return "";
-  if (/^Cross[-\s]Domain/i.test(section)) return "cross";
-  for (const [label, domain] of Object.entries(SECTION_DOMAIN_MAP)) {
-    if (section === label || section.startsWith(label)) {
-      return domain;
-    }
-  }
-  return "";
 }
 
 function cleanCell(value) {
@@ -223,7 +190,7 @@ function pushUnique(list, item, uniqueKey) {
 
 function flushTableBlock(catalog, tableLines, section, subsection) {
   if (!tableLines.length) return;
-  const domain = sectionToDomain(section);
+  const domain = sectionToDomain(section, "");
   const bucket = ensureDomainBucket(catalog, section, domain);
   if (!bucket) return;
 
@@ -271,7 +238,7 @@ function flushTableBlock(catalog, tableLines, section, subsection) {
 
 function flushFencedBlock(catalog, fenceLines, section, subsection) {
   if (!fenceLines.length || !/^RSS Feeds/i.test(subsection || "")) return;
-  const domain = sectionToDomain(section);
+  const domain = sectionToDomain(section, "");
   const bucket = ensureDomainBucket(catalog, section, domain);
   if (!bucket) return;
 
@@ -291,7 +258,7 @@ function flushFencedBlock(catalog, fenceLines, section, subsection) {
 
 function flushTextBlock(catalog, textLines, section, subsection) {
   if (!textLines.length) return;
-  const domain = sectionToDomain(section);
+  const domain = sectionToDomain(section, "");
   const bucket = ensureDomainBucket(catalog, section, domain);
   if (!bucket) return;
 

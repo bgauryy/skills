@@ -73,6 +73,8 @@ yarn --cwd skills/whats-new check-rss \
   --json-out ~/tmp/{ts}-whats-new-rss-check.json
 ```
 
+Note: `check-rss` exits with code 1 when any feeds fail. This is expected — paywalled, challenge-protected, and temporarily down feeds always fail. Read the JSON output for the actual results; do not treat a non-zero exit as a fatal error.
+
 After all three finish, you have:
 
 - `rss.json` → `summary` shows volume by domain, `items` gives the candidate pool for top stories
@@ -116,7 +118,7 @@ Prefer Octocode for GitHub data, local scripts for catalog/RSS work, and direct 
 
 When changing the local tooling:
 
-- Edit TypeScript in `src/`
+- Edit TypeScript, HTML, and CSS in `src/`
 - Regenerate runnable artifacts with `yarn --cwd skills/whats-new build:scripts`
 - Treat `scripts/` as built output, not the authoring source
 
@@ -129,7 +131,7 @@ Combine all domain subagent payloads before ranking:
 3. Promote genuinely multi-domain stories into `cross` only when they span more than one section.
 4. Union all `sourcesChecked[]` entries without dropping failures, timeouts, stale sources, or quiet passes.
 5. Preserve `dedupeHints[]` and `coverageSummary` notes until final editorial ranking is complete.
-6. Plan the HTML around smart theme lanes for humans and bots: `AI`, `Tech`, `Security`, `Repositories`, and `Others`, while keeping JSON sections in the canonical domain order.
+6. Normalization adds a `theme` metadata field (`ai`, `tech`, `security`, `repositories`, `others`) to each item based on its domain. The HTML template renders sections in canonical domain order (`ai`, `devtools`, `web`, `security`, `repos`, optional `cross`), not by theme grouping.
 
 ### 5) Filter + Rank
 
@@ -212,6 +214,6 @@ Fallback only if the script itself is broken:
 | `references/sources.md` | Source catalog — baseline for all research | Steps 2, 3 |
 | `references/dataStructure.md` | Schema guide + example JSON + constraints | Step 6 |
 | `src/report-schema.ts` | Zod schema — source of truth | Step 6 |
-| `src/` | Editable TypeScript + HTML source | Step 3 (tooling changes) |
+| `src/` | Editable TypeScript, HTML, and CSS source | All steps (edit here, then `build:scripts`) |
 | `scripts/` | Bundled/minified runnable artifacts | Steps 2, 7 |
-| `scripts/report-template.html` | Self-contained UI template | Step 7 (fallback) |
+| `scripts/report-template.html` | Self-contained UI template (CSS inlined at build) | Step 7 (fallback) |

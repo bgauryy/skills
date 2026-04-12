@@ -1,14 +1,15 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import os from "node:os";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
 
 import { normalizeReportData } from "./report-schema.ts";
+import { resolvePath } from "./shared.ts";
 
 const execFileAsync = promisify(execFile);
 const PLACEHOLDER = "__REPORT_DATA__";
+const CSS_PLACEHOLDER = "__INLINE_CSS__";
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_TEMPLATE = path.join(SCRIPT_DIR, "report-template.html");
 
@@ -31,17 +32,6 @@ Examples:
     --require-full-content \\
     --open
 `);
-}
-
-function expandUser(filePath) {
-  if (!filePath) return filePath;
-  if (filePath === "~") return os.homedir();
-  if (filePath.startsWith("~/")) return path.join(os.homedir(), filePath.slice(2));
-  return filePath;
-}
-
-function resolvePath(filePath) {
-  return path.resolve(expandUser(filePath));
 }
 
 function defaultJsonPath(outputPath) {
@@ -205,8 +195,14 @@ async function main() {
   await fs.writeFile(jsonOutPath, prettyJson, "utf8");
 
   await fs.mkdir(path.dirname(outputPath), { recursive: true });
-  const templateHtml = await fs.readFile(templatePath, "utf8");
-  let html = templateHtml;
+  let html = await fs.readFile(templatePath, "utf8");
+
+  if (html.includes(CSS_PLACEHOLDER)) {
+    const cssPath = templatePath.replace(/\.html$/, ".css");
+    const css = await fs.readFile(cssPath, "utf8");
+    html = html.replace(CSS_PLACEHOLDER, () => css);
+  }
+
   if (!html.includes(PLACEHOLDER)) {
     throw new Error(`Template placeholder ${PLACEHOLDER} not found in ${templatePath}.`);
   }

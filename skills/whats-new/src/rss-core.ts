@@ -1,11 +1,4 @@
-const SECTION_DOMAIN_MAP = {
-  "A — AI": "ai",
-  "B — Devtools": "devtools",
-  "C — Web Platform": "web",
-  "D — Security": "security",
-  "E — Repos & Releases": "repos",
-  "Cross-Domain Discovery": "cross"
-};
+import { sectionToDomain } from "./shared.ts";
 
 export const WINDOW_OFFSETS = {
   "24h": 24 * 60 * 60 * 1000,
@@ -13,20 +6,6 @@ export const WINDOW_OFFSETS = {
   "14d": 14 * 24 * 60 * 60 * 1000,
   "30d": 30 * 24 * 60 * 60 * 1000
 };
-
-function sectionToDomain(section) {
-  if (/^Cross[-\s]Domain/i.test(section || "")) {
-    return "cross";
-  }
-
-  for (const [sectionName, domainId] of Object.entries(SECTION_DOMAIN_MAP)) {
-    if (section === sectionName || String(section || "").startsWith(sectionName)) {
-      return domainId;
-    }
-  }
-
-  return "cross";
-}
 
 export function parseFeedCatalog(markdown) {
   const lines = markdown.split(/\r?\n/);
