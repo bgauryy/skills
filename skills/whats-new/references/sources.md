@@ -37,28 +37,18 @@ Model labs, API/platform changes, research, and open-model momentum.
 | DeepSeek News        | https://github.com/deepseek-ai                        | —                                                    |
 | xAI Blog             | https://x.ai/blog                                     | —                                                    |
 | Perplexity Hub       | https://www.perplexity.ai/hub/                        | — (challenge-protected)                              |
-| Groq Blog            | https://groq.com/blog                                 | —                                                    |
-| Together AI Blog     | https://www.together.ai/blog                          | `together.ai/blog/rss.xml`                           |
-| Fireworks AI Blog    | https://fireworks.ai/blog                             | —                                                    |
-| Replicate Blog       | https://replicate.com/blog                            | —                                                    |
 | ElevenLabs Blog      | https://elevenlabs.io/blog                            | —                                                    |
 | Runway Research      | https://runwayml.com/research/                        | —                                                    |
 | Allen AI Research    | https://allenai.org/research                          | —                                                    |
 | Cerebras Blog        | https://www.cerebras.ai/blog                          | —                                                    |
-| Sakana AI Blog       | https://sakana.ai/blog/                               | —                                                    |
 | Qwen Blog            | https://qwenlm.github.io/blog/                        | —                                                    |
 | Stability AI News    | https://stability.ai/news-updates                     | —                                                    |
 | NVIDIA AI Blog       | https://blogs.nvidia.com/blog/category/deep-learning/ | `blogs.nvidia.com/blog/category/deep-learning/feed/` |
 | Microsoft Research   | https://www.microsoft.com/en-us/research/             | `microsoft.com/en-us/research/feed/`                 |
-| LangChain Blog       | https://blog.langchain.com/                           | `blog.langchain.com/rss/`                            |
-| TensorFlow Blog      | https://blog.tensorflow.org/                          | `blog.tensorflow.org/feeds/posts/default?alt=rss`    |
-| Cohere Blog          | https://cohere.com/blog                               | —                                                    |
 | EleutherAI Blog      | https://blog.eleuther.ai/                             | `blog.eleuther.ai/index.xml`                         |
-| Explosion (spaCy)    | https://explosion.ai/                                 | `explosion.ai/feed`                                  |
 | Apple ML Research    | https://machinelearning.apple.com/                    | `machinelearning.apple.com/rss.xml`                  |
 | Amazon Science       | https://www.amazon.science/                           | `amazon.science/index.rss`                           |
 | Google Research Blog | https://research.google/blog/                         | `blog.research.google/feeds/posts/default?alt=rss`   |
-| Databricks AI Blog   | https://www.databricks.com/blog/category/generative-ai | —                                                   |
 
 ### News
 
@@ -80,10 +70,7 @@ Model labs, API/platform changes, research, and open-model momentum.
 | 404 Media                    | https://www.404media.co/                                                  | `404media.co/rss`                                                 |
 | ScienceDaily AI              | https://www.sciencedaily.com/news/computers_math/artificial_intelligence/ | `sciencedaily.com/rss/computers_math/artificial_intelligence.xml` |
 | Synced Review                | https://syncedreview.com/                                                 | `syncedreview.com/feed`                                           |
-| Accounting Today AI          | https://www.accountingtoday.com/artificial-intelligence                   | `accountingtoday.com/artificial-intelligence.rss`                 |
 | AI Business                  | https://aibusiness.com/                                                   | `aibusiness.com/rss.xml`                                          |
-| Analytics India Magazine     | https://analyticsindiamag.com/                                            | `analyticsindiamag.com/feed/`                                     |
-
 ### Newsletters & Roundups
 
 | Source                  | URL                                    | RSS                                  |
@@ -102,15 +89,13 @@ Model labs, API/platform changes, research, and open-model momentum.
 | KDnuggets               | https://www.kdnuggets.com/             | `kdnuggets.com/feed`                 |
 | AIModels.fyi            | https://aimodels.substack.com/         | `aimodels.substack.com/feed`         |
 | Data Machina            | https://datamachina.substack.com/      | `datamachina.substack.com/feed`      |
-| Generational            | https://www.generational.pub/          | `generational.pub/feed`              |
 | Chain of Thought        | https://every.to/chain-of-thought/     | `every.to/chain-of-thought/feed.xml` |
 | Ben's Bites             | https://www.bensbites.com/             | `bensbites.com/feed`                 |
 | Import AI               | https://importai.substack.com/         | `importai.substack.com/feed`         |
 | The Sequence            | https://thesequence.substack.com/      | `thesequence.substack.com/feed`      |
 | Latent Space            | https://www.latent.space/              | `latent.space/feed`                  |
 | Interconnects           | https://www.interconnects.ai/          | `www.interconnects.ai/feed`          |
-| Unwind AI               | https://www.theunwindai.com/           | `theunwindai.substack.com/feed`      |
-| Let's Data Science Blog | https://letsdatascience.com/blog       | —                                    |
+| Unwind AI               | https://www.theunwindai.com/           | `rss.beehiiv.com/feeds/fMHDv0Uk41.xml` |
 
 ### Research & Papers
 
@@ -134,7 +119,6 @@ Model labs, API/platform changes, research, and open-model momentum.
 | Chip Huyen               | https://huyenchip.com/                 | `huyenchip.com/feed`                   |
 | Lil'Log (Lilian Weng)    | https://lilianweng.github.io/          | `lilianweng.github.io/index.xml`       |
 | Eugene Yan               | https://eugeneyan.com/                 | `eugeneyan.com/rss/`                   |
-| Machine Learning Mastery | https://machinelearningmastery.com/    | `machinelearningmastery.com/blog/feed` |
 | Sebastian Raschka        | https://magazine.sebastianraschka.com/ | `magazine.sebastianraschka.com/feed`   |
 | One Useful Thing (Ethan Mollick) | https://www.oneusefulthing.org/ | `oneusefulthing.substack.com/feed`     |
 | Marcus on AI (Gary Marcus)       | https://garymarcus.substack.com/ | `garymarcus.substack.com/feed`        |
@@ -154,19 +138,6 @@ Model labs, API/platform changes, research, and open-model momentum.
 | GitHub AI Topic            | https://github.com/topics/artificial-intelligence  |
 | Artificial Analysis        | https://artificialanalysis.ai/                     |
 | LMArena                    | https://arena.ai/                                  |
-
-### Cross-Domain Signals
-
-| Source             | URL | RSS                                       |
-| ------------------ | --- | ----------------------------------------- |
-| SANS ISC           | —   | `isc.sans.edu/rssfeed.xml`                |
-| Trail of Bits Blog | —   | `blog.trailofbits.com/index.xml`          |
-| Rapid7 Blog        | —   | `rapid7.com/rss.xml`                      |
-| Unit 42            | —   | `unit42.paloaltonetworks.com/feed/`       |
-| Dark Reading       | —   | `darkreading.com/rss.xml`                 |
-| Engadget           | —   | `engadget.com/rss.xml`                    |
-| The Register       | —   | `theregister.com/headlines.atom`          |
-| Slashdot           | —   | `rss.slashdot.org/Slashdot/slashdotMain` |
 
 ### Repos (Validation)
 
@@ -276,7 +247,6 @@ Vulnerability databases, incident reporting, exploit activity, and supply-chain 
 | Google Project Zero | https://googleprojectzero.blogspot.com/                      | `googleprojectzero.blogspot.com/feeds/posts/default` |
 | Microsoft Security  | https://msrc.microsoft.com/blog                              | —                                                    |
 | Snyk Advisories     | https://security.snyk.io/                                    | —                                                    |
-| Snyk Blog           | https://snyk.io/blog/                                        | `snyk.io/blog/feed/`                                 |
 | Cloudflare Security | https://blog.cloudflare.com/tag/security/                    | —                                                    |
 | tl;dr sec           | https://tldrsec.com                                          | —                                                    |
 | Schneier on Security | —                                                          | `schneier.com/feed/atom/`                            |
@@ -286,7 +256,11 @@ Vulnerability databases, incident reporting, exploit activity, and supply-chain 
 | The Hacker News     | https://thehackernews.com                                    | `feeds.feedburner.com/TheHackersNews`                |
 | TLDR InfoSec        | https://tldr.tech/infosec                                    | —                                                    |
 | Wiz Research        | https://www.wiz.io/blog                                      | —                                                    |
-| Socket.dev Blog     | https://socket.dev/blog                                      | —                                                    |
+| CrowdStrike Blog    | https://www.crowdstrike.com/en-us/blog/                      | `crowdstrike.com/en-us/blog/feed/`                   |
+| SentinelOne Labs    | https://www.sentinelone.com/labs/                             | `sentinelone.com/labs/feed/`                         |
+| Elastic Security    | https://www.elastic.co/security-labs                          | `elastic.co/security-labs/rss/feed.xml`              |
+| Mandiant (Google)   | https://cloud.google.com/blog/topics/threat-intelligence      | `mandiant.com/resources/blog/rss.xml`                |
+| PortSwigger Research | https://portswigger.net/research                             | `portswigger.net/research/rss`                       |
 
 ### Validation
 
@@ -313,6 +287,17 @@ Trending repositories, star velocity, changelogs, and release notes across categ
 | PyPI Stats      | https://pypistats.org                    |
 | Star History    | https://star-history.com                 |
 | OSS Insight     | https://ossinsight.io/                   |
+| Good AI List    | https://goodailist.com/repos             |
+
+**Good AI List API** — 16K+ AI open-source repos with star velocity, categories, and contributor data. No RSS; JSON API only.
+
+| Endpoint | Returns |
+| -------- | ------- |
+| `/api/repos?page=1&page_size=N&sort=stars&order=desc` | Paginated repos (stars, 1d/7d velocity, forks, category, top devs, country) |
+| `/api/repos/filters` | Available categories & subcategories |
+| `/api/summary` | Total repos/devs/stars counts |
+
+Categories: AI Engineering, Applications, Infrastructure, Lists, Models, Model Development, Tutorials, Misc
 
 ### GitHub Trending RSS
 
@@ -368,13 +353,22 @@ Initial scan and cross-domain signal catching. Does not replace domain-primary v
 | MIT Tech Review   | https://www.technologyreview.com  | `technologyreview.com/feed/`              |
 | VentureBeat       | https://venturebeat.com           | `venturebeat.com/feed`                    |
 | Bloomberg Tech    | https://bloomberg.com/technology/ | `feeds.bloomberg.com/technology/news.rss` |
-| Yahoo Tech        | https://tech.yahoo.com/news/      | —                                         |
-| Yahoo Finance     | https://finance.yahoo.com/news/   | —                                         |
 | TLDR Tech         | https://tldr.tech                 | —                                         |
 | Hacker Newsletter | https://hackernewsletter.com      | —                                         |
 | Lobsters          | https://lobste.rs                 | `lobste.rs/rss`                           |
-| DEV Community     | https://dev.to                    | `dev.to/feed`                             |
 | Hacker Noon AI    | https://hackernoon.com/tagged/ai  | `hackernoon.com/tagged/ai/feed`           |
+
+### Cross-Domain Signals
+
+| Source             | URL | RSS                                       |
+| ------------------ | --- | ----------------------------------------- |
+| SANS ISC           | —   | `isc.sans.edu/rssfeed.xml`                |
+| Trail of Bits Blog | —   | `blog.trailofbits.com/index.xml`          |
+| Rapid7 Blog        | —   | `rapid7.com/rss.xml`                      |
+| Unit 42            | —   | `unit42.paloaltonetworks.com/feed/`       |
+| Dark Reading       | —   | `darkreading.com/rss.xml`                 |
+| The Register       | —   | `theregister.com/headlines.atom`          |
+| Slashdot           | —   | `rss.slashdot.org/Slashdot/slashdotMain` |
 
 ### Tier 3 (supplemental)
 

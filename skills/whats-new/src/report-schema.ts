@@ -3,7 +3,6 @@ import { z } from "zod";
 export const PRIMARY_DOMAIN_ORDER = ["ai", "devtools", "web", "security", "repos"] as const;
 export const OPTIONAL_DOMAIN_ORDER = ["cross"] as const;
 export const DOMAIN_ORDER = [...PRIMARY_DOMAIN_ORDER, ...OPTIONAL_DOMAIN_ORDER] as const;
-export const DISPLAY_DOMAIN_ORDER = [...PRIMARY_DOMAIN_ORDER, ...OPTIONAL_DOMAIN_ORDER] as const;
 export const THEME_ORDER = ["ai", "tech", "security", "repositories", "others"] as const;
 export const DOMAIN_THEME_MAP = {
   ai: "ai",
@@ -296,7 +295,7 @@ export function normalizeReportData(input) {
   const parsed = ReportData.parse(input);
   const topItems = parsed.topItems.map((item) => normalizeItemCopy(item));
   const sectionMap = new Map(parsed.sections.map((section) => [section.id, section]));
-  const orderedSections = DISPLAY_DOMAIN_ORDER.flatMap((id) => {
+  const orderedSections = DOMAIN_ORDER.flatMap((id) => {
     const section = sectionMap.get(id);
     return section
       ? [

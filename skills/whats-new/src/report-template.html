@@ -4,1611 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>What's New Report</title>
-    <style>
-      :root {
-        --bg: #f7ecda;
-        --bg-2: #efe1cc;
-        --surface: rgba(255, 253, 249, 0.94);
-        --surface-strong: #fffefb;
-        --ink: #0f172a;
-        --muted: #475569;
-        --line: rgba(15, 23, 42, 0.12);
-        --line-strong: rgba(15, 23, 42, 0.24);
-        --shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
-        --radius-xl: 28px;
-        --radius-lg: 20px;
-        --radius-md: 14px;
-        --hero-accent: #0f172a;
-        --hero-accent-2: #b45309;
-        --ai: #0f172a;
-        --devtools: #1d4ed8;
-        --web: #0f766e;
-        --security: #b91c1c;
-        --repos: #b45309;
-        --neutral: #475569;
-        --hot: #9f1239;
-        --warm: #b45309;
-        --fresh: #0f766e;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        color: var(--ink);
-        font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
-        background:
-          radial-gradient(circle at top left, rgba(18, 18, 18, 0.08), transparent 28rem),
-          radial-gradient(circle at top right, rgba(18, 18, 18, 0.04), transparent 30rem),
-          linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 54%, #f8f5ef 100%);
-        min-height: 100vh;
-      }
-
-      a {
-        color: inherit;
-      }
-
-      button,
-      input {
-        font: inherit;
-      }
-
-      .page {
-        width: min(1320px, calc(100vw - 32px));
-        margin: 0 auto;
-        padding: 18px 0 48px;
-      }
-
-      .stack {
-        display: grid;
-        gap: 20px;
-      }
-
-      #app {
-        display: grid;
-        gap: 16px;
-      }
-
-      .hero,
-      .panel,
-      .section-card {
-        position: relative;
-        border: 1px solid var(--line);
-        border-radius: var(--radius-xl);
-        background: var(--surface);
-        box-shadow: var(--shadow);
-      }
-
-      .hero {
-        padding: 22px;
-      }
-
-      .hero::after,
-      .panel::after,
-      .section-card::after {
-        content: "";
-        position: absolute;
-        inset: 0 auto auto 0;
-        width: 100%;
-        height: 2px;
-        background: linear-gradient(90deg, var(--hero-accent), rgba(18, 18, 18, 0.12), transparent);
-        border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-      }
-
-      .hero-grid {
-        display: grid;
-        gap: 24px;
-        grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
-        align-items: start;
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 8px 14px;
-        border-radius: 999px;
-        font-size: 12px;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--muted);
-        background: rgba(255, 255, 255, 0.68);
-        border: 1px solid var(--line);
-      }
-
-      .hero h1,
-      .section-title,
-      .item-title {
-        margin: 0;
-        font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-        letter-spacing: -0.03em;
-      }
-
-      .hero h1 {
-        margin-top: 14px;
-        font-size: clamp(2.2rem, 4.4vw, 3.9rem);
-        line-height: 0.98;
-        max-width: 11ch;
-      }
-
-      .hero-summary {
-        margin-top: 14px;
-        display: grid;
-        gap: 10px;
-        max-width: 62ch;
-      }
-
-      .hero-copy {
-        margin: 0;
-        max-width: 62ch;
-        color: var(--muted);
-        font-size: 0.98rem;
-        line-height: 1.55;
-      }
-
-      .hero-copy.is-lead {
-        color: var(--ink);
-        font-size: 1.03rem;
-      }
-
-      .hero-copy strong {
-        color: var(--ink);
-      }
-
-      .hero-note {
-        margin: 0;
-        color: var(--muted);
-        line-height: 1.6;
-      }
-
-      .meta-row,
-      .stat-grid,
-      .toolbar,
-      .toolbar-top,
-      .top-grid,
-      .highlights-grid,
-      .section-list,
-      .pill-row,
-      .card-meta,
-      .section-head {
-        display: grid;
-        gap: 10px;
-      }
-
-      .meta-row {
-        margin-top: 20px;
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      }
-
-      .meta-chip,
-      .domain-button,
-      .micro-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        width: fit-content;
-        max-width: 100%;
-        border-radius: 999px;
-        padding: 6px 11px;
-        border: 1px solid rgba(18, 18, 18, 0.06);
-        background: rgba(255, 255, 255, 0.52);
-        color: var(--ink);
-        font-size: 0.82rem;
-        line-height: 1.2;
-        white-space: normal;
-        overflow-wrap: anywhere;
-        text-align: center;
-      }
-
-      .hero-grid > *,
-      .toolbar > *,
-      .filter-strip,
-      .toolbar-meta,
-      .section-head > *,
-      .item-topline > *,
-      .card-meta > *,
-      .pill-row > * {
-        min-width: 0;
-      }
-
-      .meta-chip strong {
-        font-size: 1.02rem;
-      }
-
-      .stats-panel {
-        padding: 18px;
-        border-radius: var(--radius-lg);
-        background:
-          linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(244, 239, 228, 0.9)),
-          radial-gradient(circle at top right, rgba(18, 18, 18, 0.08), transparent 15rem);
-        border: 1px solid var(--line);
-      }
-
-      .stats-panel h2 {
-        margin: 0;
-        font-size: 1.15rem;
-        letter-spacing: -0.02em;
-      }
-
-      .stats-sub {
-        margin-top: 8px;
-        color: var(--muted);
-        line-height: 1.55;
-      }
-
-      .stat-grid {
-        margin-top: 14px;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .stat-card {
-        padding: 14px;
-        border-radius: var(--radius-md);
-        background: rgba(255, 255, 255, 0.76);
-        border: 1px solid rgba(29, 37, 47, 0.07);
-      }
-
-      .stat-value {
-        font-size: 2rem;
-        line-height: 1;
-        letter-spacing: -0.04em;
-        font-weight: 700;
-      }
-
-      .stat-label {
-        margin-top: 6px;
-        color: var(--muted);
-        font-size: 0.92rem;
-      }
-
-      .coverage-bars {
-        margin-top: 14px;
-        display: grid;
-        gap: 8px;
-      }
-
-      .coverage-details {
-        margin-top: 14px;
-      }
-
-      .coverage-summary {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        padding: 12px 14px;
-        border-radius: 16px;
-        border: 1px solid var(--line);
-        background: rgba(255, 255, 255, 0.68);
-        color: var(--muted);
-        cursor: pointer;
-        list-style: none;
-      }
-
-      .coverage-summary::-webkit-details-marker {
-        display: none;
-      }
-
-      .coverage-summary strong {
-        color: var(--ink);
-        font-size: 0.95rem;
-      }
-
-      .coverage-summary span {
-        font-size: 0.84rem;
-      }
-
-      .coverage-row {
-        display: grid;
-        grid-template-columns: 72px 1fr auto;
-        align-items: center;
-        gap: 10px;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .coverage-track {
-        height: 10px;
-        border-radius: 999px;
-        background: rgba(18, 18, 18, 0.08);
-        overflow: hidden;
-      }
-
-      .coverage-fill {
-        height: 100%;
-        border-radius: inherit;
-      }
-
-      .toolbar {
-        position: sticky;
-        top: 10px;
-        z-index: 10;
-        padding: 10px;
-        grid-template-columns: 1fr;
-        align-items: stretch;
-        border-radius: var(--radius-lg);
-        border: 1px solid var(--line);
-        background: rgba(251, 248, 241, 0.88);
-        box-shadow: 0 6px 18px rgba(18, 18, 18, 0.05);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-      }
-
-      .toolbar-top {
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-        gap: 12px;
-      }
-
-      .search-wrap {
-        position: relative;
-      }
-
-      .search-input {
-        width: 100%;
-        border: 1px solid var(--line-strong);
-        background: rgba(255, 255, 255, 0.84);
-        color: var(--ink);
-        border-radius: 999px;
-        padding: 12px 16px 12px 40px;
-        outline: none;
-        transition:
-          border-color 140ms ease,
-          box-shadow 140ms ease;
-      }
-
-      .search-input:focus {
-        border-color: rgba(18, 18, 18, 0.4);
-        box-shadow: 0 0 0 4px rgba(18, 18, 18, 0.08);
-      }
-
-      .search-icon {
-        position: absolute;
-        inset: 50% auto auto 16px;
-        transform: translateY(-50%);
-        color: var(--muted);
-      }
-
-      .search-wrap .kbd-hint {
-        position: absolute;
-        inset: 50% 14px auto auto;
-        transform: translateY(-50%);
-      }
-
-      .search-input:focus ~ .kbd-hint {
-        display: none;
-      }
-
-      .filter-strip {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-start;
-        gap: 8px;
-      }
-
-      .domain-button {
-        cursor: pointer;
-        padding: 9px 12px;
-        transition:
-          transform 140ms ease,
-          border-color 140ms ease,
-          background 140ms ease;
-      }
-
-      .domain-button:hover,
-      .domain-button:focus-visible {
-        transform: translateY(-1px);
-        border-color: var(--line-strong);
-      }
-
-      .domain-button.is-active {
-        color: white;
-        border-color: transparent;
-        box-shadow: 0 10px 24px rgba(29, 37, 47, 0.16);
-      }
-
-      .domain-button[data-domain="all"].is-active {
-        background: linear-gradient(135deg, var(--hero-accent), var(--hero-accent-2));
-      }
-
-      .domain-button[data-domain="ai"].is-active {
-        background: var(--ai);
-      }
-
-      .domain-button[data-domain="devtools"].is-active {
-        background: var(--devtools);
-      }
-
-      .domain-button[data-domain="web"].is-active {
-        background: var(--web);
-      }
-
-      .domain-button[data-domain="security"].is-active {
-        background: var(--security);
-      }
-
-      .domain-button[data-domain="repos"].is-active {
-        background: var(--repos);
-      }
-
-      .domain-button[data-domain="cross"].is-active {
-        background: var(--neutral);
-      }
-
-      .results-copy {
-        color: var(--ink);
-        font-size: 0.82rem;
-        font-weight: 600;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.76);
-        padding: 7px 10px;
-      }
-
-      .toolbar-note {
-        color: var(--muted);
-        font-size: 0.8rem;
-        line-height: 1.4;
-      }
-
-      .toolbar-meta {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 10px;
-      }
-
-      .clear-filters {
-        border: 0;
-        color: white;
-        font-weight: 600;
-        cursor: pointer;
-        padding: 8px 12px;
-        border-radius: 999px;
-        border: 1px solid rgba(18, 18, 18, 0.2);
-        background: linear-gradient(135deg, #121212, #3b3b3b);
-      }
-
-      .clear-filters:hover,
-      .clear-filters:focus-visible {
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-
-      .panel {
-        padding: 18px;
-      }
-
-      .panel h2 {
-        margin: 0;
-        font-size: clamp(1.45rem, 2.2vw, 1.9rem);
-        letter-spacing: -0.03em;
-      }
-
-      .panel-copy {
-        margin-top: 8px;
-        color: var(--muted);
-        max-width: 62ch;
-        line-height: 1.5;
-      }
-
-      .top-grid,
-      .highlights-grid,
-      .section-list {
-        margin-top: 14px;
-      }
-
-      .top-grid,
-      .highlights-grid {
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      }
-
-      .section-list {
-        grid-template-columns: 1fr;
-      }
-
-      .theme-grid {
-        margin-top: 14px;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 18px;
-      }
-
-      .theme-card {
-        position: relative;
-        padding: 20px;
-        border-radius: var(--radius-lg);
-        border: 1px solid rgba(15, 23, 42, 0.08);
-        background:
-          linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 243, 236, 0.94)),
-          radial-gradient(circle at top right, rgba(15, 23, 42, 0.035), transparent 14rem);
-        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
-        overflow: hidden;
-      }
-
-      .theme-card::before {
-        content: "";
-        position: absolute;
-        inset: 0 0 auto 0;
-        height: 3px;
-        background: linear-gradient(
-          90deg,
-          var(--theme-accent, var(--hero-accent)),
-          rgba(15, 23, 42, 0.1)
-        );
-      }
-
-      .theme-head {
-        display: grid;
-        gap: 8px;
-      }
-
-      .theme-title-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: start;
-        justify-content: space-between;
-        gap: 10px;
-      }
-
-      .theme-kicker {
-        color: var(--muted);
-        font-size: 0.74rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
-
-      .theme-title {
-        margin: 0;
-        font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-        font-size: 1.28rem;
-        line-height: 1;
-        letter-spacing: -0.03em;
-      }
-
-      .theme-note {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.92rem;
-        line-height: 1.5;
-      }
-
-      .theme-domain-strip,
-      .theme-metrics {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-
-      .theme-domain-strip {
-        margin-top: 4px;
-      }
-
-      .theme-metrics {
-        margin-top: 16px;
-      }
-
-      .theme-metric {
-        min-width: 96px;
-        display: grid;
-        gap: 4px;
-        padding: 10px 12px;
-        border-radius: 14px;
-        border: 1px solid rgba(15, 23, 42, 0.08);
-        background: rgba(255, 255, 255, 0.8);
-      }
-
-      .theme-metric strong {
-        font-size: 1rem;
-        line-height: 1.1;
-      }
-
-      .theme-metric span {
-        color: var(--muted);
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .theme-story-list {
-        margin-top: 16px;
-      }
-
-      .section-card {
-        padding: 18px;
-        scroll-margin-top: 92px;
-      }
-
-      .section-head {
-        grid-template-columns: auto 1fr auto;
-        align-items: center;
-      }
-
-      .section-head > :nth-child(2) {
-        min-width: 0;
-      }
-
-      .section-head > .pill-row {
-        justify-content: flex-end;
-      }
-
-      .section-badge {
-        width: 52px;
-        height: 52px;
-        display: inline-grid;
-        place-items: center;
-        border-radius: 16px;
-        background: rgba(255, 255, 255, 0.82);
-        border: 1px solid var(--line);
-        font-weight: 700;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      }
-
-      .section-kicker {
-        color: var(--muted);
-        font-size: 0.84rem;
-      }
-
-      .section-title {
-        font-size: clamp(1.35rem, 2.2vw, 1.8rem);
-        line-height: 1;
-      }
-
-      .section-items {
-        margin-top: 14px;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-        gap: 16px;
-      }
-
-      .story-list {
-        margin-top: 14px;
-        display: grid;
-      }
-
-      .story-row {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 14px;
-        padding: 12px 0;
-        border-top: 1px solid rgba(18, 18, 18, 0.08);
-      }
-
-      .story-row:first-child {
-        padding-top: 0;
-        border-top: 0;
-      }
-
-      .story-row-main {
-        min-width: 0;
-        display: grid;
-        gap: 6px;
-      }
-
-      .story-row-title {
-        margin: 0;
-        font-size: 1rem;
-        line-height: 1.28;
-        font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-        letter-spacing: -0.02em;
-      }
-
-      .story-row-title a {
-        text-decoration: none;
-        overflow-wrap: anywhere;
-      }
-
-      .story-row-title a:hover {
-        text-decoration: underline;
-        text-decoration-thickness: 2px;
-        text-underline-offset: 3px;
-      }
-
-      .story-row-why {
-        color: var(--ink);
-        font-size: 0.9rem;
-        line-height: 1.45;
-        font-weight: 600;
-      }
-
-      .story-row-summary {
-        color: var(--muted);
-        font-size: 0.9rem;
-        line-height: 1.45;
-      }
-
-      .story-row-meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        align-items: center;
-      }
-
-      .story-row-side {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        align-items: flex-start;
-        justify-content: flex-end;
-      }
-
-      .item-card {
-        position: relative;
-        padding: 16px;
-        border-radius: var(--radius-lg);
-        border: 1px solid var(--line);
-        background: rgba(255, 255, 255, 0.78);
-        box-shadow: 0 10px 24px rgba(18, 18, 18, 0.06);
-        animation: rise 460ms ease both;
-        animation-delay: calc(var(--delay, 0) * 40ms);
-        transition:
-          transform 180ms ease,
-          box-shadow 180ms ease;
-      }
-
-      .item-card.is-hottest {
-        border-color: var(--line-strong);
-        box-shadow: 0 12px 28px rgba(18, 18, 18, 0.08);
-      }
-
-      .item-card:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 12px 24px rgba(18, 18, 18, 0.08);
-      }
-
-      #app.no-entrance .item-card {
-        animation: none;
-      }
-
-      .item-card::before {
-        content: "";
-        position: absolute;
-        inset: 0 0 auto 0;
-        height: 2px;
-        border-radius: inherit;
-      }
-
-      .item-card.domain-ai::before {
-        background: linear-gradient(90deg, rgba(23, 23, 23, 0.95), rgba(23, 23, 23, 0.18));
-      }
-      .item-card.domain-devtools::before {
-        background: linear-gradient(90deg, rgba(53, 53, 53, 0.95), rgba(53, 53, 53, 0.18));
-      }
-      .item-card.domain-web::before {
-        background: linear-gradient(90deg, rgba(75, 75, 75, 0.95), rgba(75, 75, 75, 0.18));
-      }
-      .item-card.domain-security::before {
-        background: linear-gradient(90deg, rgba(107, 107, 107, 0.95), rgba(107, 107, 107, 0.18));
-      }
-      .item-card.domain-repos::before {
-        background: linear-gradient(90deg, rgba(136, 136, 136, 0.95), rgba(136, 136, 136, 0.18));
-      }
-      .item-card.domain-neutral::before {
-        background: linear-gradient(90deg, rgba(82, 82, 82, 0.95), rgba(82, 82, 82, 0.18));
-      }
-
-      .item-card.featured {
-        padding: 18px;
-      }
-
-      .item-topline,
-      .card-meta,
-      .pill-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        align-items: center;
-      }
-
-      .item-topline {
-        justify-content: space-between;
-      }
-
-      .micro-pill {
-        color: var(--muted);
-        font-size: 0.78rem;
-      }
-
-      .item-actions {
-        display: inline-flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        align-items: center;
-        justify-content: flex-end;
-      }
-
-      .item-ref {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        border-radius: 999px;
-        border: 1px solid var(--line-strong);
-        background: rgba(18, 18, 18, 0.05);
-        color: var(--ink);
-        font-size: 0.78rem;
-        font-weight: 600;
-        padding: 8px 11px;
-        text-decoration: none;
-      }
-
-      .item-ref:hover,
-      .item-ref:focus-visible {
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        border-color: rgba(18, 18, 18, 0.36);
-      }
-
-      .reference-menu {
-        position: relative;
-        display: inline-block;
-      }
-
-      .reference-menu summary {
-        list-style: none;
-        cursor: pointer;
-      }
-
-      .reference-menu summary::-webkit-details-marker {
-        display: none;
-      }
-
-      .reference-menu:hover summary,
-      .reference-menu:focus-within summary,
-      .reference-menu[open] summary {
-        border-color: rgba(18, 18, 18, 0.36);
-      }
-
-      .reference-menu-panel {
-        position: absolute;
-        top: calc(100% + 8px);
-        left: 0;
-        z-index: 4;
-        min-width: min(320px, calc(100vw - 64px));
-        display: grid;
-        gap: 8px;
-        padding: 10px;
-        border-radius: 16px;
-        border: 1px solid var(--line-strong);
-        background: var(--surface-strong);
-        box-shadow: 0 18px 36px rgba(15, 23, 42, 0.16);
-        opacity: 0;
-        pointer-events: none;
-        transform: translateY(6px);
-        transition:
-          opacity 140ms ease,
-          transform 140ms ease;
-      }
-
-      .reference-menu:hover .reference-menu-panel,
-      .reference-menu:focus-within .reference-menu-panel,
-      .reference-menu[open] .reference-menu-panel {
-        opacity: 1;
-        pointer-events: auto;
-        transform: translateY(0);
-      }
-
-      .reference-menu-list {
-        display: grid;
-        gap: 6px;
-      }
-
-      .reference-menu-note {
-        color: var(--muted);
-        font-size: 0.74rem;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .story-link-icon {
-        font-size: 0.92rem;
-        line-height: 1;
-      }
-
-      .item-title {
-        margin-top: 12px;
-        font-size: 1.22rem;
-        line-height: 1.14;
-      }
-
-      .item-title a {
-        text-decoration: none;
-        overflow-wrap: anywhere;
-      }
-
-      .item-title a:hover {
-        text-decoration: underline;
-        text-decoration-thickness: 2px;
-        text-underline-offset: 3px;
-      }
-
-      .item-summary {
-        margin-top: 10px;
-        color: var(--ink);
-        line-height: 1.52;
-        font-size: 0.94rem;
-      }
-
-      .item-summary.is-compact {
-        color: var(--muted);
-      }
-
-      .item-why {
-        margin-top: 10px;
-        display: grid;
-        gap: 3px;
-        padding: 10px 12px;
-        border-radius: 12px;
-        border: none;
-        background: rgba(18, 18, 18, 0.025);
-      }
-
-      .item-why-kicker {
-        color: var(--muted);
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-
-      .item-why-text {
-        color: var(--ink);
-        line-height: 1.55;
-        font-weight: 600;
-      }
-
-      .item-figure {
-        margin: 14px 0 0;
-        border-radius: 18px;
-        overflow: hidden;
-        border: 1px solid rgba(18, 18, 18, 0.12);
-        background:
-          linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(18, 18, 18, 0.04)),
-          rgba(18, 18, 18, 0.05);
-      }
-
-      .item-image {
-        display: block;
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        object-fit: cover;
-        filter: grayscale(1) contrast(1.02);
-      }
-
-      .card-meta {
-        margin-top: 10px;
-        color: var(--muted);
-        font-size: 0.84rem;
-      }
-
-      .item-proof {
-        margin-top: -2px;
-      }
-
-      .item-proof .micro-pill {
-        background: rgba(15, 23, 42, 0.04);
-        border-color: rgba(15, 23, 42, 0.08);
-      }
-
-      .reference-link {
-        display: grid;
-        gap: 2px;
-        padding: 10px 12px;
-        border-radius: 12px;
-        border: 1px solid rgba(18, 18, 18, 0.08);
-        background: rgba(18, 18, 18, 0.03);
-        color: var(--ink);
-        text-decoration: none;
-      }
-
-      .reference-link-label {
-        font-size: 0.84rem;
-        font-weight: 600;
-        line-height: 1.35;
-      }
-
-      .reference-link-meta {
-        color: var(--muted);
-        font-size: 0.76rem;
-        line-height: 1.35;
-      }
-
-      .reference-link:hover,
-      .reference-link:focus-visible {
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        border-color: rgba(18, 18, 18, 0.2);
-      }
-
-      @media (max-width: 720px) {
-        .reference-menu-panel {
-          left: auto;
-          right: 0;
-        }
-      }
-
-      .audit-grid {
-        margin-top: 14px;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 12px;
-      }
-
-      .audit-card {
-        padding: 18px;
-        border-radius: var(--radius-lg);
-        border: 1px solid var(--line);
-        background: rgba(255, 255, 255, 0.74);
-      }
-
-      .audit-card h3 {
-        margin: 0;
-        font-size: 1.05rem;
-        letter-spacing: -0.02em;
-      }
-
-      .audit-list {
-        margin-top: 14px;
-        display: grid;
-        gap: 12px;
-      }
-
-      .audit-entry {
-        display: grid;
-        gap: 8px;
-        padding-top: 12px;
-        border-top: 1px solid rgba(18, 18, 18, 0.08);
-      }
-
-      .audit-entry:first-child {
-        padding-top: 0;
-        border-top: 0;
-      }
-
-      .audit-topline {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-      }
-
-      .audit-link,
-      .audit-name {
-        color: var(--ink);
-        font-weight: 600;
-        text-decoration: none;
-        overflow-wrap: anywhere;
-      }
-
-      .audit-link:hover {
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-
-      .audit-note {
-        color: var(--muted);
-        font-size: 0.92rem;
-        line-height: 1.55;
-      }
-
-      .quiet-card,
-      .empty-card {
-        padding: 18px;
-        border-radius: var(--radius-lg);
-        border: 1px dashed rgba(18, 18, 18, 0.18);
-        background: rgba(255, 255, 255, 0.54);
-        color: var(--muted);
-        line-height: 1.6;
-      }
-
-      .results-copy,
-      .panel-copy,
-      .stats-sub,
-      .item-summary,
-      .quiet-card,
-      .empty-card,
-      .footer-note,
-      .section-kicker {
-        overflow-wrap: anywhere;
-        word-break: break-word;
-      }
-
-      .footer-note {
-        margin-top: 32px;
-        padding-bottom: 16px;
-        text-align: center;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .fatal {
-        max-width: 760px;
-        margin: 7vh auto 0;
-        padding: 28px;
-      }
-
-      .fatal h1 {
-        margin: 0 0 10px;
-        font-size: clamp(2rem, 5vw, 3.2rem);
-      }
-
-      .fatal pre {
-        margin: 16px 0 0;
-        padding: 16px;
-        overflow: auto;
-        border-radius: 16px;
-        background: rgba(18, 18, 18, 0.96);
-        color: #f8f5ef;
-      }
-
-      .back-to-top {
-        position: fixed;
-        bottom: 28px;
-        right: 28px;
-        z-index: 20;
-        width: 44px;
-        height: 44px;
-        border: 1px solid rgba(18, 18, 18, 0.16);
-        border-radius: 50%;
-        background: rgba(18, 18, 18, 0.92);
-        box-shadow: 0 8px 24px rgba(18, 18, 18, 0.14);
-        color: white;
-        font-size: 1.2rem;
-        cursor: pointer;
-        display: grid;
-        place-items: center;
-        opacity: 0;
-        pointer-events: none;
-        transition:
-          opacity 200ms ease,
-          transform 200ms ease;
-      }
-
-      .back-to-top.is-visible {
-        opacity: 1;
-        pointer-events: auto;
-      }
-
-      .back-to-top:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 12px 32px rgba(18, 18, 18, 0.18);
-      }
-
-      .kbd-hint {
-        display: none;
-        padding: 3px 8px;
-        border-radius: 6px;
-        font-size: 0.72rem;
-        font-family: ui-monospace, monospace;
-        background: rgba(29, 37, 47, 0.06);
-        border: 1px solid rgba(29, 37, 47, 0.1);
-        color: var(--muted);
-      }
-
-      .hero,
-      .panel,
-      .section-card {
-        overflow: hidden;
-      }
-
-      .hero {
-        padding: 28px;
-        background:
-          radial-gradient(circle at top right, rgba(29, 78, 216, 0.12), transparent 22rem),
-          radial-gradient(circle at bottom left, rgba(180, 83, 9, 0.12), transparent 24rem),
-          linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(251, 246, 238, 0.94));
-      }
-
-      .hero::after,
-      .panel::after {
-        background: linear-gradient(
-          90deg,
-          var(--hero-accent),
-          var(--hero-accent-2),
-          rgba(15, 23, 42, 0.08)
-        );
-      }
-
-      .section-card::after {
-        background: linear-gradient(
-          90deg,
-          var(--section-accent, var(--hero-accent)),
-          rgba(15, 23, 42, 0.1),
-          transparent
-        );
-      }
-
-      .stats-panel {
-        padding: 20px;
-        background:
-          linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(250, 244, 236, 0.92)),
-          radial-gradient(circle at top right, rgba(29, 78, 216, 0.1), transparent 15rem);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      }
-
-      .toolbar {
-        padding: 16px 18px;
-        gap: 14px;
-        background: rgba(255, 250, 243, 0.9);
-        border-color: rgba(15, 23, 42, 0.08);
-        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-      }
-
-      .toolbar-top {
-        grid-template-columns: minmax(0, 1.4fr) auto;
-        align-items: start;
-      }
-
-      .toolbar-intro {
-        display: grid;
-        gap: 6px;
-      }
-
-      .toolbar-title {
-        margin: 0;
-        font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-        font-size: clamp(1.35rem, 2.4vw, 1.85rem);
-        line-height: 1;
-        letter-spacing: -0.03em;
-      }
-
-      .toolbar-copy {
-        color: var(--muted);
-        line-height: 1.5;
-        max-width: 60ch;
-      }
-
-      .toolbar-meta {
-        gap: 8px;
-      }
-
-      .jump-strip {
-        align-items: center;
-      }
-
-      .domain-button {
-        padding: 10px 14px;
-        border-color: rgba(15, 23, 42, 0.08);
-        background: rgba(255, 255, 255, 0.8);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
-        text-decoration: none;
-      }
-
-      .domain-button:hover,
-      .domain-button:focus-visible {
-        background: rgba(255, 255, 255, 0.96);
-        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-      }
-
-      .results-copy {
-        background: rgba(255, 255, 255, 0.9);
-        border-color: rgba(15, 23, 42, 0.08);
-      }
-
-      .highlights-grid {
-        grid-auto-flow: dense;
-        gap: 18px;
-      }
-
-      .section-card {
-        padding: 20px;
-        background:
-          linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(250, 245, 238, 0.92)),
-          radial-gradient(circle at top right, rgba(15, 23, 42, 0.04), transparent 16rem);
-      }
-
-      .section-summary {
-        margin: 14px 0 0;
-        max-width: 70ch;
-        color: var(--muted);
-        line-height: 1.55;
-      }
-
-      .section-items {
-        margin-top: 18px;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 18px;
-      }
-
-      .item-card {
-        display: grid;
-        align-content: start;
-        gap: 14px;
-        min-height: 100%;
-        padding: 20px;
-        border-radius: 24px;
-        border: 1px solid rgba(15, 23, 42, 0.08);
-        background:
-          linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 243, 236, 0.94)),
-          radial-gradient(circle at top right, rgba(15, 23, 42, 0.035), transparent 14rem);
-        box-shadow: 0 18px 44px rgba(15, 23, 42, 0.08);
-      }
-
-      .item-card::before {
-        height: 3px;
-        background: linear-gradient(
-          90deg,
-          var(--accent, var(--hero-accent)),
-          rgba(15, 23, 42, 0.12)
-        );
-      }
-
-      .item-card.featured {
-        padding: 24px;
-      }
-
-      .item-card.compact {
-        padding: 18px;
-      }
-
-      .item-card.is-lead {
-        grid-column: span 2;
-        background:
-          radial-gradient(circle at top right, rgba(29, 78, 216, 0.12), transparent 16rem),
-          linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(242, 247, 255, 0.94));
-      }
-
-      .item-topline {
-        gap: 12px;
-        align-items: start;
-      }
-
-      .item-title {
-        margin-top: 0;
-        font-size: 1.32rem;
-        line-height: 1.08;
-      }
-
-      .item-card.compact .item-title {
-        font-size: 1.14rem;
-      }
-
-      .item-summary {
-        margin-top: 0;
-        font-size: 0.97rem;
-      }
-
-      .item-card.compact .item-summary {
-        font-size: 0.92rem;
-      }
-
-      .item-why {
-        margin-top: 0;
-        border: 1px solid rgba(15, 23, 42, 0.06);
-        background: linear-gradient(180deg, rgba(15, 23, 42, 0.04), rgba(15, 23, 42, 0.02));
-      }
-
-      .item-why-text {
-        font-size: 0.94rem;
-      }
-
-      .item-figure {
-        margin: 0;
-        border-radius: 20px;
-      }
-
-      .item-footer {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-
-      .item-cta {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        border-radius: 999px;
-        padding: 9px 14px;
-        background: linear-gradient(135deg, var(--accent, var(--hero-accent)), #1e293b);
-        color: white;
-        font-size: 0.84rem;
-        font-weight: 700;
-        text-decoration: none;
-      }
-
-      .item-cta:hover,
-      .item-cta:focus-visible {
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-
-      .item-rank {
-        color: white;
-        font-weight: 700;
-        border-color: transparent;
-        background: linear-gradient(135deg, var(--accent, var(--hero-accent)), #1e293b);
-      }
-
-      .item-heat {
-        font-weight: 700;
-        background: rgba(15, 23, 42, 0.06);
-      }
-
-      .quiet-card {
-        margin-top: 18px;
-        border-style: solid;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(247, 243, 236, 0.6));
-      }
-
-      @media (hover: hover) and (pointer: fine) {
-        .kbd-hint {
-          display: inline-block;
-        }
-      }
-
-      @keyframes rise {
-        from {
-          opacity: 0;
-          transform: translateY(4px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      @media (max-width: 980px) {
-        .hero-grid,
-        .toolbar-top {
-          grid-template-columns: 1fr;
-        }
-
-        .filter-strip {
-          justify-content: flex-start;
-        }
-
-        .toolbar-meta {
-          justify-content: flex-start;
-        }
-
-        .stats-sub {
-          display: none;
-        }
-
-        .coverage-details {
-          margin-top: 14px;
-        }
-
-        .section-head {
-          grid-template-columns: auto 1fr;
-        }
-
-        .section-head > .pill-row {
-          grid-column: 1 / -1;
-        }
-      }
-
-      @media (max-width: 720px) {
-        .page {
-          width: min(100vw - 20px, 1320px);
-          padding-top: 10px;
-        }
-
-        .hero,
-        .panel,
-        .section-card {
-          border-radius: 22px;
-        }
-
-        .hero,
-        .panel,
-        .section-card {
-          padding: 18px;
-        }
-
-        .highlights-grid,
-        .top-grid,
-        .theme-grid,
-        .section-items {
-          grid-template-columns: 1fr;
-        }
-
-        .stat-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .stat-card {
-          padding: 14px;
-        }
-
-        .stat-value {
-          font-size: 1.55rem;
-        }
-
-        .coverage-row {
-          grid-template-columns: 64px 1fr auto;
-        }
-
-        .toolbar-meta {
-          align-items: flex-start;
-        }
-
-        .toolbar-meta,
-        .item-topline {
-          flex-direction: column;
-          align-items: flex-start;
-        }
-
-        .item-card.is-lead {
-          grid-column: span 1;
-        }
-
-        .story-row {
-          grid-template-columns: 1fr;
-          gap: 10px;
-        }
-
-        .story-row-side {
-          justify-content: flex-start;
-        }
-      }
-
-      @media (max-width: 420px) {
-        .stat-grid {
-          grid-template-columns: 1fr 1fr;
-        }
-
-        .meta-row {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-
-      @media print {
-        body {
-          background: white;
-        }
-
-        body::before,
-        .toolbar,
-        .back-to-top {
-          display: none !important;
-        }
-
-        .page {
-          width: auto;
-          margin: 0;
-          padding: 0;
-        }
-
-        .hero,
-        .panel,
-        .section-card,
-        .item-card {
-          background: white;
-          box-shadow: none;
-          border-color: rgba(0, 0, 0, 0.22);
-        }
-
-        .hero::after,
-        .panel::after,
-        .section-card::after,
-        .item-card::before {
-          background: #111111;
-        }
-
-        .hero,
-        .panel,
-        .section-card {
-          break-inside: avoid;
-        }
-
-        a {
-          text-decoration: none;
-        }
-      }
-    </style>
+    <style>__INLINE_CSS__</style>
   </head>
   <body>
     <main class="page">
@@ -1653,59 +49,11 @@
             color: "var(--neutral)"
           }
         };
-        const THEME_ORDER = ["ai", "tech", "security", "repositories", "others"];
-        const THEME_META = {
-          ai: {
-            label: "AI",
-            kicker: "Models + platforms",
-            domains: ["ai"],
-            color: "var(--ai)",
-            note: "Labs, assistants, model releases, and AI product shifts."
-          },
-          tech: {
-            label: "Tech",
-            kicker: "Devtools + web",
-            domains: ["devtools", "web"],
-            color: "var(--devtools)",
-            note: "Frameworks, browsers, SDKs, runtimes, and developer workflow changes."
-          },
-          security: {
-            label: "Security",
-            kicker: "Advisories + incidents",
-            domains: ["security"],
-            color: "var(--security)",
-            note: "Security flaws, hardening work, incidents, and urgent fixes."
-          },
-          repositories: {
-            label: "Repositories",
-            kicker: "Repos + releases",
-            domains: ["repos"],
-            color: "var(--repos)",
-            note: "High-signal repo movement, release trains, and changelog-heavy updates."
-          },
-          others: {
-            label: "Others",
-            kicker: "Cross-domain",
-            domains: ["cross"],
-            color: "var(--neutral)",
-            note: "Stories that cut across sections or do not fit a single lane cleanly."
-          }
-        };
 
         const app = document.getElementById("app");
         const raw = document.getElementById("report-data").textContent.trim();
-        const state = { query: "", domain: "all" };
-        let lastSearchSnapshot = null;
         let hasRendered = false;
         const detailsMemory = {};
-        let debounceTimer = null;
-
-        function debounce(fn, ms) {
-          return function (...args) {
-            clearTimeout(debounceTimer);
-            debounceTimer = setTimeout(() => fn.apply(this, args), ms);
-          };
-        }
 
         function saveDetailsState() {
           const cov = app.querySelector(".coverage-details");
@@ -1718,16 +66,6 @@
             if (cov) cov.open = detailsMemory.coverage;
           }
         }
-
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "/" && !e.ctrlKey && !e.metaKey) {
-            const tag = (document.activeElement || {}).tagName;
-            if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-            e.preventDefault();
-            const input = app.querySelector(".search-input");
-            if (input) input.focus();
-          }
-        });
 
         let report;
 
@@ -1768,18 +106,6 @@
           return DOMAIN_META[id] || DOMAIN_META.unknown;
         }
 
-        function themeForDomain(domainId) {
-          if (domainId === "ai") return "ai";
-          if (domainId === "devtools" || domainId === "web") return "tech";
-          if (domainId === "security") return "security";
-          if (domainId === "repos") return "repositories";
-          return "others";
-        }
-
-        function themeMeta(id) {
-          return THEME_META[id] || THEME_META.others;
-        }
-
         function referenceLabelFromUrl(url) {
           try {
             return new URL(url).hostname.replace(/^www\./, "");
@@ -1808,26 +134,6 @@
 
         function cleanText(value) {
           return typeof value === "string" ? value.trim() : "";
-        }
-
-        function formatCompactNumber(value) {
-          if (!Number.isFinite(value)) {
-            return "0";
-          }
-          return new Intl.NumberFormat(undefined, {
-            notation: value >= 1000 ? "compact" : "standard",
-            maximumFractionDigits: 1
-          }).format(value);
-        }
-
-        function formatShortDate(dateString) {
-          if (!dateString) return "Unknown";
-          const date = new Date(dateString);
-          if (Number.isNaN(date.getTime())) return dateString;
-          return new Intl.DateTimeFormat(undefined, {
-            month: "short",
-            day: "numeric"
-          }).format(date);
         }
 
         function truncateAtWordBoundary(value, maxChars) {
@@ -1882,22 +188,6 @@
           });
         }
 
-        function normalizeContentEvidence(value) {
-          if (!value || typeof value !== "object") {
-            return {
-              method: "",
-              chars: 0,
-              fetchedAt: ""
-            };
-          }
-
-          return {
-            method: typeof value.method === "string" ? value.method : "",
-            chars: Number.isInteger(value.chars) ? value.chars : 0,
-            fetchedAt: typeof value.fetchedAt === "string" ? value.fetchedAt : ""
-          };
-        }
-
         function normalizeItem(item, fallbackDomain) {
           const base = item && typeof item === "object" ? { ...item } : {};
           const domain = item && item.domain ? item.domain : fallbackDomain || "unknown";
@@ -1932,90 +222,13 @@
             shortDescription,
             whyImportant,
             whyInteresting,
-            theme:
-              cleanText(item && item.theme) || themeForDomain(String(domain || "unknown")),
             references,
-            referenceCount:
-              Number.isFinite(item && item.referenceCount) ? item.referenceCount : references.length,
             date: item && item.date ? item.date : "",
             dateISO: item && item.dateISO ? item.dateISO : "",
             heat,
-            layer: Number.isFinite(item && item.layer) ? item.layer : null,
             stars: item && item.stars ? item.stars : "",
-            imageUrl: item && item.imageUrl ? item.imageUrl : "",
-            contentEvidence: normalizeContentEvidence(item && item.contentEvidence)
+            imageUrl: item && item.imageUrl ? item.imageUrl : ""
           };
-        }
-
-        function foundSortValue(value) {
-          if (typeof value === "number" && Number.isFinite(value)) {
-            return value;
-          }
-          if (typeof value === "boolean") {
-            return value ? 1 : 0;
-          }
-          const numeric = Number(value);
-          if (Number.isFinite(numeric)) {
-            return numeric;
-          }
-          return String(value || "").trim() ? 1 : 0;
-        }
-
-        function formatFoundValue(value) {
-          if (typeof value === "number" && Number.isFinite(value)) {
-            return `${value} found`;
-          }
-          if (typeof value === "boolean") {
-            return value ? "Found" : "No findings";
-          }
-          const text = String(value || "").trim();
-          return text || "Not recorded";
-        }
-
-        function normalizeSourceCheck(entry) {
-          if (!entry || typeof entry !== "object") {
-            return null;
-          }
-
-          const url =
-            typeof entry.url === "string"
-              ? entry.url
-              : typeof entry.link === "string"
-                ? entry.link
-                : "";
-          const source = String(
-            entry.source || entry.name || (url ? referenceLabelFromUrl(url) : "Unknown source")
-          );
-
-          return {
-            ...entry,
-            source,
-            status: entry.status ? String(entry.status) : "checked",
-            found: "found" in entry ? entry.found : "",
-            foundLabel: formatFoundValue(entry.found),
-            foundScore: foundSortValue(entry.found),
-            notes: entry.notes ? String(entry.notes) : "",
-            url,
-            domain: entry.domain ? String(entry.domain) : "",
-            category: entry.category ? String(entry.category) : ""
-          };
-        }
-
-        function statusNeedsFollowUp(status) {
-          return /blocked|failed|error|timeout|stale|empty|skip/i.test(String(status || ""));
-        }
-
-        function normalizeSourcesChecked() {
-          return safeArray(report.sourcesChecked)
-            .map((entry) => normalizeSourceCheck(entry))
-            .filter(Boolean)
-            .sort((a, b) => {
-              if (b.foundScore !== a.foundScore) return b.foundScore - a.foundScore;
-              if (statusNeedsFollowUp(a.status) !== statusNeedsFollowUp(b.status)) {
-                return statusNeedsFollowUp(a.status) ? 1 : -1;
-              }
-              return a.source.localeCompare(b.source);
-            });
         }
 
         function hasDomainSignal(domainId) {
@@ -2025,8 +238,7 @@
               (section) =>
                 (section && section.id === domainId) ||
                 safeArray(section && section.items).some((item) => item && item.domain === domainId)
-            ) ||
-            safeArray(report.sourcesChecked).some((entry) => entry && entry.domain === domainId)
+            )
           );
         }
 
@@ -2098,20 +310,6 @@
           }, {});
         }
 
-        function itemReferenceCount(item) {
-          const count = safeArray(item && item.references).length;
-          if (count > 0) {
-            return count;
-          }
-          return item && item.link && item.link !== "#" ? 1 : 0;
-        }
-
-        function itemEvidenceChars(item) {
-          return Number.isInteger(item && item.contentEvidence && item.contentEvidence.chars)
-            ? item.contentEvidence.chars
-            : 0;
-        }
-
         function uniqueSourceCount(items) {
           return new Set(
             safeArray(items)
@@ -2120,32 +318,10 @@
           ).size;
         }
 
-        function totalReferenceCount(items) {
-          return safeArray(items).reduce((sum, item) => sum + itemReferenceCount(item), 0);
-        }
-
-        function totalEvidenceChars(items) {
-          return safeArray(items).reduce((sum, item) => sum + itemEvidenceChars(item), 0);
-        }
-
-        function latestItemDate(items) {
-          const latest = safeArray(items).reduce((best, item) => {
-            const candidate = Date.parse(item.dateISO || item.date || "");
-            if (Number.isNaN(candidate)) {
-              return best;
-            }
-            return candidate > best ? candidate : best;
-          }, 0);
-
-          return latest ? new Date(latest).toISOString() : "";
-        }
-
         function sectionMetrics(section) {
           return {
             items: safeArray(section && section.items),
-            uniqueSources: uniqueSourceCount(section && section.items),
-            referenceCount: totalReferenceCount(section && section.items),
-            evidenceChars: totalEvidenceChars(section && section.items)
+            uniqueSources: uniqueSourceCount(section && section.items)
           };
         }
 
@@ -2170,100 +346,6 @@
           }));
         }
 
-        function itemSearchText(item) {
-          return [
-            item.title,
-            item.shortTitle,
-            item.source,
-            item.summary,
-            item.shortDescription,
-            item.whyImportant,
-            item.whyInteresting,
-            item.type,
-            item.domain,
-            ...safeArray(item.references).map((reference) => reference.label || reference.url || "")
-          ]
-            .join(" ")
-            .toLowerCase();
-        }
-
-        function queryMatches(item) {
-          const query = state.query.trim().toLowerCase();
-          return !query || itemSearchText(item).includes(query);
-        }
-
-        function itemMatches(item) {
-          const domainPass = state.domain === "all" || item.domain === state.domain;
-          return domainPass && queryMatches(item);
-        }
-
-        function filteredSections(sections) {
-          return sections
-            .map((section) => ({
-              ...section,
-              items: section.items.filter(itemMatches)
-            }))
-            .filter((section) => section.items.length > 0);
-        }
-
-        function hasActiveFilters() {
-          return state.domain !== "all" || Boolean(state.query.trim());
-        }
-
-        function captureSearchSnapshot(explicitTarget) {
-          const target = explicitTarget || document.activeElement;
-          if (!(target instanceof HTMLInputElement) || !target.classList.contains("search-input")) {
-            return null;
-          }
-
-          return {
-            start: target.selectionStart ?? state.query.length,
-            end: target.selectionEnd ?? state.query.length
-          };
-        }
-
-        function restoreSearchSnapshot() {
-          if (!lastSearchSnapshot) return;
-          const input = app.querySelector(".search-input");
-          if (!(input instanceof HTMLInputElement)) return;
-          input.focus({ preventScroll: true });
-          input.setSelectionRange(lastSearchSnapshot.start, lastSearchSnapshot.end);
-          lastSearchSnapshot = null;
-        }
-
-        function themeTracksForReport(order, sections, topItems, sourcesChecked) {
-          const mergedItems = dedupeByLink(allItems(sections, topItems));
-          return THEME_ORDER.map((id) => {
-            const meta = themeMeta(id);
-            const domains = meta.domains.filter((domainId) =>
-              domainId === "cross" ? hasDomainSignal(domainId) : order.includes(domainId)
-            );
-            const items = sortByHeat(
-              mergedItems.filter((item) => domains.includes(item.domain))
-            );
-            const checks = sourcesChecked.filter(
-              (entry) => domains.includes(entry.domain) || (id === "others" && !entry.domain)
-            );
-
-            if (!domains.length && !items.length && !checks.length) {
-              return null;
-            }
-
-            return {
-              ...meta,
-              id,
-              domains,
-              items,
-              sourceChecks: checks.length,
-              importantCount: items.filter(isImportantItem).length,
-              uniqueSources: uniqueSourceCount(items),
-              referenceCount: totalReferenceCount(items),
-              evidenceChars: totalEvidenceChars(items),
-              latestLabel: formatShortDate(latestItemDate(items))
-            };
-          }).filter(Boolean);
-        }
-
         function computeStats(highlightItems, items, order) {
           const importantItems = items.filter(isImportantItem).length;
           const surfacedDomains = new Set(
@@ -2273,12 +355,9 @@
             totalItems: items.length,
             highlightItems: highlightItems.length,
             importantItems,
-            lowerPriorityItems: Math.max(items.length - highlightItems.length, 0),
             surfacedDomains,
             availableDomains: order.length,
-            uniqueSources: uniqueSourceCount(items),
-            totalReferences: totalReferenceCount(items),
-            totalEvidenceChars: totalEvidenceChars(items)
+            uniqueSources: uniqueSourceCount(items)
           };
         }
 
@@ -2286,32 +365,26 @@
           const order = domainOrderForReport();
           const sections = normalizeSections(order);
           const topItems = normalizeTopItems();
-          const sourcesChecked = normalizeSourcesChecked();
           const mergedItems = allItems(sections, topItems);
           const highlightItems = highlightItemsForReport(topItems, sections);
           const highlightLinks = new Set(highlightItems.map((item) => item.link));
           const remainingSections = removeHighlightedItems(sections, highlightLinks);
           const countsByDomain = domainCounts(mergedItems);
-          const themeTracks = themeTracksForReport(order, sections, topItems, sourcesChecked);
           const stats = computeStats(highlightItems, mergedItems, order);
 
           app.innerHTML = "";
 
-          const themePanel = renderThemeTracks(themeTracks);
           const highlightPanel = renderHighlights(highlightItems);
-          const sourceAuditPanel = renderSourceAudit(sourcesChecked);
           const sectionPanel = renderSections(remainingSections);
 
           app.append(
             renderHero(sections, stats, countsByDomain, order),
-            renderToolbar(stats, countsByDomain, order, sourcesChecked.length, themeTracks.length),
-            ...(themePanel ? [themePanel] : []),
+            renderToolbar(stats, countsByDomain, order),
             ...(highlightPanel ? [highlightPanel] : []),
             ...(sectionPanel ? [sectionPanel] : []),
-            ...(sourceAuditPanel ? [sourceAuditPanel] : []),
             renderFooter()
           );
-          writeStructuredData(dedupeByLink(mergedItems), themeTracks);
+          writeStructuredData(dedupeByLink(mergedItems));
           restoreDetailsState();
         }
 
@@ -2345,17 +418,7 @@
             metaChip("Domains", `${stats.surfacedDomains}/${stats.availableDomains}`)
           );
 
-          left.append(
-            eyebrow,
-            title,
-            summary,
-            metaRow,
-            create(
-              "p",
-              "hero-note",
-              "Theme lanes summarize the parallel workstreams first, then highlights and domain cards preserve the full audit trail below."
-            )
-          );
+          left.append(eyebrow, title, summary, metaRow);
 
           const right = create("aside", "stats-panel");
           right.append(
@@ -2373,9 +436,7 @@
             statCard(stats.highlightItems, "Highlights"),
             statCard(stats.importantItems, "High-signal"),
             statCard(stats.surfacedDomains, "Domains active"),
-            statCard(stats.uniqueSources, "Unique sources"),
-            statCard(stats.totalReferences, "Refs"),
-            statCard(formatCompactNumber(stats.totalEvidenceChars), "Evidence chars")
+            statCard(stats.uniqueSources, "Unique sources")
           );
           right.append(statGrid);
 
@@ -2429,25 +490,18 @@
           return card;
         }
 
-        function renderToolbar(stats, countsByDomain, order, sourceCount, themeCount) {
+        function renderToolbar(stats, countsByDomain, order) {
           const bar = create("section", "toolbar");
           const intro = create("div", "toolbar-intro");
           intro.append(
             create("div", "eyebrow", "Full report"),
-            create("h2", "toolbar-title", "Everything stays on the page."),
-            create(
-              "p",
-              "toolbar-copy",
-              "Theme lanes give a fast scan for humans, and the page still preserves structured detail for bots and follow-up work."
-            )
+            create("h2", "toolbar-title", "Browse by domain.")
           );
 
           const meta = create("div", "toolbar-meta");
           meta.append(
             create("div", "results-copy", `${stats.totalItems} total stories`),
-            create("div", "results-copy", `${stats.highlightItems} pinned highlights`),
-            create("div", "results-copy", `${themeCount} theme lanes`),
-            create("div", "results-copy", `${sourceCount} sources checked`)
+            create("div", "results-copy", `${stats.highlightItems} pinned highlights`)
           );
 
           const top = create("div", "toolbar-top");
@@ -2455,271 +509,12 @@
 
           const jumps = create("div", "filter-strip jump-strip");
           jumps.append(jumpLink("#top", "Top", stats.highlightItems));
-          if (themeCount > 0) {
-            jumps.append(jumpLink("#theme-lanes", "Themes", themeCount));
-          }
           order.forEach((id) => {
             jumps.append(jumpLink(`#${id}`, domainMeta(id).label, countsByDomain[id] || 0));
           });
-          if (sourceCount > 0) {
-            jumps.append(jumpLink("#source-audit", "Source Audit", sourceCount));
-          }
 
-          bar.append(
-            top,
-            jumps,
-            create(
-              "p",
-              "toolbar-note",
-              "Theme lanes regroup parallel workstreams first, then the canonical section cards keep the full domain-by-domain audit below."
-            )
-          );
+          bar.append(top, jumps);
           return bar;
-        }
-
-        function renderThemeTracks(tracks) {
-          if (!tracks.length) {
-            return null;
-          }
-
-          const panel = create("section", "panel");
-          panel.id = "theme-lanes";
-          panel.append(
-            create("h2", "", "Signal by Theme"),
-            create(
-              "p",
-              "panel-copy",
-              "Parallel research outputs regrouped into compact lanes: AI, tech, security, repositories, and cross-domain leftovers."
-            )
-          );
-
-          const grid = create("div", "theme-grid");
-          tracks.forEach((track) => {
-            grid.append(renderThemeCard(track));
-          });
-          panel.append(grid);
-          return panel;
-        }
-
-        function renderThemeCard(track) {
-          const card = create("section", "theme-card");
-          card.id = `theme-${track.id}`;
-          card.dataset.theme = track.id;
-          card.style.setProperty("--theme-accent", track.color);
-
-          const head = create("div", "theme-head");
-          const titleRow = create("div", "theme-title-row");
-          const titleWrap = create("div");
-          titleWrap.append(
-            create("div", "theme-kicker", track.kicker),
-            create("h3", "theme-title", track.label)
-          );
-
-          const titleMeta = create("div", "pill-row");
-          titleMeta.append(
-            microPill(`${track.items.length} item${track.items.length === 1 ? "" : "s"}`),
-            microPill(`${track.sourceChecks} sources checked`)
-          );
-          titleRow.append(titleWrap, titleMeta);
-
-          head.append(titleRow, create("p", "theme-note", track.note));
-          if (track.domains.length) {
-            const domains = create("div", "theme-domain-strip");
-            track.domains.forEach((domainId) => {
-              domains.append(domainPill(domainId));
-            });
-            head.append(domains);
-          }
-
-          const metrics = create("div", "theme-metrics");
-          metrics.append(
-            themeMetric(track.importantCount, "High-signal"),
-            themeMetric(track.uniqueSources, "Sources"),
-            themeMetric(track.referenceCount, "Refs"),
-            themeMetric(formatCompactNumber(track.evidenceChars), "Evidence"),
-            themeMetric(track.latestLabel || "Unknown", "Freshest")
-          );
-
-          card.append(head, metrics);
-
-          if (!track.items.length) {
-            card.append(
-              create(
-                "div",
-                "quiet-card",
-                "No kept items landed in this lane, but the source audit still records the coverage."
-              )
-            );
-            return card;
-          }
-
-          const list = create("div", "story-list theme-story-list");
-          track.items.slice(0, 3).forEach((item) => {
-            list.append(renderThemeStory(item));
-          });
-          card.append(list);
-          return card;
-        }
-
-        function themeMetric(value, label) {
-          const metric = create("div", "theme-metric");
-          metric.append(create("strong", "", String(value ?? "0")), create("span", "", label));
-          return metric;
-        }
-
-        function renderThemeStory(item) {
-          const row = create("div", "story-row");
-          const main = create("div", "story-row-main");
-          const title = create("h4", "story-row-title");
-          const link = create("a", "", displayTitle(item));
-          link.href = item.link;
-          link.target = "_blank";
-          link.rel = "noreferrer noopener";
-          title.append(link);
-
-          const why = importanceCopy(item);
-          if (why) {
-            main.append(title, create("div", "story-row-why", truncateAtWordBoundary(why, 140)));
-          } else {
-            main.append(title);
-          }
-          main.append(
-            create("div", "story-row-summary", truncateAtWordBoundary(displaySummary(item), 160))
-          );
-
-          const meta = create("div", "story-row-meta");
-          meta.append(
-            domainPill(item.domain),
-            microPill(item.date || item.dateISO || "Undated"),
-            microPill(`Heat ${item.heat}`),
-            microPill(`${itemReferenceCount(item)} ref${itemReferenceCount(item) === 1 ? "" : "s"}`)
-          );
-          main.append(meta);
-
-          const side = create("div", "story-row-side");
-          side.append(sourceQuickLink(item));
-
-          row.append(main, side);
-          return row;
-        }
-
-        function renderSourceAudit(checks) {
-          if (!checks.length) {
-            return null;
-          }
-
-          const surfaced = checks.filter(
-            (check) => !statusNeedsFollowUp(check.status) && check.foundScore > 0
-          );
-          const watchlist = checks.filter(
-            (check) => !statusNeedsFollowUp(check.status) && check.foundScore <= 0
-          );
-          const blocked = checks.filter((check) => statusNeedsFollowUp(check.status));
-          const countedFound = checks.reduce((sum, check) => sum + check.foundScore, 0);
-
-          const panel = create("section", "panel");
-          panel.id = "source-audit";
-          panel.append(
-            create("h2", "", "Source Audit"),
-            create(
-              "p",
-              "panel-copy",
-              `${checks.length} sources checked with ${countedFound} total logged findings. Every source entry from the run is listed below.`
-            )
-          );
-
-          const grid = create("div", "audit-grid");
-          if (surfaced.length) {
-            grid.append(
-              auditCard(
-                "Strongest Inputs",
-                "Sources that produced usable findings and helped shape the report.",
-                surfaced
-              )
-            );
-          }
-          if (watchlist.length) {
-            grid.append(
-              auditCard(
-                "Checked, Low Yield",
-                "Sources that were reviewed but did not add much signal in this window.",
-                watchlist
-              )
-            );
-          }
-          if (blocked.length) {
-            grid.append(
-              auditCard(
-                "Blocked / Follow-up",
-                "Sources that failed, stalled, or need a manual pass before the next report.",
-                blocked
-              )
-            );
-          }
-          if (!surfaced.length && !watchlist.length && !blocked.length) {
-            grid.append(
-              auditCard(
-                "Source Log",
-                "Structured source checks are present for this report, even though none were marked as blocked.",
-                checks
-              )
-            );
-          }
-
-          panel.append(grid);
-          return panel;
-        }
-
-        function auditCard(titleText, copyText, entries) {
-          const card = create("div", "audit-card");
-          card.append(create("h3", "", titleText), create("p", "panel-copy", copyText));
-
-          const list = create("div", "audit-list");
-          entries.forEach((entry) => list.append(renderSourceEntry(entry)));
-          card.append(list);
-          return card;
-        }
-
-        function renderSourceEntry(entry) {
-          const row = create("div", "audit-entry");
-          const topline = create("div", "audit-topline");
-          const left = entry.url
-            ? create("a", "audit-link", entry.source)
-            : create("div", "audit-name", entry.source);
-          if (entry.url) {
-            left.href = entry.url;
-            left.target = "_blank";
-            left.rel = "noreferrer noopener";
-          }
-
-          const meta = create("div", "pill-row");
-          meta.append(microPill(entry.status), microPill(entry.foundLabel));
-          if (entry.domain && DOMAIN_META[entry.domain]) {
-            meta.append(domainPill(entry.domain));
-          }
-          if (entry.category) {
-            meta.append(microPill(entry.category));
-          }
-
-          topline.append(left, meta);
-          row.append(topline);
-          if (entry.notes) {
-            row.append(create("div", "audit-note", entry.notes));
-          }
-          return row;
-        }
-
-        function filterButton(domain, label, count) {
-          const button = create("button", "domain-button");
-          button.type = "button";
-          button.dataset.domain = domain;
-          button.classList.toggle("is-active", state.domain === domain);
-          button.append(create("span", "", label), create("span", "micro-pill", String(count)));
-          button.addEventListener("click", () => {
-            state.domain = domain;
-            render();
-          });
-          return button;
         }
 
         function renderHighlights(items) {
@@ -2757,7 +552,6 @@
             const card = create("section", "section-card");
             card.id = section.id;
             card.dataset.domain = section.id;
-            card.dataset.theme = cleanText(section.theme) || themeForDomain(section.id);
             card.style.setProperty("--section-accent", meta.color);
 
             const head = create("div", "section-head");
@@ -2790,9 +584,6 @@
               pillRow.append(
                 microPill(
                   `${metrics.uniqueSources} source${metrics.uniqueSources === 1 ? "" : "s"}`
-                ),
-                microPill(
-                  `${metrics.referenceCount} ref${metrics.referenceCount === 1 ? "" : "s"}`
                 )
               );
             }
@@ -2804,7 +595,7 @@
                 "p",
                 "section-summary",
                 section.items.length
-                  ? `${section.name} shows ${section.items.length} kept items from ${metrics.uniqueSources} sources with ${metrics.referenceCount} references and ${formatCompactNumber(metrics.evidenceChars)} evidence chars. Ordered by heat first and date second.`
+                  ? `${section.name} — ${section.items.length} ${section.items.length === 1 ? "story" : "stories"} from ${metrics.uniqueSources} ${metrics.uniqueSources === 1 ? "source" : "sources"}.`
                   : section.quietMsg ||
                       `No notable ${section.name.toLowerCase()} updates landed in this reporting window.`
               )
@@ -2902,10 +693,6 @@
           card.style.setProperty("--delay", String(index));
           card.style.setProperty("--accent", meta.color);
           card.dataset.domain = item.domain;
-          card.dataset.theme = themeForDomain(item.domain);
-          card.dataset.heat = String(Number.isFinite(item.heat) ? item.heat : 0);
-          card.dataset.references = String(itemReferenceCount(item));
-          card.dataset.evidence = String(itemEvidenceChars(item));
           if (item.dateISO) {
             card.dataset.date = item.dateISO;
           }
@@ -2928,17 +715,6 @@
           const sourceRow = create("div", "card-meta");
           sourceRow.append(sourceNode(item));
           if (item.stars) sourceRow.append(microPill(item.stars));
-          if (item.layer !== null && item.layer !== undefined) {
-            sourceRow.append(microPill(`Layer ${item.layer}`));
-          }
-          sourceRow.append(
-            microPill(
-              `${itemReferenceCount(item)} ref${itemReferenceCount(item) === 1 ? "" : "s"}`
-            )
-          );
-          if (itemEvidenceChars(item) > 0) {
-            sourceRow.append(microPill(`${formatCompactNumber(itemEvidenceChars(item))} chars`));
-          }
 
           const title = create("h3", "item-title");
           const linkLabel = displayTitle(item);
@@ -3046,16 +822,6 @@
           return anchor;
         }
 
-        function sourceQuickLink(item) {
-          const primary = primaryReference(item);
-          const href = (primary && primary.url) || item.link;
-          const anchor = create("a", "item-ref", "Source");
-          anchor.href = href;
-          anchor.target = "_blank";
-          anchor.rel = "noreferrer noopener";
-          return anchor;
-        }
-
         function itemFooter(item) {
           const footer = create("div", "item-footer");
           const left = create("div", "pill-row");
@@ -3138,7 +904,7 @@
           return parts.join(" • ");
         }
 
-        function writeStructuredData(items, themeTracks) {
+        function writeStructuredData(items) {
           const existing = document.getElementById("report-structured-data");
           if (existing) {
             existing.remove();
@@ -3150,7 +916,6 @@
             name: `What's New Report${report.window ? ` - ${report.window}` : ""}`,
             datePublished: report.generated || undefined,
             description: cleanText(report.tldr),
-            about: themeTracks.map((track) => track.label),
             mainEntity: {
               "@type": "ItemList",
               name: "What's New story index",
@@ -3166,7 +931,7 @@
                     headline: item.title,
                     description: cleanText(item.shortDescription) || cleanText(item.summary),
                     datePublished: item.dateISO || undefined,
-                    about: [domainMeta(item.domain).label, themeMeta(themeForDomain(item.domain)).label],
+                    about: domainMeta(item.domain).label,
                     publisher: item.source
                       ? {
                           "@type": "Organization",
@@ -3190,9 +955,6 @@
           document.body.append(script);
 
           document.documentElement.dataset.reportWindow = String(report.windowLabel || "custom");
-          document.documentElement.dataset.reportThemes = themeTracks
-            .map((track) => track.id)
-            .join(",");
           document.documentElement.dataset.reportItems = String(items.length);
           document.title = `What's New${report.window ? ` - ${report.window}` : ""}`;
         }

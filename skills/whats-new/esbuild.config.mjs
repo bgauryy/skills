@@ -11,16 +11,18 @@ const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const SRC_DIR = path.join(ROOT_DIR, "src");
 const OUT_DIR = path.join(ROOT_DIR, "scripts");
 const TEMPLATE_ENTRYPOINTS = ["report-template.html"];
+const TEMPLATE_ASSETS = ["report-template.css"];
 const ENTRYPOINTS = [
   "build-report.ts",
   "catalog-sources.ts",
   "check-rss.ts",
   "fetch-rss.ts",
   "report-schema.ts",
-  "rss-core.ts"
+  "rss-core.ts",
+  "shared.ts"
 ];
 const CLI_ENTRYPOINTS = ["build-report.ts", "catalog-sources.ts", "check-rss.ts", "fetch-rss.ts"];
-const SUPPORTED_SOURCE_EXTENSIONS = new Set([".ts", ".html"]);
+const SUPPORTED_SOURCE_EXTENSIONS = new Set([".ts", ".html", ".css"]);
 
 async function listDirectFiles(dirPath) {
   const entries = await fs.readdir(dirPath, { withFileTypes: true });
@@ -36,6 +38,9 @@ function expectedOutputForSource(sourceFile) {
   }
   if (sourceFile.endsWith(".html")) {
     return sourceFile;
+  }
+  if (sourceFile.endsWith(".css")) {
+    return null;
   }
   throw new Error(`Unsupported source file: ${sourceFile}`);
 }
@@ -70,7 +75,16 @@ async function validateSourceCoverage() {
     );
   }
 
-  const declaredSources = [...ENTRYPOINTS, ...TEMPLATE_ENTRYPOINTS].sort();
+  const missingTemplateAssets = sourceFiles.filter(
+    (sourceFile) => sourceFile.endsWith(".css") && !TEMPLATE_ASSETS.includes(sourceFile)
+  );
+  if (missingTemplateAssets.length) {
+    throw new Error(
+      `Every src CSS file must be listed in TEMPLATE_ASSETS. Missing: ${missingTemplateAssets.join(", ")}`
+    );
+  }
+
+  const declaredSources = [...ENTRYPOINTS, ...TEMPLATE_ENTRYPOINTS, ...TEMPLATE_ASSETS].sort();
   const unknownDeclaredSources = declaredSources.filter(
     (sourceFile) => !sourceFiles.includes(sourceFile)
   );
@@ -90,7 +104,7 @@ async function resetOutputDir() {
 
 async function validateBuiltOutputs(sourceFiles) {
   const actualOutputs = await listDirectFiles(OUT_DIR);
-  const expectedOutputs = sourceFiles.map(expectedOutputForSource).sort();
+  const expectedOutputs = sourceFiles.map(expectedOutputForSource).filter(Boolean).sort();
 
   const missingOutputs = expectedOutputs.filter(
     (outputFile) => !actualOutputs.includes(outputFile)
@@ -142,7 +156,14 @@ async function buildTemplate() {
   const templateName = TEMPLATE_ENTRYPOINTS[0];
   const templatePath = path.join(SRC_DIR, templateName);
   const outputPath = path.join(OUT_DIR, templateName);
-  const templateHtml = await fs.readFile(templatePath, "utf8");
+  let templateHtml = await fs.readFile(templatePath, "utf8");
+
+  if (templateHtml.includes("__INLINE_CSS__")) {
+    const cssPath = templatePath.replace(/\.html$/, ".css");
+    const css = await fs.readFile(cssPath, "utf8");
+    templateHtml = templateHtml.replace("__INLINE_CSS__", css);
+  }
+
   const minifiedHtml = await minify(templateHtml, {
     collapseBooleanAttributes: true,
     collapseWhitespace: true,

@@ -1,7 +1,5 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import os from "node:os";
-import { fileURLToPath } from "node:url";
 
 import {
   analyzeFreshness,
@@ -10,9 +8,7 @@ import {
   parseFeedCatalog,
   readResponseBody
 } from "./rss-core.ts";
-
-const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
-const DEFAULT_SOURCES = path.resolve(SCRIPT_DIR, "..", "references", "sources.md");
+import { DEFAULT_SOURCES, mapConcurrent, resolvePath } from "./shared.ts";
 
 function printUsage() {
   console.log(`Usage:
@@ -25,17 +21,6 @@ What it does:
   4. Optionally validates freshness by selected window label.
   5. Prints a summary and optionally writes a JSON report.
 `);
-}
-
-function expandUser(filePath) {
-  if (!filePath) return filePath;
-  if (filePath === "~") return os.homedir();
-  if (filePath.startsWith("~/")) return path.join(os.homedir(), filePath.slice(2));
-  return filePath;
-}
-
-function resolvePath(filePath) {
-  return path.resolve(expandUser(filePath));
 }
 
 function parseArgs(argv) {
@@ -187,27 +172,6 @@ async function checkFeed(feed, options) {
   }
 }
 
-async function mapWithConcurrency(items, concurrency, worker) {
-  const results = new Array(items.length);
-  let cursor = 0;
-
-  async function runWorker() {
-    while (true) {
-      const index = cursor;
-      cursor += 1;
-      if (index >= items.length) {
-        return;
-      }
-
-      results[index] = await worker(items[index], index);
-    }
-  }
-
-  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, () => runWorker()));
-
-  return results;
-}
-
 function buildSummary(results) {
   const passed = results.filter((result) => result.ok);
   const failed = results.filter((result) => !result.ok);
@@ -281,9 +245,7 @@ async function main() {
     throw new Error(`No RSS feed URLs found in ${sourcesPath}.`);
   }
 
-  const results = await mapWithConcurrency(feeds, args.concurrency, (feed) =>
-    checkFeed(feed, args)
-  );
+  const results = await mapConcurrent(feeds, args.concurrency, (feed) => checkFeed(feed, args));
   const summary = buildSummary(results);
   const filteredResults = args.failuresOnly ? results.filter((result) => !result.ok) : results;
 
